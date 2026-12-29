@@ -9,3 +9,5 @@
 !sounds.json
 !plans/
 !plans/*.json
+!posts/
+!posts/*.txt

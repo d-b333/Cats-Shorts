@@ -35,6 +35,14 @@ Der zweite Befehl kopiert alle in `sounds.json` genannten Dateien nach `sounds/`
 
 Das Video landet in `output/`, daneben eine `.log.json` mit allen Sound-Zeitpunkten.
 
+## Begleittext und Tags
+
+Jeder Plan braucht das Feld `post` mit Titel (höchstens 100 Zeichen), Begleittext und 1 bis 10 Tags ohne `#`. Fehlt etwas, bricht `render` ab. Daraus entsteht `posts/<Plan>.txt` mit Titel und fertiger Beschreibung: Begleittext, Quellenangaben, Tags. Eine Kopie liegt als `output/<Plan>_beschreibung.txt` neben dem Video. Nach einer Textänderung reicht:
+
+```
+python cats.py text plans/criminal_cats_01.json
+```
+
 ## Abwechslung bei den Sounds
 
 `render` bricht ab, wenn ein Reel zu ähnlich klingt. Regeln (oben in `sources.py` änderbar):
@@ -43,7 +51,7 @@ Das Video landet in `output/`, daneben eine `.log.json` mit allen Sound-Zeitpunk
 - Jedes Reel braucht mindestens 3 noch nie benutzte Sounds.
 - Kein Sound öfter als 4-mal pro Reel, Vine Boom höchstens 3-mal.
 
-`test_greedy_cats` ist älter als diese Regeln und braucht `--force`. Der Verlauf steht lokal in `sound_history.json`.
+Die beiden `test_`-Pläne sind älter als diese Regeln oder haben keinen Begleittext und brauchen `--force`. Der Verlauf steht lokal in `sound_history.json`.
 
 ```
 python cats.py sound-list                                   # frei, gesperrt oder neu
@@ -68,12 +76,14 @@ python cats.py clip-add clip.mp4 --theme "Orange Cats" --author "@name" --url "h
 
 `clip-scenes` legt pro Video Übersichtsbilder mit Szenennummern und Zeiten in `output/sheets/` ab. Daraus die Szenen aussuchen und Start und Ende in den Plan übernehmen.
 
-`clip-search` zeigt die Lizenz an: `CC-BY` oder `Standard`. Bei `Standard` gibt es keine Nutzungserlaubnis, der Rechteinhaber kann das Video sperren lassen. Quelle und Lizenz stehen in `clips/<Thema>/credits.json`. Beim Rendern entsteht daraus `output/<Plan>_beschreibung.txt` mit den Quellenangaben für die Videobeschreibung.
+`clip-search` zeigt die Lizenz an: `CC-BY` oder `Standard`. Bei `Standard` gibt es keine Nutzungserlaubnis, der Rechteinhaber kann das Video sperren lassen. Quelle und Lizenz stehen in `clips/<Thema>/credits.json`. Die Quellenangaben kommen automatisch in die Videobeschreibung.
 
 ## Aufbau eines Plans
 
 ```json
-{"card": "Orange Cats", "clips": [
+{"card": "Orange Cats",
+ "post": {"title": "Orange cats share one braincell 🧠", "text": "Today it was not his turn.", "tags": ["cats", "orangecat", "shorts"]},
+ "clips": [
   {"src": "../clips/Orange Cats/kueche.mp4", "title": "Orange cat lost his only braincell 💀",
    "start": 1.0, "end": 8.0,
    "freeze": [{"t": 5.2, "len": 1.0, "zoom": 1.9, "focus": [0.4, 0.4]}],

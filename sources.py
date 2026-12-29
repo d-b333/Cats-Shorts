@@ -21,6 +21,7 @@ CC = "Creative Commons Attribution license (reuse allowed)"
 PAUSE = 2          # so viele Reels lang ist ein benutzter Sound gesperrt
 NEW_MIN = 3        # so viele noch nie benutzte Sounds braucht jedes Reel
 CORE = {"buzzer": 99, "vine-boom": 3}      # Markenzeichen: immer erlaubt, hoechstens so oft pro Reel
+MAX_TAGS = 10      # so viele Tags hoechstens pro Reel
 MAX_PER_REEL = 4   # jeder andere Sound hoechstens so oft pro Reel (Running Gag)
 
 
@@ -352,7 +353,57 @@ def credits_text(plan, base):
     return "Clips:\n" + "\n".join(lines) + "\n" if lines else "", missing
 
 
+def check_post(plan):
+    """Fehler in Titel, Begleittext und Tags. Leere Liste = in Ordnung."""
+    p, err = plan.get("post") or {}, []
+    title, text, tags = str(p.get("title", "")).strip(), str(p.get("text", "")).strip(), p.get("tags") or []
+    if not title or len(title) > 100:
+        err.append("post.title fehlt oder ist laenger als 100 Zeichen")
+    if not text:
+        err.append("post.text (Begleittext) fehlt")
+    if not isinstance(tags, list) or not 1 <= len(tags) <= MAX_TAGS:
+        err.append(f"post.tags braucht 1 bis {MAX_TAGS} Tags")
+    else:
+        bad = [t for t in tags if not isinstance(t, str) or not re.fullmatch(r"\w+", t)]
+        if bad:
+            err.append(f"Tags ohne #, Leer- und Sonderzeichen schreiben: {bad}")
+        elif len({t.lower() for t in tags}) < len(tags):
+            err.append("Tags sind doppelt")
+    if "<" in title + text or ">" in title + text:
+        err.append("YouTube erlaubt die Zeichen < und > nicht")
+    return err
+
+
+def write_post(plan, base, name):
+    """Titel und Beschreibung (Begleittext, Quellen, Tags) nach posts/ und neben das Video schreiben."""
+    credit_lines, missing = credits_text(plan, base)
+    p = plan["post"]
+    desc = "\n\n".join(x for x in (p["text"].strip(), credit_lines.strip(), " ".join("#" + t for t in p["tags"])) if x)
+    files = [ROOT / "posts" / f"{name}.txt", ROOT / "output" / f"{name}_beschreibung.txt"]
+    for f in files:
+        f.parent.mkdir(exist_ok=True)
+        f.write_text(f"Titel:\n{p['title'].strip()}\n\nBeschreibung:\n{desc}\n", encoding="utf-8")
+    return files[0], missing
+
+
+def cmd_text(a):
+    bad = 0
+    for f in (Path(x).resolve() for x in a.plans):
+        plan = json.loads(f.read_text(encoding="utf-8"))
+        err = check_post(plan)
+        if err:
+            bad += 1
+            print(f"{f.name}:", *err, sep="\n  - ")
+            continue
+        o, missing = write_post(plan, f.parent, f.stem)
+        print(f"Text: {o}", *(f"  Keine Quelle hinterlegt fuer {m}" for m in missing), sep="\n")
+    if bad:
+        sys.exit(1)
+
+
 def register(sub):
+    p = sub.add_parser("text", help="Titel, Begleittext und Tags ohne neues Rendern schreiben"); p.add_argument("plans", nargs="+")
+    p.set_defaults(f=cmd_text)
     p = sub.add_parser("sound-search", help="neue Meme-Sounds suchen"); p.add_argument("query", nargs="+"); p.add_argument("-n", type=int, default=15)
     p.set_defaults(f=cmd_sound_search)
     p = sub.add_parser("sound-get", help="gefundenen Sound laden"); p.add_argument("file"); p.add_argument("--name"); p.add_argument("--use", required=True)

@@ -357,6 +357,11 @@ def cmd_render(a):
         print("Zu wenig Abwechslung bei den Sounds:", *err, sep="\n  - ")
         if not a.force:
             sys.exit("Nicht gerendert. Plan aendern (python cats.py sound-list) oder mit --force trotzdem rendern.")
+    err = sources.check_post(plan)
+    if err:
+        print("Begleittext und Tags sind nicht in Ordnung:", *err, sep="\n  - ")
+        if not a.force:
+            sys.exit("Nicht gerendert. Feld 'post' im Plan ergaenzen (siehe README) oder mit --force trotzdem rendern.")
     for c in clips:
         if not (base / c["src"]).exists():
             sys.exit(f"Quellvideo fehlt: {base / c['src']}")
@@ -394,9 +399,7 @@ def cmd_render(a):
         sys.exit("ffmpeg konnte das Video nicht schreiben")
     raw.unlink()
     sources.remember(plan, name)
-    text, missing = sources.credits_text(plan, base)
-    if text:
-        (out / f"{name}_beschreibung.txt").write_text(text, encoding="utf-8")
+    missing = sources.credits_text(plan, base)[1] if err else sources.write_post(plan, base, name)[1]
     warn += [f"Keine Quelle hinterlegt fuer {m}" for m in missing]
     (out / f"{name}.log.json").write_text(json.dumps(dict(length=round(pos / FPS, 2), clips=log), ensure_ascii=False, indent=1), encoding="utf-8")
     for w in warn:
@@ -454,7 +457,7 @@ def main():
     ap = argparse.ArgumentParser(description="Katzen-Shorts bauen")
     sub = ap.add_subparsers(required=True)
     p = sub.add_parser("render"); p.add_argument("plan")
-    p.add_argument("--force", action="store_true", help="trotz wiederholter Sounds rendern"); p.set_defaults(f=cmd_render)
+    p.add_argument("--force", action="store_true", help="trotz wiederholter Sounds oder fehlender Texte rendern"); p.set_defaults(f=cmd_render)
     p = sub.add_parser("sheet"); p.add_argument("path"); p.add_argument("--fps", type=float, default=5); p.set_defaults(f=cmd_sheet)
     p = sub.add_parser("sounds"); p.add_argument("folders", nargs="+"); p.set_defaults(f=cmd_sounds)
     sources.register(sub)
