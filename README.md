@@ -43,7 +43,7 @@ Das Video landet in `output/`, daneben eine `.log.json` mit allen Sound-Zeitpunk
 - Jedes Reel braucht mindestens 3 noch nie benutzte Sounds.
 - Kein Sound öfter als 4-mal pro Reel, Vine Boom höchstens 3-mal.
 
-Die beiden Testpläne sind älter als diese Regeln und brauchen `--force`. Der Verlauf steht lokal in `sound_history.json`.
+`test_greedy_cats` ist älter als diese Regeln und braucht `--force`. Der Verlauf steht lokal in `sound_history.json`.
 
 ```
 python cats.py sound-list                                   # frei, gesperrt oder neu
