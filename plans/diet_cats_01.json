@@ -16,6 +16,17 @@
    "shorts"
   ]
  },
+ "thumb": {
+  "clip": 2,
+  "t": 106.89,
+  "view": [
+   1050,
+   540,
+   1068
+  ],
+  "text": "NEVER AGAIN 🍕",
+  "pos": "bottom"
+ },
  "clips": [
   {
    "src": "../clips/Compilations/yt_fnAcibi_Knk.mp4",

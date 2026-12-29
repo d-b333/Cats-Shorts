@@ -3,6 +3,7 @@
   python cats.py sounds ORDNER        Sounds aus ORDNER nach sounds/ kopieren (Liste: sounds.json)
   python cats.py sheet VIDEO|ORDNER   Bildbogen mit Zeitangaben, um lustige Momente zu finden
   python cats.py render PLAN.json     Short rendern (1080x1920, 30 fps)
+  python cats.py thumb PLAN.json      Thumbnail ohne neues Rendern bauen (1080x1920, JPG)
   python cats.py sound-search | sound-get | sound-add | sound-list    neue Sounds holen, Sperren ansehen
   python cats.py clip-search | clip-get | clip-add                    Clips suchen und laden
 
@@ -18,7 +19,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 import sources
 
@@ -343,7 +344,106 @@ def clip_audio(c, base, tl, warn):
     return mix.astype(np.float32), used
 
 
+# ---------------------------------------------------------------- Thumbnail
+
+def grab(src, t):
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-ss", str(t), "-i", str(src), "-frames:v", "1", "-f", "image2pipe",
+                        "-c:v", "png", "-"], stdin=subprocess.DEVNULL, capture_output=True)
+    im = cv2.imdecode(np.frombuffer(r.stdout, np.uint8), cv2.IMREAD_COLOR) if r.stdout else None
+    if im is None:
+        sys.exit(f"{src}: kein Bild bei {t} s")
+    return Image.fromarray(cv2.cvtColor(im, cv2.COLOR_BGR2RGB))
+
+
+def thumb_text(im, text, pos, color):
+    """Grosse Schlagzeile mit dickem Rand, jede Zeile (Umbruch mit |) so breit wie moeglich."""
+    d, rows = ImageDraw.Draw(im), []
+    for line in (x.strip() for x in text.upper().split("|")):
+        size = 330
+        while True:
+            f, e = font(["Rubik-Black.ttf", "Rubik-Bold.ttf", "ariblk.ttf", "arialbd.ttf"], size), font(["seguiemj.ttf"], int(size * 0.9))
+            w = sum(d.textlength(t, font=e if em else f) for t, em in runs(line))
+            if w <= W - 130 or size <= 60:
+                break
+            size -= 6
+        rows.append((line, size, f, e, w))
+    full = sum(r[1] for r in rows)
+    y = 130 if pos == "top" else H - 330 - full      # unten liegen bei YouTube Aufrufzahl und Titel
+    for line, size, f, e, w in rows:
+        for layer in ("rand", "text"):
+            x = (W - w) / 2
+            for t, em in runs(line):
+                if em and layer == "text":
+                    b, c = d.textbbox((0, 0), t, font=e, anchor="ls"), d.textbbox((0, 0), "H", font=f, anchor="lm")
+                    d.text((x, y + size / 2 + (c[1] + c[3]) / 2 - (b[1] + b[3]) / 2), t, font=e, anchor="ls", embedded_color=True)
+                elif not em and layer == "rand":
+                    d.text((x, y + size / 2 + size * 0.03), t, font=f, fill="black", anchor="lm", stroke_width=round(size * 0.09), stroke_fill="black")
+                elif not em:
+                    d.text((x, y + size / 2), t, font=f, fill=color, anchor="lm")
+                x += d.textlength(t, font=e if em else f)
+        y += size
+
+
+def thumb_marks(im, arrow, circle):
+    """Roter Pfeil [x0, y0, x1, y1] und Kreis [x, y, Radius] in Anteilen des Bildes, mit weissem Rand."""
+    if not arrow and not circle:
+        return im
+    k = 2                                        # doppelt gross zeichnen, dann verkleinern: glatte Kanten
+    lay = Image.new("RGBA", (W * k, H * k))
+    d = ImageDraw.Draw(lay)
+    for col, g in (("white", 12), ("#FF1E1E", 0)):
+        if circle:
+            x, y, r = circle[0] * W, circle[1] * H, circle[2] * W
+            d.ellipse([(x - r - g) * k, (y - r - g) * k, (x + r + g) * k, (y + r + g) * k], outline=col, width=(22 + 2 * g) * k)
+        if arrow:
+            a, b = np.array(arrow[:2]) * (W, H), np.array(arrow[2:]) * (W, H)
+            u = (b - a) / max(1e-6, np.hypot(*(b - a)))
+            n = np.array([-u[1], u[0]])
+            tip, tail, neck = b + u * g * 2, a - u * g, b - u * (130 + g)
+            pts = [tail + n * (26 + g), neck + n * (26 + g), neck + n * (85 + g * 1.8), tip, neck - n * (85 + g * 1.8), neck - n * (26 + g), tail - n * (26 + g)]
+            d.polygon([tuple(p * k) for p in pts], fill=col)
+    lay = lay.resize((W, H), Image.LANCZOS)
+    im.paste(lay, (0, 0), lay)
+    return im
+
+
+def make_thumb(plan, base, name):
+    """Thumbnail aus dem Feld 'thumb'. Ohne Angaben: erstes Standbild des ersten Clips mit dem Kartentext."""
+    p = plan.get("thumb") or {}
+    c = plan["clips"][p.get("clip", 1) - 1]
+    fz = (c.get("freeze") or [{}])[0]
+    t = p.get("t", fz.get("t", (c["start"] + c["end"]) / 2))
+    im = grab(base / c["src"], t)
+    x, y, w, h = c.get("crop", [0, 0, *im.size])
+    if "view" in p:                              # [Mitte x, Mitte y, Hoehe] in Pixeln des Quellvideos
+        cx, cy, vh = p["view"]
+    else:
+        fx, fy = fz.get("focus", [0.5, 0.5])
+        cx, cy, vh = x + fx * w, y + fy * h, h / max(1.0, min(1.4, fz.get("zoom", 1)))
+    vh = min(vh, h, w * H / W)
+    vw = vh * W / H
+    x0, y0 = np.clip(cx - vw / 2, x, x + w - vw), np.clip(cy - vh / 2, y, y + h - vh)
+    im = im.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + vw, y0 + vh))
+    g = float(p.get("bright", c.get("bright", 1)))
+    im = im.point([round(255 * (i / 255) ** (1 / g)) for i in range(256)] * 3)
+    im = ImageEnhance.Color(ImageEnhance.Contrast(im).enhance(1.12)).enhance(1.3).filter(ImageFilter.UnsharpMask(4, 90, 2))
+    yy, xx = np.mgrid[-1:1:H * 1j, -1:1:W * 1j]
+    v = np.clip(1.12 - 0.35 * (xx ** 2 + yy ** 2), 0.5, 1)[..., None]      # Ecken abdunkeln
+    im = thumb_marks(Image.fromarray((np.asarray(im) * v).astype(np.uint8)), p.get("arrow"), p.get("circle"))
+    thumb_text(im, p.get("text", plan["card"].replace(" ", "|", 1)), p.get("pos", "top"), p.get("color", "#FFE600"))
+    o = ROOT / "output" / f"{name}_thumbnail.jpg"
+    o.parent.mkdir(exist_ok=True)
+    im.save(o, quality=95, subsampling=0)
+    return o
+
+
 # ---------------------------------------------------------------- Befehle
+
+def cmd_thumb(a):
+    for f in (Path(x).resolve() for x in a.plans):
+        print("Thumbnail:", make_thumb(json.loads(f.read_text(encoding="utf-8")), f.parent, f.stem))
+
+
 
 def cmd_render(a):
     plan_file = Path(a.plan).resolve()
@@ -399,6 +499,7 @@ def cmd_render(a):
         sys.exit("ffmpeg konnte das Video nicht schreiben")
     raw.unlink()
     sources.remember(plan, name)
+    print("Thumbnail:", make_thumb(plan, base, name))
     missing = sources.credits_text(plan, base)[1] if err else sources.write_post(plan, base, name)[1]
     warn += [f"Keine Quelle hinterlegt fuer {m}" for m in missing]
     (out / f"{name}.log.json").write_text(json.dumps(dict(length=round(pos / FPS, 2), clips=log), ensure_ascii=False, indent=1), encoding="utf-8")
@@ -459,6 +560,7 @@ def main():
     p = sub.add_parser("render"); p.add_argument("plan")
     p.add_argument("--force", action="store_true", help="trotz wiederholter Sounds oder fehlender Texte rendern"); p.set_defaults(f=cmd_render)
     p = sub.add_parser("sheet"); p.add_argument("path"); p.add_argument("--fps", type=float, default=5); p.set_defaults(f=cmd_sheet)
+    p = sub.add_parser("thumb"); p.add_argument("plans", nargs="+"); p.set_defaults(f=cmd_thumb)
     p = sub.add_parser("sounds"); p.add_argument("folders", nargs="+"); p.set_defaults(f=cmd_sounds)
     sources.register(sub)
     a = ap.parse_args()

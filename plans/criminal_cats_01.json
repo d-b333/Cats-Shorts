@@ -16,6 +16,18 @@
    "shorts"
   ]
  },
+ "thumb": {
+  "clip": 5,
+  "t": 279.6,
+  "view": [
+   1088,
+   420,
+   820
+  ],
+  "bright": 1.6,
+  "text": "WANTED|OVER A 🥒",
+  "pos": "bottom"
+ },
  "clips": [
   {
    "src": "../clips/Compilations/yt_x8jL8sujPow.mp4",

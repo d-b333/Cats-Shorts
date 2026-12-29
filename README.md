@@ -43,6 +43,27 @@ Jeder Plan braucht das Feld `post` mit Titel (höchstens 100 Zeichen), Begleitte
 python cats.py text plans/criminal_cats_01.json
 ```
 
+## Thumbnail
+
+`render` baut zu jedem Reel auch `output/<Plan>_thumbnail.jpg` (1080x1920). Ohne Angaben nimmt es das erste Standbild und den Kartentext. Besser ist ein eigenes Feld `thumb` im Plan:
+
+```json
+"thumb": {"clip": 5, "t": 279.6, "view": [1088, 420, 820], "text": "WANTED|OVER A 🥒", "pos": "bottom"}
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `clip`, `t` | Nummer des Clips im Plan (ab 1) und Sekunde im Quellvideo |
+| `view` | Ausschnitt `[Mitte x, Mitte y, Höhe]` in Pixeln des Quellvideos, immer 9:16 |
+| `text` | Schlagzeile, 2 bis 4 Wörter, neue Zeile mit <code>&#124;</code> |
+| `pos`, `color` | `top` (Standard) oder `bottom`, Textfarbe (Standard: Gelb) |
+| `bright` | Bild aufhellen, wie beim Clip |
+| `arrow`, `circle` | roter Pfeil `[x0, y0, x1, y1]` (Spitze zuletzt) und Kreis `[x, y, Radius]`, Anteile 0 bis 1 |
+
+Nur das Thumbnail neu bauen: `python cats.py thumb plans/criminal_cats_01.json`
+
+Hochladen am PC: YouTube Studio, Inhalte, Shorts, Short öffnen, unter „Thumbnail“ die Datei hochladen. Das Konto muss dafür bestätigt sein. Die Bilder bleiben lokal, weil sie Szenen aus fremden Videos zeigen.
+
 ## Abwechslung bei den Sounds
 
 `render` bricht ab, wenn ein Reel zu ähnlich klingt. Regeln (oben in `sources.py` änderbar):

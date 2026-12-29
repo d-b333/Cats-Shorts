@@ -16,6 +16,22 @@
    "shorts"
   ]
  },
+ "thumb": {
+  "clip": 1,
+  "t": 224.2,
+  "view": [
+   950,
+   450,
+   800
+  ],
+  "text": "FIRED 💀|ON DAY ONE",
+  "arrow": [
+   0.1,
+   0.9,
+   0.24,
+   0.745
+  ]
+ },
  "clips": [
   {
    "src": "../clips/Compilations/yt_fnAcibi_Knk.mp4",
