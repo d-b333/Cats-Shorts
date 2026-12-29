@@ -1,0 +1,267 @@
+{
+ "card": "Unemployed Cats",
+ "clips": [
+  {
+   "src": "../clips/Compilations/yt_fnAcibi_Knk.mp4",
+   "title": "Bro's first day at work 💀",
+   "start": 216.35,
+   "end": 225.35,
+   "crop": [
+    512,
+    0,
+    700,
+    1080
+   ],
+   "audio": null,
+   "cut": [
+    [
+     218.3,
+     221.2
+    ]
+   ],
+   "freeze": [
+    {
+     "t": 224.35,
+     "len": 1.1,
+     "zoom": 1.7,
+     "focus": [
+      0.67,
+      0.4
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 216.4,
+     "s": "shall-be-done"
+    },
+    {
+     "t": 217.1,
+     "s": "record-scratch"
+    },
+    {
+     "t": 217.8,
+     "s": "boing"
+    },
+    {
+     "t": 221.6,
+     "s": "boing",
+     "speed": 1.15
+    },
+    {
+     "t": 222.45,
+     "s": "boing",
+     "speed": 1.3
+    },
+    {
+     "t": 223.0,
+     "s": "suspense",
+     "len": 1.3
+    },
+    {
+     "t": 224.4,
+     "s": "tom-scream",
+     "len": 0.9
+    }
+   ]
+  },
+  {
+   "src": "../clips/Compilations/yt_fnAcibi_Knk.mp4",
+   "title": "Coffee break. Bro buried it ☕",
+   "start": 116.25,
+   "end": 122.5,
+   "crop": [
+    400,
+    8,
+    1180,
+    1064
+   ],
+   "audio": null,
+   "cut": [
+    [
+     119.1,
+     120.8
+    ]
+   ],
+   "freeze": [
+    {
+     "t": 118.9,
+     "len": 0.75,
+     "zoom": 1.8,
+     "focus": [
+      0.72,
+      0.2
+     ],
+     "sfx": [
+      {
+       "s": "confused-kitten",
+       "len": 0.75
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 116.3,
+     "s": "bubbles",
+     "len": 0.6
+    },
+    {
+     "t": 116.8,
+     "s": "huh-cat"
+    },
+    {
+     "t": 117.2,
+     "s": "pops"
+    },
+    {
+     "t": 118.05,
+     "s": "pops",
+     "speed": 1.1
+    },
+    {
+     "t": 120.85,
+     "s": "pops",
+     "speed": 1.2
+    },
+    {
+     "t": 121.6,
+     "s": "bird-flutes"
+    }
+   ]
+  },
+  {
+   "src": "../clips/Compilations/yt_fnAcibi_Knk.mp4",
+   "title": "Lunch at the sushi bar 🍣",
+   "start": 192.5,
+   "end": 195.95,
+   "crop": [
+    420,
+    0,
+    703,
+    1080
+   ],
+   "audio": null,
+   "freeze": [
+    {
+     "t": 195.16,
+     "len": 1.2,
+     "zoom": 1.7,
+     "focus": [
+      0.67,
+      0.36
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 192.55,
+     "s": "cartoon-swoosh"
+    },
+    {
+     "t": 194.05,
+     "s": "bubbles"
+    },
+    {
+     "t": 194.95,
+     "s": "rattle"
+    },
+    {
+     "t": 195.2,
+     "s": "cat-scream",
+     "len": 0.35
+    },
+    {
+     "t": 195.5,
+     "s": "airy-impact",
+     "gain": 6
+    }
+   ]
+  },
+  {
+   "src": "../clips/Compilations/yt_fnAcibi_Knk.mp4",
+   "title": "Fired. Packing his stuff 📦",
+   "start": 3.1,
+   "end": 6.05,
+   "crop": [
+    640,
+    0,
+    703,
+    1080
+   ],
+   "audio": null,
+   "music": [
+    {
+     "t": 3.1,
+     "s": "oiia",
+     "gain": 7,
+     "len": 1.6
+    },
+    {
+     "t": 4.75,
+     "s": "oiia",
+     "gain": 7,
+     "len": 1.9
+    }
+   ],
+   "freeze": [
+    {
+     "t": 5.6,
+     "len": 1.1,
+     "zoom": 1.8,
+     "focus": [
+      0.36,
+      0.27
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 4.0,
+     "s": "dizzy"
+    }
+   ]
+  },
+  {
+   "src": "../clips/Compilations/yt_fnAcibi_Knk.mp4",
+   "title": "Rethinking his 9 lives 😭",
+   "start": 189.65,
+   "end": 191.95,
+   "crop": [
+    560,
+    0,
+    703,
+    1080
+   ],
+   "audio": null,
+   "freeze": [
+    {
+     "t": 191.8,
+     "len": 2.6,
+     "zoom": 1.7,
+     "focus": [
+      0.6,
+      0.42
+     ],
+     "sfx": [
+      {
+       "s": "sad-violin",
+       "len": 2.7
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 189.7,
+     "s": "pop"
+    },
+    {
+     "t": 190.05,
+     "s": "vibrato-spin",
+     "len": 1.4
+    }
+   ]
+  }
+ ]
+}

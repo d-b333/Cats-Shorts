@@ -213,5 +213,65 @@
   "gain": 0.0,
   "use": "benommen, Voegel im Kopf",
   "source": "Sonniss GDC 2026 (lizenzfrei, auch kommerziell)"
+ },
+ "huh-cat": {
+  "file": "huh-cat-meme.mp3",
+  "gain": 0.0,
+  "use": "Katze versteht nichts",
+  "source": "https://www.myinstants.com/media/sounds/huh-cat-meme.mp3"
+ },
+ "confused-kitten": {
+  "file": "confused-cross-eyed-kitten-meme.mp3",
+  "gain": 0.0,
+  "use": "verwirrter Blick",
+  "source": "https://www.myinstants.com/media/sounds/confused-cross-eyed-kitten-meme.mp3"
+ },
+ "oiia": {
+  "file": "oiia-oiia-sound.mp3",
+  "gain": 0.0,
+  "use": "Musik: Katze dreht sich",
+  "source": "https://www.myinstants.com/media/sounds/oiia-oiia-sound.mp3"
+ },
+ "cat-scream": {
+  "file": "discord-cat-scream.mp3",
+  "gain": 0.0,
+  "use": "Katze schreit",
+  "source": "https://www.myinstants.com/media/sounds/discord-cat-scream.mp3"
+ },
+ "tom-scream": {
+  "file": "tom-jerry-big-scream.mp3",
+  "gain": 0.0,
+  "use": "Schmerz, Sturz",
+  "source": "https://www.myinstants.com/media/sounds/tom-jerry-big-scream.mp3"
+ },
+ "run-vine": {
+  "file": "run-vine-sound-effect.mp3",
+  "gain": 0.0,
+  "use": "Flucht",
+  "source": "https://www.myinstants.com/media/sounds/run-vine-sound-effect.mp3"
+ },
+ "record-scratch": {
+  "file": "record-scratch-clean.mp3",
+  "gain": 0.0,
+  "use": "abrupter Stopp",
+  "source": "https://www.myinstants.com/media/sounds/record-scratch-clean.mp3"
+ },
+ "sad-violin": {
+  "file": "meme-violin-sad-violin.mp3",
+  "gain": 0.0,
+  "use": "Musik: Mitleid",
+  "source": "https://www.myinstants.com/media/sounds/meme-violin-sad-violin.mp3"
+ },
+ "suspense": {
+  "file": "sudden-suspense-sound-effect.mp3",
+  "gain": 0.0,
+  "use": "Drohung, Starren",
+  "source": "https://www.myinstants.com/media/sounds/sudden-suspense-sound-effect.mp3"
+ },
+ "xp-shutdown": {
+  "file": "clean-windows-xp-shutdown-sound.mp3",
+  "gain": 0.0,
+  "use": "Gehirn faehrt herunter",
+  "source": "https://www.myinstants.com/media/sounds/clean-windows-xp-shutdown-sound.mp3"
  }
 }

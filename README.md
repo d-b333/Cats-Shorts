@@ -58,10 +58,14 @@ Meme-Sounds haben meist keine geklärte Lizenz. Neue Sounds vor dem Einsatz anh�
 
 ```
 python cats.py clip-search orange cat                       # YouTube, nur Creative Commons, ohne Compilations
+python cats.py clip-search funny cats --compilations          # auch Compilations, bis 15 Minuten
 python cats.py clip-search cat --source pixabay             # braucht PIXABAY_API_KEY in .env
 python cats.py clip-get yt:VIDEO_ID --theme "Orange Cats"
+python cats.py clip-scenes clips/Compilations/yt_VIDEO_ID.mp4  # Compilation in Szenen zerlegen
 python cats.py clip-add clip.mp4 --theme "Orange Cats" --author "@name" --url "https://…" --permission "Erlaubnis per DM vom 02.01.2027"
 ```
+
+`clip-scenes` legt pro Video Übersichtsbilder mit Szenennummern und Zeiten in `output/sheets/` ab. Daraus die Szenen aussuchen und Start und Ende in den Plan übernehmen.
 
 `clip-get` lädt nur Videos mit Creative-Commons-Lizenz. Ob der Kanal das Video wirklich selbst gefilmt hat, muss man trotzdem prüfen. Quelle und Lizenz stehen in `clips/<Thema>/credits.json`. Beim Rendern entsteht daraus `output/<Plan>_beschreibung.txt` mit den Quellenangaben für die Videobeschreibung.
 

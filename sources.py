@@ -222,50 +222,106 @@ def yt_info(vid):
 COMPILATION = re.compile(r"compilation|try not to laugh|best of|funniest|\d+ ?min|part ?\d|#\d+", re.I)
 
 
-def youtube_cc(query, n):
-    """YouTube-Videos mit CC-BY-Lizenz. Sammelvideos fallen raus: deren Ersteller besitzen die Clips meist nicht."""
+def youtube_cc(query, n, comp=False):
+    """YouTube-Videos mit CC-BY-Lizenz. Sammelvideos nur mit comp=True: deren Ersteller besitzen die Clips meist nicht."""
     u = "https://www.youtube.com/results?" + urllib.parse.urlencode({"search_query": query, "sp": "EgIwAQ=="})
     out, err = ytdlp("--flat-playlist", "-j", "--playlist-end", str(n * 3), u)
     c = [json.loads(x) for x in out.splitlines() if x.startswith("{")]
-    c = [x for x in c if x.get("id") and 0 < (x.get("duration") or 0) <= 180 and not COMPILATION.search(x.get("title") or "")]
+    c = [x for x in c if x.get("id") and 0 < (x.get("duration") or 0) <= (900 if comp else 180)
+         and (comp or not COMPILATION.search(x.get("title") or ""))]
     with ThreadPoolExecutor(4) as ex:
         return [i for i in ex.map(yt_info, [x["id"] for x in c[:n]]) if i and i["license"] == CC]
 
 
 def cmd_clip_search(a):
     q = " ".join(a.query)
-    hits = pixabay(q, a.n) if a.source == "pixabay" else youtube_cc(q, a.n)
+    hits = pixabay(q, a.n) if a.source == "pixabay" else youtube_cc(q, a.n, a.compilations)
     for h in hits:
         print(f"{h['id']:22} {h['seconds']:4.0f} s {h['size']:>10}  {h['title'][:60]}  | {h['author']} | {h['url']}")
     print(f"{len(hits)} Clips. Vor dem Laden ansehen, dann: python cats.py clip-get ID --theme \"Orange Cats\"")
 
 
+def load_clip(x, d):
+    kind, _, vid = x.partition(":")
+    if kind == "yt" and re.fullmatch(r"[\w-]{11}", vid):
+        h = yt_info(vid)
+        if not h or h["license"] != CC:
+            return x, None, "keine Creative-Commons-Lizenz, wird nicht geladen. Mit Erlaubnis des Urhebers: Datei schicken lassen, dann clip-add"
+        name = f"yt_{vid}.mp4"
+        out, err = ytdlp("-f", "bv*[height<=1920][ext=mp4]+ba[ext=m4a]/b[ext=mp4]", "--merge-output-format", "mp4", "--no-playlist",
+                         "-o", str(d / name), h["url"])
+        return (name, h, None) if (d / name).exists() else (x, None, "Download fehlgeschlagen: " + err[-400:])
+    if kind == "pixabay" and vid.isdigit():
+        j = json.loads(fetch(f"{PIXABAY}?" + urllib.parse.urlencode({"key": pixabay_key(), "id": vid})))["hits"]
+        if not j:
+            return x, None, "nicht gefunden"
+        v = j[0]["videos"].get("medium") or j[0]["videos"]["small"]
+        name = f"pixabay_{vid}.mp4"
+        (d / name).write_bytes(fetch(v["url"], 200_000_000))
+        return name, dict(title=j[0]["tags"], author=j[0]["user"], url=j[0]["pageURL"], license="Pixabay Content License"), None
+    return x, None, "unbekannte ID (erwartet yt:... oder pixabay:...)"
+
+
 def cmd_clip_get(a):
-    d = theme_dir(a.theme)
-    for x in a.ids:
-        kind, _, vid = x.partition(":")
-        if kind == "yt" and re.fullmatch(r"[\w-]{11}", vid):
-            h = yt_info(vid)
-            if not h or h["license"] != CC:
-                sys.exit(f"{x}: keine Creative-Commons-Lizenz, wird nicht geladen. Mit Erlaubnis des Urhebers: Datei schicken lassen, dann clip-add")
-            name = f"yt_{vid}.mp4"
-            out, err = ytdlp("-f", "bv*[height<=1920][ext=mp4]+ba[ext=m4a]/b[ext=mp4]", "--merge-output-format", "mp4", "--no-playlist",
-                             "-o", str(d / name), h["url"])
-            if not (d / name).exists():
-                sys.exit(f"{x}: Download fehlgeschlagen\n{err[-400:]}")
-        elif kind == "pixabay" and vid.isdigit():
-            q = urllib.parse.urlencode({"key": pixabay_key(), "id": vid})
-            j = json.loads(fetch(f"{PIXABAY}?{q}"))["hits"]
-            if not j:
-                sys.exit(f"{x}: nicht gefunden")
-            v = j[0]["videos"].get("medium") or j[0]["videos"]["small"]
-            h = dict(title=j[0]["tags"], author=j[0]["user"], url=j[0]["pageURL"], license="Pixabay Content License")
-            name = f"pixabay_{vid}.mp4"
-            (d / name).write_bytes(fetch(v["url"], 200_000_000))
-        else:
-            sys.exit(f"Unbekannte ID: {x} (erwartet yt:... oder pixabay:...)")
-        credit(d, name, title=h["title"], author=h["author"], url=h["url"], license=h["license"])
-        print(f"Geladen: {d / name}")
+    d, bad = theme_dir(a.theme), 0
+    with ThreadPoolExecutor(4) as ex:
+        for name, h, err in ex.map(lambda x: load_clip(x, d), a.ids):
+            if err:
+                bad += 1
+                print(f"{name}: {err}")
+                continue
+            credit(d, name, title=h["title"], author=h["author"], url=h["url"], license=h["license"])
+            print(f"Geladen: {d / name}")
+    if bad:
+        sys.exit(1)
+
+
+def cmd_clip_scenes(a):
+    """Compilation in Szenen zerlegen: eine Zeile pro Szene mit Nummer, Start und Ende."""
+    import cv2
+    import numpy as np
+    for f in map(Path, a.files):
+        cap = cv2.VideoCapture(str(f))
+        fps = cap.get(cv2.CAP_PROP_FPS) or 30
+        w, h = cap.get(cv2.CAP_PROP_FRAME_WIDTH), cap.get(cv2.CAP_PROP_FRAME_HEIGHT)
+        cap.release()
+        w, h = 160, max(2, round(160 * h / w / 2) * 2)
+        p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", str(f), "-an", "-vf", f"fps={fps},scale={w}:{h}:flags=area", "-f", "rawvideo",
+                              "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE, stdin=subprocess.DEVNULL)
+        step, n, prev, last, cuts, th = max(1, round(fps / 5)), 0, None, [], [0], []
+        while len(b := p.stdout.read(w * h * 3)) == w * h * 3:
+            im = np.frombuffer(b, np.uint8).reshape(h, w, 3)
+            if prev is not None:
+                v = float(cv2.absdiff(im, prev).mean())
+                if v > 24 and v > 3 * (np.median(last[-12:]) + 1) and n - cuts[-1] > 0.4 * fps:
+                    cuts.append(n)
+                last.append(v)
+            if n % step == 0:
+                th.append(cv2.imencode(".jpg", im)[1])
+            prev, n = im, n + 1
+        p.wait()
+        cuts.append(n)
+        sc = [(x / fps, y / fps) for x, y in zip(cuts, cuts[1:]) if y - x >= a.min * fps]
+        rows = []
+        for i, (x, y) in enumerate(sc):
+            r = []
+            for t in np.linspace(x + 0.1, y - 0.15, 11):
+                im = cv2.imdecode(th[min(len(th) - 1, round(t * fps / step))], 1)
+                cv2.putText(im, f"{t:.1f}", (3, h - 5), 0, 0.45, (0, 0, 0), 3)
+                cv2.putText(im, f"{t:.1f}", (3, h - 5), 0, 0.45, (0, 255, 255), 1)
+                r.append(im)
+            cv2.putText(r[0], f"#{i + 1}", (3, 18), 0, 0.6, (0, 0, 0), 4)
+            cv2.putText(r[0], f"#{i + 1}", (3, 18), 0, 0.6, (80, 255, 80), 2)
+            rows.append(np.hstack(r))
+        out = ROOT / "output" / "sheets"
+        out.mkdir(parents=True, exist_ok=True)
+        k = max(1, 1500 // h)
+        for i in range(0, len(rows), k):
+            o = out / f"{f.stem}_szenen_{i // k + 1:02d}.jpg"
+            cv2.imencode(".jpg", np.vstack(rows[i:i + k]))[1].tofile(str(o))
+            print(o)
+        write(out / f"{f.stem}_szenen.json", [dict(nr=i + 1, start=round(x, 2), end=round(y, 2)) for i, (x, y) in enumerate(sc)])
+        print(f"{f.name}: {len(sc)} Szenen")
 
 
 def cmd_clip_add(a):
@@ -302,9 +358,12 @@ def register(sub):
     p = sub.add_parser("sound-list", help="Sounds und Sperren anzeigen"); p.set_defaults(f=cmd_sound_list)
     p = sub.add_parser("clip-search", help="frei nutzbare Clips suchen"); p.add_argument("query", nargs="+")
     p.add_argument("--source", choices=["youtube", "pixabay"], default="youtube"); p.add_argument("-n", type=int, default=12)
+    p.add_argument("--compilations", action="store_true", help="auch Sammelvideos bis 15 Minuten")
     p.set_defaults(f=cmd_clip_search)
     p = sub.add_parser("clip-get", help="gefundene Clips laden"); p.add_argument("ids", nargs="+"); p.add_argument("--theme", required=True)
     p.set_defaults(f=cmd_clip_get)
+    p = sub.add_parser("clip-scenes", help="Compilation in Szenen zerlegen"); p.add_argument("files", nargs="+")
+    p.add_argument("--min", type=float, default=2.0, help="kuerzere Szenen weglassen (s)"); p.set_defaults(f=cmd_clip_scenes)
     p = sub.add_parser("clip-add", help="eigenen oder freigegebenen Clip aufnehmen"); p.add_argument("file"); p.add_argument("--theme", required=True)
     p.add_argument("--author", default=""); p.add_argument("--url", default=""); p.add_argument("--title")
     p.add_argument("--permission", required=True, help="z. B. 'eigene Aufnahme' oder 'Erlaubnis per DM vom 02.01.2027'")
