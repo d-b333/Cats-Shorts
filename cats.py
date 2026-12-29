@@ -3,6 +3,8 @@
   python cats.py sounds ORDNER        Sounds aus ORDNER nach sounds/ kopieren (Liste: sounds.json)
   python cats.py sheet VIDEO|ORDNER   Bildbogen mit Zeitangaben, um lustige Momente zu finden
   python cats.py render PLAN.json     Short rendern (1080x1920, 30 fps)
+  python cats.py sound-search | sound-get | sound-add | sound-list    neue Sounds holen, Sperren ansehen
+  python cats.py clip-search | clip-get | clip-add                    Clips mit geklaerter Lizenz holen
 
 Aufbau von PLAN.json: siehe README.md. Alle Zeiten sind Sekunden im Quellvideo.
 """
@@ -17,6 +19,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+
+import sources
 
 ROOT = Path(__file__).resolve().parent
 W, H, FPS, SR = 1080, 1920, 30, 48000
@@ -348,6 +352,11 @@ def cmd_render(a):
     out = ROOT / "output"
     out.mkdir(exist_ok=True)
     clips, warn = plan["clips"], []
+    err = sources.variety(plan, name)
+    if err:
+        print("Zu wenig Abwechslung bei den Sounds:", *err, sep="\n  - ")
+        if not a.force:
+            sys.exit("Nicht gerendert. Plan aendern (python cats.py sound-list) oder mit --force trotzdem rendern.")
     for c in clips:
         if not (base / c["src"]).exists():
             sys.exit(f"Quellvideo fehlt: {base / c['src']}")
@@ -384,6 +393,11 @@ def cmd_render(a):
     if enc.wait():
         sys.exit("ffmpeg konnte das Video nicht schreiben")
     raw.unlink()
+    sources.remember(plan, name)
+    text, missing = sources.credits_text(plan, base)
+    if text:
+        (out / f"{name}_beschreibung.txt").write_text(text, encoding="utf-8")
+    warn += [f"Keine Quelle hinterlegt fuer {m}" for m in missing]
     (out / f"{name}.log.json").write_text(json.dumps(dict(length=round(pos / FPS, 2), clips=log), ensure_ascii=False, indent=1), encoding="utf-8")
     for w in warn:
         print("WARNUNG:", w.encode("ascii", "ignore").decode())
@@ -435,11 +449,15 @@ def cmd_sounds(a):
 
 
 def main():
+    for s in (sys.stdout, sys.stderr):           # Emojis in Titeln auch unter Windows ausgeben
+        s.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description="Katzen-Shorts bauen")
     sub = ap.add_subparsers(required=True)
-    p = sub.add_parser("render"); p.add_argument("plan"); p.set_defaults(f=cmd_render)
+    p = sub.add_parser("render"); p.add_argument("plan")
+    p.add_argument("--force", action="store_true", help="trotz wiederholter Sounds rendern"); p.set_defaults(f=cmd_render)
     p = sub.add_parser("sheet"); p.add_argument("path"); p.add_argument("--fps", type=float, default=5); p.set_defaults(f=cmd_sheet)
     p = sub.add_parser("sounds"); p.add_argument("folders", nargs="+"); p.set_defaults(f=cmd_sounds)
+    sources.register(sub)
     a = ap.parse_args()
     a.f(a)
 

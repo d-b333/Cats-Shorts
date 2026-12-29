@@ -35,6 +35,36 @@ Der zweite Befehl kopiert alle in `sounds.json` genannten Dateien nach `sounds/`
 
 Das Video landet in `output/`, daneben eine `.log.json` mit allen Sound-Zeitpunkten.
 
+## Abwechslung bei den Sounds
+
+`render` bricht ab, wenn ein Reel zu ähnlich klingt. Regeln (oben in `sources.py` änderbar):
+
+- Ein Sound ist nach der Benutzung für die nächsten 2 Reels gesperrt. Ausnahmen: Buzzer und Vine Boom.
+- Jedes Reel braucht mindestens 3 noch nie benutzte Sounds.
+- Kein Sound öfter als 4-mal pro Reel, Vine Boom höchstens 3-mal.
+
+Die beiden Testpläne sind älter als diese Regeln und brauchen `--force`. Der Verlauf steht lokal in `sound_history.json`.
+
+```
+python cats.py sound-list                                   # frei, gesperrt oder neu
+python cats.py sound-search huh cat                         # auf myinstants.com suchen
+python cats.py sound-get huh-cat-meme.mp3 --use "verwirrt"  # laden und eintragen
+python cats.py sound-add "C:/Sounds/boing.wav" --name boing --use "Hüpfen"
+```
+
+Meme-Sounds haben meist keine geklärte Lizenz. Neue Sounds vor dem Einsatz anhören.
+
+## Clips beschaffen
+
+```
+python cats.py clip-search orange cat                       # YouTube, nur Creative Commons, ohne Compilations
+python cats.py clip-search cat --source pixabay             # braucht PIXABAY_API_KEY in .env
+python cats.py clip-get yt:VIDEO_ID --theme "Orange Cats"
+python cats.py clip-add clip.mp4 --theme "Orange Cats" --author "@name" --url "https://…" --permission "Erlaubnis per DM vom 02.01.2027"
+```
+
+`clip-get` lädt nur Videos mit Creative-Commons-Lizenz. Ob der Kanal das Video wirklich selbst gefilmt hat, muss man trotzdem prüfen. Quelle und Lizenz stehen in `clips/<Thema>/credits.json`. Beim Rendern entsteht daraus `output/<Plan>_beschreibung.txt` mit den Quellenangaben für die Videobeschreibung.
+
 ## Aufbau eines Plans
 
 ```json

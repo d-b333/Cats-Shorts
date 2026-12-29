@@ -1,30 +1,217 @@
 {
- "buzzer": {"file": "Top 60 Sound Effects For Editing #1 (2026).mp3", "start": 146.97, "dur": 0.7, "gain": 0, "use": "Karte zwischen den Clips"},
- "vine-boom": {"file": "vine-boom.mp3", "gain": 3, "use": "Standbild, Starren, Schock"},
- "shocked": {"file": "shocked-sound.mp3", "gain": 2, "use": "Katze bemerkt etwas"},
- "bruh": {"file": "bruh.mp3", "gain": 0, "use": "dumme Aktion"},
- "metal-pipe": {"file": "metal-pipe-clang.mp3", "gain": 0, "use": "etwas faellt herunter"},
- "bone-crack": {"file": "bone-crack.mp3", "gain": 0, "use": "Verrenken, Beissen"},
- "punch": {"file": "punch_u4LmMsr.mp3", "gain": 0, "use": "Schlag, Aufprall, Zugreifen"},
- "jump": {"file": "maro-jump-sound-effect_1.mp3", "gain": -2, "use": "Sprung"},
- "whoosh": {"file": "transicion-1.mp3", "gain": -2, "use": "schnelle Bewegung"},
- "fart": {"file": "fart.mp3", "gain": -2, "use": "Durchquetschen, Anstrengung"},
- "xp-error": {"file": "Windows XP Error Sound.mp3", "gain": -2, "use": "Gehirn setzt aus"},
- "triggered": {"file": "Triggered Video Effect Green Screen With Sound (NO COPYRIGHT).mp3", "gain": -4, "use": "Ausrasten, zusammen mit shake"},
- "faaah": {"file": "faaah.mp3", "gain": 0, "use": "Chaos, Panik"},
- "ack": {"file": "ack.mp3", "gain": 0, "use": "Schrei"},
- "oh-my-god": {"file": "oh-my-god-meme.mp3", "gain": 0, "use": "Entsetzen"},
- "oh-my-god-bro": {"file": "oh-my-god-bro-oh-hell-nah-man.mp3", "dur": 3.5, "gain": 0, "use": "Entsetzen, vor dem Schimpfwort abgeschnitten"},
- "meow": {"file": "m-e-o-w.mp3", "gain": 0, "use": "Katze taucht auf"},
- "cat-laugh": {"file": "cat-laugh-meme-1.mp3", "gain": -1, "use": "Katze gewinnt"},
- "yippee": {"file": "yippeeeeeeeeeeeeee.mp3", "gain": 0, "use": "geschafft"},
- "anime-wow": {"file": "anime-wow.mp3", "gain": 0, "use": "Bewunderung"},
- "rizz": {"file": "rizz-sound-effect.mp3", "gain": -1, "use": "Verfuehrerblick, Lecken"},
- "ding": {"file": "ding-sound-effect.mp3", "gain": -2, "use": "Idee"},
- "fail": {"file": "fail-sound-effect.mp3", "gain": 0, "use": "Scheitern"},
- "spongebob-fail": {"file": "spongebob-fail.mp3", "gain": 0, "use": "Scheitern"},
- "romance": {"file": "romanceeeeeeeeeeeeee.mp3", "gain": 0, "use": "Musik: Kuscheln"},
- "dexter": {"file": "dexter-meme.mp3", "gain": 0, "use": "Musik: Spannung, Hoehepunkt nach 5,2 s"},
- "spiderman": {"file": "spiderman-meme-song.mp3", "gain": 0, "use": "Musik: Unfug"},
- "sad-meow": {"file": "sad-meow-song.mp3", "gain": 0, "use": "Musik: traurige Katze"}
+ "buzzer": {
+  "file": "Top 60 Sound Effects For Editing #1 (2026).mp3",
+  "start": 146.97,
+  "dur": 0.7,
+  "gain": 0,
+  "use": "Karte zwischen den Clips"
+ },
+ "vine-boom": {
+  "file": "vine-boom.mp3",
+  "gain": 3,
+  "use": "Standbild, Starren, Schock"
+ },
+ "shocked": {
+  "file": "shocked-sound.mp3",
+  "gain": 2,
+  "use": "Katze bemerkt etwas"
+ },
+ "bruh": {
+  "file": "bruh.mp3",
+  "gain": 0,
+  "use": "dumme Aktion"
+ },
+ "metal-pipe": {
+  "file": "metal-pipe-clang.mp3",
+  "gain": 0,
+  "use": "etwas faellt herunter"
+ },
+ "bone-crack": {
+  "file": "bone-crack.mp3",
+  "gain": 0,
+  "use": "Verrenken, Beissen"
+ },
+ "punch": {
+  "file": "punch_u4LmMsr.mp3",
+  "gain": 0,
+  "use": "Schlag, Aufprall, Zugreifen"
+ },
+ "jump": {
+  "file": "maro-jump-sound-effect_1.mp3",
+  "gain": -2,
+  "use": "Sprung"
+ },
+ "whoosh": {
+  "file": "transicion-1.mp3",
+  "gain": -2,
+  "use": "schnelle Bewegung"
+ },
+ "fart": {
+  "file": "fart.mp3",
+  "gain": -2,
+  "use": "Durchquetschen, Anstrengung"
+ },
+ "xp-error": {
+  "file": "Windows XP Error Sound.mp3",
+  "gain": -2,
+  "use": "Gehirn setzt aus"
+ },
+ "triggered": {
+  "file": "Triggered Video Effect Green Screen With Sound (NO COPYRIGHT).mp3",
+  "gain": -4,
+  "use": "Ausrasten, zusammen mit shake"
+ },
+ "faaah": {
+  "file": "faaah.mp3",
+  "gain": 0,
+  "use": "Chaos, Panik"
+ },
+ "ack": {
+  "file": "ack.mp3",
+  "gain": 0,
+  "use": "Schrei"
+ },
+ "oh-my-god": {
+  "file": "oh-my-god-meme.mp3",
+  "gain": 0,
+  "use": "Entsetzen"
+ },
+ "oh-my-god-bro": {
+  "file": "oh-my-god-bro-oh-hell-nah-man.mp3",
+  "dur": 3.5,
+  "gain": 0,
+  "use": "Entsetzen, vor dem Schimpfwort abgeschnitten"
+ },
+ "meow": {
+  "file": "m-e-o-w.mp3",
+  "gain": 0,
+  "use": "Katze taucht auf"
+ },
+ "cat-laugh": {
+  "file": "cat-laugh-meme-1.mp3",
+  "gain": -1,
+  "use": "Katze gewinnt"
+ },
+ "yippee": {
+  "file": "yippeeeeeeeeeeeeee.mp3",
+  "gain": 0,
+  "use": "geschafft"
+ },
+ "anime-wow": {
+  "file": "anime-wow.mp3",
+  "gain": 0,
+  "use": "Bewunderung"
+ },
+ "rizz": {
+  "file": "rizz-sound-effect.mp3",
+  "gain": -1,
+  "use": "Verfuehrerblick, Lecken"
+ },
+ "ding": {
+  "file": "ding-sound-effect.mp3",
+  "gain": -2,
+  "use": "Idee"
+ },
+ "fail": {
+  "file": "fail-sound-effect.mp3",
+  "gain": 0,
+  "use": "Scheitern"
+ },
+ "spongebob-fail": {
+  "file": "spongebob-fail.mp3",
+  "gain": 0,
+  "use": "Scheitern"
+ },
+ "romance": {
+  "file": "romanceeeeeeeeeeeeee.mp3",
+  "gain": 0,
+  "use": "Musik: Kuscheln"
+ },
+ "dexter": {
+  "file": "dexter-meme.mp3",
+  "gain": 0,
+  "use": "Musik: Spannung, Hoehepunkt nach 5,2 s"
+ },
+ "spiderman": {
+  "file": "spiderman-meme-song.mp3",
+  "gain": 0,
+  "use": "Musik: Unfug"
+ },
+ "sad-meow": {
+  "file": "sad-meow-song.mp3",
+  "gain": 0,
+  "use": "Musik: traurige Katze"
+ },
+ "dizzy": {
+  "file": "Cartoon Confused Dizzy.wav",
+  "gain": 0.0,
+  "use": "verwirrt, schwindelig",
+  "source": "Sonniss GDC 2026 (lizenzfrei, auch kommerziell)"
+ },
+ "boing": {
+  "file": "Accept Boing Crunch.wav",
+  "gain": 0.0,
+  "use": "Huepfen, Abprallen",
+  "source": "Sonniss GDC 2026 (lizenzfrei, auch kommerziell)"
+ },
+ "cartoon-swoosh": {
+  "file": "Cartoon Pull Swoosh Readout.wav",
+  "gain": 0.0,
+  "use": "Anlauf, Zurueckziehen",
+  "source": "Sonniss GDC 2026 (lizenzfrei, auch kommerziell)"
+ },
+ "bass-down": {
+  "file": "Cartoon Transition Bass Down.wav",
+  "gain": 0.0,
+  "use": "Stimmung kippt",
+  "source": "Sonniss GDC 2026 (lizenzfrei, auch kommerziell)"
+ },
+ "bubbles": {
+  "file": "Cartoon Bubbles Short.wav",
+  "gain": 0.0,
+  "use": "Trinken, Denken",
+  "source": "Sonniss GDC 2026 (lizenzfrei, auch kommerziell)"
+ },
+ "rattle": {
+  "file": "Arrow Hit Rattle.wav",
+  "gain": 0.0,
+  "use": "Aufprall mit Nachzittern",
+  "source": "Sonniss GDC 2026 (lizenzfrei, auch kommerziell)"
+ },
+ "shall-be-done": {
+  "file": "Character Elf It Shall Be Done.wav",
+  "gain": 0.0,
+  "use": "Katze fuehrt Plan aus",
+  "source": "Sonniss GDC 2026 (lizenzfrei, auch kommerziell)"
+ },
+ "airy-impact": {
+  "file": "Cartoon Airy Impact Creaks.wav",
+  "gain": 0.0,
+  "use": "Plumpsen",
+  "source": "Sonniss GDC 2026 (lizenzfrei, auch kommerziell)"
+ },
+ "pops": {
+  "file": "Cartoon Pops Random Sequence Reverb.wav",
+  "gain": 0.0,
+  "use": "Pfoten tippeln",
+  "source": "Sonniss GDC 2026 (lizenzfrei, auch kommerziell)"
+ },
+ "vibrato-spin": {
+  "file": "Vibrato Impact Snap Spin Transition.wav",
+  "gain": 0.0,
+  "use": "Drehung, Ausrutschen",
+  "source": "Sonniss GDC 2026 (lizenzfrei, auch kommerziell)"
+ },
+ "pop": {
+  "file": "Interface Pop High Short.wav",
+  "gain": 0.0,
+  "use": "Kopf taucht auf",
+  "source": "Sonniss GDC 2026 (lizenzfrei, auch kommerziell)"
+ },
+ "bird-flutes": {
+  "file": "TOONMisc_Bird Flutes 3_CB Sounddesign_APPlicable Sounds.wav",
+  "gain": 0.0,
+  "use": "benommen, Voegel im Kopf",
+  "source": "Sonniss GDC 2026 (lizenzfrei, auch kommerziell)"
+ }
 }
