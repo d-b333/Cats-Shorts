@@ -4,6 +4,7 @@
   python cats.py sheet VIDEO|ORDNER   Bildbogen mit Zeitangaben, um lustige Momente zu finden
   python cats.py render PLAN.json     Short rendern (1080x1920, 30 fps)
   python cats.py thumb PLAN.json      Thumbnail ohne neues Rendern bauen (1080x1920, JPG)
+  python cats.py upload PLAN.json     auf YouTube hochladen (Standard: privat, vorher einmal upload-login)
   python cats.py sound-search | sound-get | sound-add | sound-list    neue Sounds holen, Sperren ansehen
   python cats.py clip-search | clip-get | clip-add                    Clips suchen und laden
 
@@ -22,6 +23,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 import sources
+import upload
 
 ROOT = Path(__file__).resolve().parent
 W, H, FPS, SR = 1080, 1920, 30, 48000
@@ -563,6 +565,7 @@ def main():
     p = sub.add_parser("thumb"); p.add_argument("plans", nargs="+"); p.set_defaults(f=cmd_thumb)
     p = sub.add_parser("sounds"); p.add_argument("folders", nargs="+"); p.set_defaults(f=cmd_sounds)
     sources.register(sub)
+    upload.register(sub)
     a = ap.parse_args()
     a.f(a)
 

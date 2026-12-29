@@ -6,6 +6,7 @@
 !requirements.txt
 !cats.py
 !sources.py
+!upload.py
 !sounds.json
 !plans/
 !plans/*.json

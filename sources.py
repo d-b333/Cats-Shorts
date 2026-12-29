@@ -374,11 +374,16 @@ def check_post(plan):
     return err
 
 
-def write_post(plan, base, name):
-    """Titel und Beschreibung (Begleittext, Quellen, Tags) nach posts/ und neben das Video schreiben."""
+def post_desc(plan, base):
+    """Beschreibung fuer YouTube: Begleittext, Quellen, Tags."""
     credit_lines, missing = credits_text(plan, base)
     p = plan["post"]
-    desc = "\n\n".join(x for x in (p["text"].strip(), credit_lines.strip(), " ".join("#" + t for t in p["tags"])) if x)
+    return "\n\n".join(x for x in (p["text"].strip(), credit_lines.strip(), " ".join("#" + t for t in p["tags"])) if x), missing
+
+
+def write_post(plan, base, name):
+    """Titel und Beschreibung (Begleittext, Quellen, Tags) nach posts/ und neben das Video schreiben."""
+    p, (desc, missing) = plan["post"], post_desc(plan, base)
     files = [ROOT / "posts" / f"{name}.txt", ROOT / "output" / f"{name}_beschreibung.txt"]
     for f in files:
         f.parent.mkdir(exist_ok=True)

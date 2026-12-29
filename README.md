@@ -64,6 +64,30 @@ Nur das Thumbnail neu bauen: `python cats.py thumb plans/criminal_cats_01.json`
 
 Hochladen am PC: YouTube Studio, Inhalte, Shorts, Short öffnen, unter „Thumbnail“ die Datei hochladen. Das Konto muss dafür bestätigt sein. Die Bilder bleiben lokal, weil sie Szenen aus fremden Videos zeigen.
 
+## Hochladen auf YouTube
+
+Läuft über die YouTube Data API von Google, ohne Zusatzpakete. Standardkontingent: 100 Uploads pro Tag.
+
+Einmalig einrichten:
+
+1. In der [Google Cloud Console](https://console.cloud.google.com/) ein Projekt anlegen und dort die „YouTube Data API v3“ aktivieren.
+2. Den OAuth-Zustimmungsbildschirm einrichten, Zielgruppe „Extern“. Danach den Status auf „In Produktion“ stellen: Im Status „Test“ läuft die Anmeldung nach 7 Tagen ab.
+3. Einen OAuth-Client vom Typ „Desktop-App“ anlegen, die JSON-Datei herunterladen und als `client_secret.json` in diesen Ordner legen.
+4. `python cats.py upload-login` starten und im Browser den Kanal auswählen. Google warnt dabei eventuell vor einer nicht überprüften App, das ist die eigene.
+
+Danach pro Reel:
+
+```
+python cats.py upload plans/criminal_cats_01.json                            privat hochladen
+python cats.py upload plans/criminal_cats_01.json --at "2027-01-02 18:00"    zum Termin veröffentlichen (Ortszeit)
+python cats.py upload plans/criminal_cats_01.json --public                   sofort veröffentlichen
+python cats.py upload plans/criminal_cats_01.json --thumb-only               nur das Thumbnail neu setzen
+```
+
+Titel, Beschreibung, Quellen und Tags kommen aus dem Plan, das Thumbnail aus `output/`. Vor dem Hochladen zeigt der Befehl alles an und fragt nach (`--yes` überspringt das). Ein Reel wird nur mit `--again` ein zweites Mal hochgeladen. Als „speziell für Kinder“ gilt ein Reel nur mit `"kids": true` in `post`.
+
+`client_secret.json`, `youtube_token.json` und `upload_history.json` bleiben lokal und gehören nie ins Repo.
+
 ## Abwechslung bei den Sounds
 
 `render` bricht ab, wenn ein Reel zu ähnlich klingt. Regeln (oben in `sources.py` änderbar):
