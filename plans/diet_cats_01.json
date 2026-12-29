@@ -1,0 +1,263 @@
+{
+ "card": "Diet Cats",
+ "clips": [
+  {
+   "src": "../clips/Compilations/yt_fnAcibi_Knk.mp4",
+   "title": "He just saw his own belly 😭",
+   "start": 50.6,
+   "end": 56.0,
+   "crop": [
+    488,
+    6,
+    944,
+    1068
+   ],
+   "fit": "blur",
+   "audio": null,
+   "cut": [
+    [
+     53.0,
+     54.4
+    ]
+   ],
+   "freeze": [
+    {
+     "t": 52.7,
+     "len": 1.3,
+     "zoom": 1.8,
+     "focus": [
+      0.58,
+      0.4
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 50.7,
+     "s": "tummy-grumble",
+     "len": 1.1
+    },
+    {
+     "t": 51.85,
+     "s": "nuh-uh",
+     "len": 0.85
+    },
+    {
+     "t": 54.43,
+     "s": "banana-cat-cry",
+     "len": 1.3
+    }
+   ]
+  },
+  {
+   "src": "../clips/Compilations/yt_fnAcibi_Knk.mp4",
+   "title": "Cheat day. Regretted it 🍕",
+   "start": 103.25,
+   "end": 107.25,
+   "crop": [
+    600,
+    0,
+    703,
+    1080
+   ],
+   "audio": null,
+   "freeze": [
+    {
+     "t": 107.0,
+     "len": 1.4,
+     "zoom": 1.2,
+     "focus": [
+      0.62,
+      0.52
+     ],
+     "sfx": [
+      {
+       "s": "vine-boom"
+      },
+      {
+       "s": "cat-vomit",
+       "dt": 0.25,
+       "len": 1.15
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 103.3,
+     "s": "metal-gear-alert",
+     "len": 0.9
+    },
+    {
+     "t": 104.3,
+     "s": "minecraft-eating",
+     "len": 0.8
+    },
+    {
+     "t": 105.2,
+     "s": "kitchen-nightmare",
+     "len": 1.8
+    }
+   ]
+  },
+  {
+   "src": "../clips/Compilations/yt_fnAcibi_Knk.mp4",
+   "title": "Tried to catch dinner himself 🐟",
+   "start": 132.4,
+   "end": 136.95,
+   "crop": [
+    730,
+    0,
+    703,
+    1080
+   ],
+   "audio": null,
+   "freeze": [
+    {
+     "t": 135.27,
+     "len": 2.0,
+     "zoom": 1.6,
+     "focus": [
+      0.4,
+      0.52
+     ],
+     "sfx": [
+      {
+       "s": "be-right-back",
+       "len": 2.0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 132.45,
+     "s": "evil-cat-laugh",
+     "len": 1.3
+    },
+    {
+     "t": 134.0,
+     "s": "bass-down",
+     "len": 1.2
+    },
+    {
+     "t": 135.55,
+     "s": "cartoon-splash"
+    },
+    {
+     "t": 135.95,
+     "s": "spongebob-fail",
+     "len": 0.95
+    }
+   ]
+  },
+  {
+   "src": "../clips/Compilations/yt_fnAcibi_Knk.mp4",
+   "title": "3 AM. Found the snack thief 👀",
+   "start": 75.9,
+   "end": 81.2,
+   "crop": [
+    640,
+    4,
+    700,
+    1076
+   ],
+   "audio": null,
+   "cut": [
+    [
+     79.0,
+     80.4
+    ]
+   ],
+   "freeze": [
+    {
+     "t": 78.7,
+     "len": 1.3,
+     "zoom": 1.8,
+     "focus": [
+      0.72,
+      0.4
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 75.95,
+     "s": "tummy-grumble",
+     "len": 0.9
+    },
+    {
+     "t": 76.95,
+     "s": "metal-gear-alert"
+    },
+    {
+     "t": 77.9,
+     "s": "minecraft-eating",
+     "len": 0.75
+    },
+    {
+     "t": 80.45,
+     "s": "nope"
+    },
+    {
+     "t": 80.85,
+     "s": "cartoon-splash",
+     "speed": 0.8
+    }
+   ],
+   "bright": 1.6
+  },
+  {
+   "src": "../clips/Compilations/yt_fnAcibi_Knk.mp4",
+   "title": "Diet over. He lives here now 🗑️",
+   "start": 45.9,
+   "end": 49.4,
+   "crop": [
+    420,
+    0,
+    1000,
+    1080
+   ],
+   "fit": "blur",
+   "audio": null,
+   "freeze": [
+    {
+     "t": 49.0,
+     "len": 2.3,
+     "zoom": 1.5,
+     "focus": [
+      0.62,
+      0.55
+     ],
+     "sfx": [
+      {
+       "s": "sad-hamster",
+       "len": 2.6
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 46.0,
+     "s": "dramatic-surprise",
+     "len": 1.0
+    },
+    {
+     "t": 47.1,
+     "s": "minecraft-eating",
+     "len": 0.7
+    },
+    {
+     "t": 47.9,
+     "s": "bo-womp"
+    },
+    {
+     "t": 48.25,
+     "s": "xp-shutdown",
+     "len": 0.75
+    }
+   ]
+  }
+ ]
+}

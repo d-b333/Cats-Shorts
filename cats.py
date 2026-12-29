@@ -4,7 +4,7 @@
   python cats.py sheet VIDEO|ORDNER   Bildbogen mit Zeitangaben, um lustige Momente zu finden
   python cats.py render PLAN.json     Short rendern (1080x1920, 30 fps)
   python cats.py sound-search | sound-get | sound-add | sound-list    neue Sounds holen, Sperren ansehen
-  python cats.py clip-search | clip-get | clip-add                    Clips mit geklaerter Lizenz holen
+  python cats.py clip-search | clip-get | clip-add                    Clips suchen und laden
 
 Aufbau von PLAN.json: siehe README.md. Alle Zeiten sind Sekunden im Quellvideo.
 """
@@ -225,7 +225,7 @@ def clip_frames(c, base, tl):
     cover = c.get("fit") == "cover" or (c.get("fit") != "blur" and 0.93 < ar < 1.07)
     n = tl[-1][0] + 1
     p = subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-ss", str(c["start"]), "-i", str(src), "-an", "-vf",
-                          f"fps={FPS},crop={w}:{h}:{x}:{y}", "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
+                          f"fps={FPS},crop={w}:{h}:{x}:{y},eq=gamma={float(c.get('bright', 1))}", "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
                          stdout=subprocess.PIPE, stdin=subprocess.DEVNULL)
     title = text_image(c["title"], W, BAR, 76, 2)
     rng = np.random.default_rng(7)

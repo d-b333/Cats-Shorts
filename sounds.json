@@ -273,5 +273,91 @@
   "gain": 0.0,
   "use": "Gehirn faehrt herunter",
   "source": "https://www.myinstants.com/media/sounds/clean-windows-xp-shutdown-sound.mp3"
+ },
+ "tummy-grumble": {
+  "file": "tummy-grumble-sound-effect.mp3",
+  "gain": 0.0,
+  "use": "Hunger, Magen knurrt",
+  "source": "https://www.myinstants.com/media/sounds/tummy-grumble-sound-effect.mp3"
+ },
+ "banana-cat-cry": {
+  "file": "cry-banana-cat.mp3",
+  "gain": 0.0,
+  "use": "Katze weint",
+  "source": "https://www.myinstants.com/media/sounds/cry-banana-cat.mp3"
+ },
+ "evil-cat-laugh": {
+  "file": "evil-cat-laugh.mp3",
+  "gain": 0.0,
+  "use": "Katze plant Unsinn",
+  "source": "https://www.myinstants.com/media/sounds/evil-cat-laugh.mp3"
+ },
+ "cartoon-splash": {
+  "file": "cartoonsplash.mp3",
+  "gain": 0.0,
+  "use": "faellt ins Wasser",
+  "source": "https://www.myinstants.com/media/sounds/cartoonsplash.mp3"
+ },
+ "cat-vomit": {
+  "file": "cat-vomit.mp3",
+  "gain": 0.0,
+  "use": "Ekel, Wuergen",
+  "source": "https://www.myinstants.com/media/sounds/cat-vomit.mp3",
+  "start": 7.05,
+  "dur": 1.5
+ },
+ "kitchen-nightmare": {
+  "file": "kitchen-nightmare-dramatic-sound-effect.mp3",
+  "gain": 0.0,
+  "use": "Drama beim Essen",
+  "source": "https://www.myinstants.com/media/sounds/kitchen-nightmare-dramatic-sound-effect.mp3"
+ },
+ "metal-gear-alert": {
+  "file": "metal-gear-alert-sound-effect_XKoHReZ.mp3",
+  "gain": 0.0,
+  "use": "erwischt, entdeckt",
+  "source": "https://www.myinstants.com/media/sounds/metal-gear-alert-sound-effect_XKoHReZ.mp3"
+ },
+ "dramatic-surprise": {
+  "file": "vine-dramatic-surprise.mp3",
+  "gain": 0.0,
+  "use": "grosser Schock",
+  "source": "https://www.myinstants.com/media/sounds/vine-dramatic-surprise.mp3"
+ },
+ "nope": {
+  "file": "engineer_no01.mp3",
+  "gain": 0.0,
+  "use": "Ablehnung",
+  "source": "https://www.myinstants.com/media/sounds/engineer_no01.mp3"
+ },
+ "bo-womp": {
+  "file": "bo-womp.mp3",
+  "gain": 0.0,
+  "use": "Enttaeuschung",
+  "source": "https://www.myinstants.com/media/sounds/bo-womp.mp3"
+ },
+ "minecraft-eating": {
+  "file": "nom-nom-nom_gPJiWn4.mp3",
+  "gain": 0.0,
+  "use": "Fressen",
+  "source": "https://www.myinstants.com/media/sounds/nom-nom-nom_gPJiWn4.mp3"
+ },
+ "sad-hamster": {
+  "file": "sad-hamster-violin-meme.mp3",
+  "gain": 0.0,
+  "use": "Musik: Mitleid",
+  "source": "https://www.myinstants.com/media/sounds/sad-hamster-violin-meme.mp3"
+ },
+ "nuh-uh": {
+  "file": "thanos-says-nuh-uh.mp3",
+  "gain": 0.0,
+  "use": "Nein",
+  "source": "https://www.myinstants.com/media/sounds/thanos-says-nuh-uh.mp3"
+ },
+ "be-right-back": {
+  "file": "macdoodleers-well-be-right-back.mp3",
+  "gain": 0.0,
+  "use": "Abbruch vor dem Chaos",
+  "source": "https://www.myinstants.com/media/sounds/macdoodleers-well-be-right-back.mp3"
  }
 }

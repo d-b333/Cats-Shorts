@@ -57,7 +57,7 @@ Meme-Sounds haben meist keine geklärte Lizenz. Neue Sounds vor dem Einsatz anh�
 ## Clips beschaffen
 
 ```
-python cats.py clip-search orange cat                       # YouTube, nur Creative Commons, ohne Compilations
+python cats.py clip-search orange cat                       # YouTube, ohne Compilations (mit --cc nur Creative Commons)
 python cats.py clip-search funny cats --compilations          # auch Compilations, bis 15 Minuten
 python cats.py clip-search cat --source pixabay             # braucht PIXABAY_API_KEY in .env
 python cats.py clip-get yt:VIDEO_ID --theme "Orange Cats"
@@ -67,7 +67,7 @@ python cats.py clip-add clip.mp4 --theme "Orange Cats" --author "@name" --url "h
 
 `clip-scenes` legt pro Video Übersichtsbilder mit Szenennummern und Zeiten in `output/sheets/` ab. Daraus die Szenen aussuchen und Start und Ende in den Plan übernehmen.
 
-`clip-get` lädt nur Videos mit Creative-Commons-Lizenz. Ob der Kanal das Video wirklich selbst gefilmt hat, muss man trotzdem prüfen. Quelle und Lizenz stehen in `clips/<Thema>/credits.json`. Beim Rendern entsteht daraus `output/<Plan>_beschreibung.txt` mit den Quellenangaben für die Videobeschreibung.
+`clip-search` zeigt die Lizenz an: `CC-BY` oder `Standard`. Bei `Standard` gibt es keine Nutzungserlaubnis, der Rechteinhaber kann das Video sperren lassen. Quelle und Lizenz stehen in `clips/<Thema>/credits.json`. Beim Rendern entsteht daraus `output/<Plan>_beschreibung.txt` mit den Quellenangaben für die Videobeschreibung.
 
 ## Aufbau eines Plans
 
@@ -89,6 +89,7 @@ Alle Zeiten `t` sind Sekunden im Quellvideo, `src` ist relativ zur Plandatei.
 | `fit` | `cover` füllt die Fläche, `blur` zeigt das ganze Bild vor unscharfem Hintergrund (Standard: automatisch) |
 | `cut` | Stellen, die herausfallen: `[[von, bis]]` |
 | `freeze` | Standbild mit Zoom auf `focus` (Anteile 0 bis 1). Ohne `sfx` spielt der Vine Boom |
+| `bright` | dunkle Clips aufhellen, z. B. `1.5` (Standard: `1`) |
 | `shake` | Bild wackelt: `[[von, bis]]` |
 | `sfx` | Soundeffekte, optional `gain` (dB), `len` (Sekunden), `speed` (schneller = höher) und `dt` (Versatz) |
 | `music` | wie `sfx`, aber leiser und unter Effekten abgesenkt |
