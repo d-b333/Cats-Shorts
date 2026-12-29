@@ -1,0 +1,305 @@
+{
+ "card": "Criminal Cats",
+ "clips": [
+  {
+   "src": "../clips/Compilations/yt_x8jL8sujPow.mp4",
+   "title": "Step 1: Cut the power 💡",
+   "start": 183.0,
+   "end": 187.35,
+   "crop": [
+    640,
+    0,
+    703,
+    1080
+   ],
+   "audio": null,
+   "cut": [
+    [
+     183.6,
+     184.4
+    ]
+   ],
+   "music": [
+    {
+     "t": 183.0,
+     "s": "mission-impossible",
+     "gain": 7,
+     "len": 2.4
+    }
+   ],
+   "freeze": [
+    {
+     "t": 185.6,
+     "len": 1.1,
+     "zoom": 1.6,
+     "focus": [
+      0.59,
+      0.3
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 185.7,
+     "s": "light-switch"
+    },
+    {
+     "t": 185.85,
+     "s": "usb-disconnect",
+     "len": 0.6
+    },
+    {
+     "t": 186.4,
+     "s": "run-vine",
+     "len": 0.95
+    }
+   ]
+  },
+  {
+   "src": "../clips/Compilations/yt_x8jL8sujPow.mp4",
+   "title": "Step 2: Steal a... cucumber? 🥒",
+   "start": 53.9,
+   "end": 61.4,
+   "crop": [
+    540,
+    0,
+    900,
+    1080
+   ],
+   "fit": "blur",
+   "bright": 1.5,
+   "audio": null,
+   "cut": [
+    [
+     55.7,
+     58.9
+    ]
+   ],
+   "freeze": [
+    {
+     "t": 60.35,
+     "len": 1.4,
+     "zoom": 1.5,
+     "focus": [
+      0.5,
+      0.48
+     ],
+     "sfx": [
+      {
+       "s": "wait-what",
+       "len": 1.4
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 54.0,
+     "s": "tiptoe",
+     "len": 1.7
+    },
+    {
+     "t": 59.0,
+     "s": "tiptoe",
+     "len": 1.2
+    },
+    {
+     "t": 60.6,
+     "s": "bruh"
+    }
+   ]
+  },
+  {
+   "src": "../clips/Compilations/yt_x8jL8sujPow.mp4",
+   "title": "Step 3: Leave without a sound 🤫",
+   "start": 231.1,
+   "end": 235.05,
+   "crop": [
+    580,
+    0,
+    980,
+    1080
+   ],
+   "fit": "blur",
+   "audio": null,
+   "cut": [
+    [
+     231.7,
+     232.2
+    ]
+   ],
+   "freeze": [
+    {
+     "t": 233.3,
+     "len": 1.2,
+     "zoom": 1.6,
+     "focus": [
+      0.47,
+      0.4
+     ]
+    },
+    {
+     "t": 234.95,
+     "len": 2.5,
+     "zoom": 1.2,
+     "focus": [
+      0.4,
+      0.7
+     ],
+     "sfx": [
+      {
+       "s": "mission-failed",
+       "len": 2.6
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 231.2,
+     "s": "cartoon-slip"
+    },
+    {
+     "t": 232.21,
+     "s": "faaah",
+     "len": 0.9
+    },
+    {
+     "t": 233.5,
+     "s": "bonk"
+    },
+    {
+     "t": 233.8,
+     "s": "plankton-augh",
+     "len": 0.8
+    },
+    {
+     "t": 234.35,
+     "s": "crash-shatter",
+     "len": 0.6
+    }
+   ]
+  },
+  {
+   "src": "../clips/Compilations/yt_x8jL8sujPow.mp4",
+   "title": "Step 4: Hide from the police 🚔",
+   "start": 47.95,
+   "end": 53.5,
+   "crop": [
+    700,
+    0,
+    703,
+    1080
+   ],
+   "audio": null,
+   "cut": [
+    [
+     51.7,
+     52.8
+    ]
+   ],
+   "freeze": [
+    {
+     "t": 53.2,
+     "len": 2.1,
+     "zoom": 1.08,
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "sfx": [
+      {
+       "s": "caught-in-4k",
+       "len": 2.2
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 48.0,
+     "s": "police-woop",
+     "len": 1.6
+    },
+    {
+     "t": 49.75,
+     "s": "crickets",
+     "len": 1.9
+    }
+   ]
+  },
+  {
+   "src": "../clips/Compilations/yt_x8jL8sujPow.mp4",
+   "title": "Caught. Plays dead 💀",
+   "start": 278.3,
+   "end": 285.6,
+   "crop": [
+    780,
+    0,
+    703,
+    1080
+   ],
+   "audio": null,
+   "cut": [
+    [
+     279.9,
+     282.8
+    ]
+   ],
+   "freeze": [
+    {
+     "t": 279.6,
+     "len": 1.1,
+     "zoom": 1.9,
+     "focus": [
+      0.44,
+      0.28
+     ]
+    },
+    {
+     "t": 285.5,
+     "len": 1.7,
+     "zoom": 1.4,
+     "focus": [
+      0.4,
+      0.62
+     ],
+     "sfx": [
+      {
+       "s": "galaxy-brain",
+       "len": 1.8
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 278.35,
+     "s": "dun-dun",
+     "len": 1.2
+    },
+    {
+     "t": 282.85,
+     "s": "awkward",
+     "len": 0.7
+    },
+    {
+     "t": 284.5,
+     "s": "bonk"
+    },
+    {
+     "t": 284.7,
+     "s": "light-switch"
+    }
+   ],
+   "music": [
+    {
+     "t": 283.0,
+     "s": "sad-meow",
+     "gain": 5,
+     "len": 2.5
+    }
+   ]
+  }
+ ]
+}

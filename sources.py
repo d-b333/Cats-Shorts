@@ -10,6 +10,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -216,28 +217,29 @@ def yt_info(vid):
         return None
     i = json.loads(out)
     return dict(id=f"yt:{vid}", title=i["title"], seconds=i.get("duration") or 0, author=i.get("channel") or i.get("uploader") or "?",
-                url=f"https://www.youtube.com/watch?v={vid}", license=i.get("license") or "Standard", size=f"{i.get('width')}x{i.get('height')}")
+                url=f"https://www.youtube.com/watch?v={vid}", license=i.get("license") or "Standard", date=i.get("upload_date") or "", size=f"{i.get('width')}x{i.get('height')}")
 
 
 COMPILATION = re.compile(r"compilation|try not to laugh|best of|funniest|\d+ ?min|part ?\d|#\d+", re.I)
 
 
-def youtube(query, n, comp=False, cc=False):
-    """YouTube-Videos suchen. comp=True nimmt auch Sammelvideos, cc=True nur Videos mit CC-BY-Lizenz."""
-    u = "https://www.youtube.com/results?" + urllib.parse.urlencode({"search_query": query, "sp": "EgIwAQ==" if cc else "EgIQAQ=="})
+def youtube(query, n, comp=False, cc=False, months=0):
+    """YouTube-Videos suchen. comp=True nimmt auch Sammelvideos, cc=True nur Videos mit CC-BY-Lizenz, months=6 nur Videos aus den letzten 6 Monaten."""
+    oldest = f"{date.today() - timedelta(days=round(months * 30.5)):%Y%m%d}" if months else ""
+    u = "https://www.youtube.com/results?" + urllib.parse.urlencode({"search_query": query, "sp": "EgIwAQ==" if cc else "EgQIBRAB" if 0 < months <= 12 else "EgIQAQ=="})
     out, err = ytdlp("--flat-playlist", "-j", "--playlist-end", str(n * 3), u)
     c = [json.loads(x) for x in out.splitlines() if x.startswith("{")]
     c = [x for x in c if x.get("id") and 0 < (x.get("duration") or 0) <= (900 if comp else 180)
          and (comp or not COMPILATION.search(x.get("title") or ""))]
     with ThreadPoolExecutor(4) as ex:
-        return [i for i in ex.map(yt_info, [x["id"] for x in c[:n]]) if i and (not cc or i["license"] == CC)]
+        return [i for i in ex.map(yt_info, [x["id"] for x in c[:n]]) if i and (not cc or i["license"] == CC) and i["date"] >= oldest]
 
 
 def cmd_clip_search(a):
     q = " ".join(a.query)
-    hits = pixabay(q, a.n) if a.source == "pixabay" else youtube(q, a.n, a.compilations, a.cc)
+    hits = pixabay(q, a.n) if a.source == "pixabay" else youtube(q, a.n, a.compilations, a.cc, a.months)
     for h in hits:
-        print(f"{h['id']:22} {h['seconds']:4.0f} s {h['size']:>10}  {'CC-BY' if h['license'] == CC else h['license'][:8]:8}  {h['title'][:60]}  | {h['author']} | {h['url']}")
+        print(f"{h['id']:22} {h['seconds']:4.0f} s {h['size']:>10}  {h.get('date', ''):8}  {'CC-BY' if h['license'] == CC else h['license'][:8]:8}  {h['title'][:60]}  | {h['author']} | {h['url']}")
     print(f"{len(hits)} Clips. Vor dem Laden ansehen, dann: python cats.py clip-get ID --theme \"Orange Cats\"")
 
 
@@ -361,7 +363,9 @@ def register(sub):
     p = sub.add_parser("clip-search", help="Clips suchen"); p.add_argument("query", nargs="+")
     p.add_argument("--source", choices=["youtube", "pixabay"], default="youtube"); p.add_argument("-n", type=int, default=12)
     p.add_argument("--compilations", action="store_true", help="auch Sammelvideos bis 15 Minuten")
-    p.add_argument("--cc", action="store_true", help="nur Videos mit Creative-Commons-Lizenz"); p.set_defaults(f=cmd_clip_search)
+    p.add_argument("--cc", action="store_true", help="nur Videos mit Creative-Commons-Lizenz")
+    p.add_argument("--months", type=float, default=0, help="nur Videos, die hoechstens so viele Monate alt sind")
+    p.set_defaults(f=cmd_clip_search)
     p = sub.add_parser("clip-get", help="gefundene Clips laden"); p.add_argument("ids", nargs="+"); p.add_argument("--theme", required=True)
     p.set_defaults(f=cmd_clip_get)
     p = sub.add_parser("clip-scenes", help="Compilation in Szenen zerlegen"); p.add_argument("files", nargs="+")

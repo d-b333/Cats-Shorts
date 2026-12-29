@@ -359,5 +359,109 @@
   "gain": 0.0,
   "use": "Abbruch vor dem Chaos",
   "source": "https://www.myinstants.com/media/sounds/macdoodleers-well-be-right-back.mp3"
+ },
+ "mission-impossible": {
+  "file": "m3.mp3",
+  "gain": 0.0,
+  "use": "Musik: Plan, Schleichen",
+  "source": "https://www.myinstants.com/media/sounds/m3.mp3"
+ },
+ "tiptoe": {
+  "file": "cartoon-tiptoeing.mp3",
+  "gain": 0.0,
+  "use": "Schleichen",
+  "source": "https://www.myinstants.com/media/sounds/cartoon-tiptoeing.mp3"
+ },
+ "usb-disconnect": {
+  "file": "disconnect.mp3",
+  "gain": 0.0,
+  "use": "etwas geht aus",
+  "source": "https://www.myinstants.com/media/sounds/disconnect.mp3"
+ },
+ "caught-in-4k": {
+  "file": "caseoh-caught-in-4k-bud.mp3",
+  "gain": 0.0,
+  "use": "erwischt",
+  "source": "https://www.myinstants.com/media/sounds/caseoh-caught-in-4k-bud.mp3"
+ },
+ "bonk": {
+  "file": "bonk_7zPAD7C.mp3",
+  "gain": 0.0,
+  "use": "Schlag auf den Kopf",
+  "source": "https://www.myinstants.com/media/sounds/bonk_7zPAD7C.mp3"
+ },
+ "crash-shatter": {
+  "file": "crash-metal-shatter.mp3",
+  "gain": 0.0,
+  "use": "alles faellt um",
+  "source": "https://www.myinstants.com/media/sounds/crash-metal-shatter.mp3"
+ },
+ "mission-failed": {
+  "file": "mission-failed-well-get-em-next-time-sound-effect-zxhixnbk.mp3",
+  "gain": 0.0,
+  "use": "Plan gescheitert",
+  "source": "https://www.myinstants.com/media/sounds/mission-failed-well-get-em-next-time-sound-effect-zxhixnbk.mp3"
+ },
+ "mission-passed": {
+  "file": "gta-san-andreas-mission-complete-sound-hq.mp3",
+  "gain": 0.0,
+  "use": "Triumph",
+  "source": "https://www.myinstants.com/media/sounds/gta-san-andreas-mission-complete-sound-hq.mp3"
+ },
+ "awkward": {
+  "file": "awkward-moment.mp3",
+  "gain": 0.0,
+  "use": "peinliche Stille",
+  "source": "https://www.myinstants.com/media/sounds/awkward-moment.mp3"
+ },
+ "wait-what": {
+  "file": "wait-wait-wait-what-the-hell-legend-sound.mp3",
+  "gain": 0.0,
+  "use": "Mensch versteht nichts",
+  "source": "https://www.myinstants.com/media/sounds/wait-wait-wait-what-the-hell-legend-sound.mp3"
+ },
+ "cartoon-slip": {
+  "file": "cartoonslip.mp3",
+  "gain": 0.0,
+  "use": "Ausrutschen",
+  "source": "https://www.myinstants.com/media/sounds/cartoonslip.mp3"
+ },
+ "plankton-augh": {
+  "file": "plankton-augh.mp3",
+  "gain": 0.0,
+  "use": "Schmerz",
+  "source": "https://www.myinstants.com/media/sounds/plankton-augh.mp3"
+ },
+ "galaxy-brain": {
+  "file": "galaxy-brain-meme.mp3",
+  "gain": 0.0,
+  "use": "genialer Plan",
+  "source": "https://www.myinstants.com/media/sounds/galaxy-brain-meme.mp3"
+ },
+ "light-switch": {
+  "file": "light-switch-on.mp3",
+  "gain": 0.0,
+  "use": "Licht an oder aus",
+  "source": "https://www.myinstants.com/media/sounds/light-switch-on.mp3",
+  "start": 0.85,
+  "dur": 0.5
+ },
+ "police-woop": {
+  "file": "woop-police.mp3",
+  "gain": 0.0,
+  "use": "Polizei",
+  "source": "https://www.myinstants.com/media/sounds/woop-police.mp3"
+ },
+ "dun-dun": {
+  "file": "law-order-dun-dun.mp3",
+  "gain": 0.0,
+  "use": "Verhoer, Urteil",
+  "source": "https://www.myinstants.com/media/sounds/law-order-dun-dun.mp3"
+ },
+ "crickets": {
+  "file": "awkward-cricket-sound-effect_YK6dDJG.mp3",
+  "gain": 0.0,
+  "use": "peinliche Stille",
+  "source": "https://www.myinstants.com/media/sounds/awkward-cricket-sound-effect_YK6dDJG.mp3"
  }
 }
