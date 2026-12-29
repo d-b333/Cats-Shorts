@@ -1,0 +1,19 @@
+{"card": "Orange Cats", "clips": [
+ {"src": "../clips/alte_shorts/catnip.mp4", "title": "Orange cat lost his only braincell 💀", "start": 15.2, "end": 22.4, "crop": [68, 110, 584, 1060],
+  "freeze": [{"t": 20.35, "len": 1.0, "zoom": 1.9, "focus": [0.42, 0.38]}],
+  "sfx": [{"t": 15.6, "s": "ding"}, {"t": 16.4, "s": "whoosh"}, {"t": 17.6, "s": "metal-pipe", "len": 0.65}, {"t": 18.2, "s": "oh-my-god-bro", "len": 1.25},
+          {"t": 19.45, "s": "metal-pipe", "speed": 0.85, "gain": -2, "len": 0.7}, {"t": 20.1, "s": "jump"}, {"t": 20.8, "s": "punch"},
+          {"t": 21.5, "s": "metal-pipe", "speed": 1.25, "len": 0.5}, {"t": 21.95, "s": "faaah"}]},
+ {"src": "../clips/alte_shorts/catnip.mp4", "title": "So he went looking for it 😭", "start": 23.9, "end": 31.4, "crop": [62, 110, 596, 1060],
+  "freeze": [{"t": 30.45, "len": 1.2, "zoom": 2.2, "focus": [0.52, 0.57], "sfx": [{"s": "vine-boom"}, {"s": "anime-wow", "dt": 0.8, "len": 0.8}]}],
+  "sfx": [{"t": 24.3, "s": "meow"}, {"t": 25.7, "s": "shocked"}, {"t": 27.1, "s": "fart"}, {"t": 28.0, "s": "fart", "speed": 0.8},
+          {"t": 29.15, "s": "yippee", "len": 1.2}, {"t": 30.9, "s": "bruh"}]},
+ {"src": "../clips/alte_shorts/catnip.mp4", "title": "Braincell rebooting... 🧠", "start": 0.8, "end": 6.4, "crop": [0, 110, 720, 1060],
+  "shake": [[5.4, 6.4]],
+  "sfx": [{"t": 1.75, "s": "xp-error"}, {"t": 2.75, "s": "xp-error"}, {"t": 3.75, "s": "xp-error", "speed": 1.1}, {"t": 4.6, "s": "xp-error", "speed": 1.2},
+          {"t": 5.4, "s": "triggered", "len": 1.0}]},
+ {"src": "../clips/alte_shorts/catnip.mp4", "title": "404: Braincell not found 💀", "start": 7.6, "end": 13.4, "crop": [0, 110, 720, 1060],
+  "music": [{"t": 7.6, "s": "romance", "len": 4.7, "gain": 3}],
+  "freeze": [{"t": 12.3, "len": 1.2, "zoom": 1.9, "focus": [0.52, 0.29]}],
+  "sfx": [{"t": 10.1, "s": "rizz"}, {"t": 12.45, "s": "bruh"}]}
+]}

@@ -1,0 +1,10 @@
+# Repo ist oeffentlich: keine Videos, Sounds oder Zugangsdaten hochladen
+*
+!.gitignore
+!.gitattributes
+!README.md
+!requirements.txt
+!cats.py
+!sounds.json
+!plans/
+!plans/*.json

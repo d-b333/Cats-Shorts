@@ -1,0 +1,20 @@
+{"card": "Greedy Cats", "clips": [
+ {"src": "../clips/alte_shorts/greed.mp4", "title": "Caught stealing in 4K 📸", "start": 0.1, "end": 7.9, "crop": [62, 110, 596, 1060], "cut": [[1.85, 3.25]],
+  "freeze": [{"t": 1.6, "len": 1.1, "zoom": 1.9, "focus": [0.66, 0.42]}],
+  "sfx": [{"t": 0.4, "s": "ding"}, {"t": 4.0, "s": "punch"}, {"t": 4.6, "s": "oh-my-god", "len": 1.0}, {"t": 6.3, "s": "ack", "len": 0.9}, {"t": 7.45, "s": "whoosh"}, {"t": 7.5, "s": "faaah"}]},
+ {"src": "../clips/alte_shorts/greed.mp4", "title": "Someone opened the fridge 💀", "start": 8.7, "end": 12.7, "crop": [40, 110, 640, 1060], "fit": "cover",
+  "freeze": [{"t": 10.42, "len": 1.1, "zoom": 1.7, "focus": [0.65, 0.3], "sfx": [{"s": "shocked"}]}],
+  "sfx": [{"t": 9.4, "s": "rizz", "len": 0.9}, {"t": 10.55, "s": "jump"}, {"t": 10.8, "s": "whoosh"}, {"t": 11.4, "s": "oh-my-god-bro", "len": 1.3}]},
+ {"src": "../clips/alte_shorts/greed.mp4", "title": "No thoughts. Only soup 🍲", "start": 13.5, "end": 18.6, "crop": [60, 110, 600, 1060],
+  "music": [{"t": 13.5, "s": "spiderman", "gain": 3}],
+  "sfx": [{"t": 15.0, "s": "yippee", "len": 1.4}, {"t": 16.9, "s": "cat-laugh", "len": 1.7}]},
+ {"src": "../clips/alte_shorts/greed.mp4", "title": "He would sell the house for ham 😭", "start": 20.7, "end": 27.2, "crop": [0, 108, 720, 1170],
+  "music": [{"t": 20.7, "s": "dexter", "gain": 4, "len": 6.4}],
+  "freeze": [{"t": 25.9, "len": 1.0, "zoom": 1.6, "focus": [0.37, 0.4]}],
+  "sfx": [{"t": 22.4, "s": "ding"}, {"t": 23.3, "s": "rizz"}, {"t": 26.1, "s": "bone-crack"}, {"t": 26.4, "s": "cat-laugh", "len": 0.8}]},
+ {"src": "../clips/alte_shorts/black.mp4", "title": "And he STILL wants seconds 💀", "start": 6.9, "end": 12.8, "crop": [0, 108, 720, 1170],
+  "music": [{"t": 8.6, "s": "sad-meow", "gain": 4}],
+  "freeze": [{"t": 7.95, "len": 1.1, "zoom": 1.9, "focus": [0.77, 0.56]},
+             {"t": 12.3, "len": 1.4, "zoom": 2.0, "focus": [0.5, 0.3], "sfx": [{"s": "vine-boom"}]}],
+  "sfx": [{"t": 7.2, "s": "meow", "len": 0.7}, {"t": 10.95, "s": "bruh"}]}
+]}

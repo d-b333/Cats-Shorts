@@ -1,0 +1,448 @@
+"""Katzen-Shorts: Clip mit Ueberschrift -> Buzzer-Karte -> naechster Clip, mit Meme-Sounds.
+
+  python cats.py sounds ORDNER        Sounds aus ORDNER nach sounds/ kopieren (Liste: sounds.json)
+  python cats.py sheet VIDEO|ORDNER   Bildbogen mit Zeitangaben, um lustige Momente zu finden
+  python cats.py render PLAN.json     Short rendern (1080x1920, 30 fps)
+
+Aufbau von PLAN.json: siehe README.md. Alle Zeiten sind Sekunden im Quellvideo.
+"""
+import argparse
+import json
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import cv2
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parent
+W, H, FPS, SR = 1080, 1920, 30, 48000
+BAR = 260                      # schwarzer Balken mit Ueberschrift
+AW, AH = W, H - BAR            # Flaeche fuer den Clip
+CARD = 20                      # Buzzer-Karte: 0,67 s
+Q = SR // FPS                  # Audio-Samples pro Bild
+CLIP_LUFS, OUT_LUFS = -21.0, -14.0
+SFX_DB = -12.0                 # lautestes 50-ms-Fenster jedes Sounds
+DUCK = 0.4                     # Clipton unter einem Soundeffekt
+VIDEO = {".mp4", ".mov", ".webm", ".mkv", ".m4v"}
+
+
+def run(args, **k):
+    return subprocess.run(["ffmpeg", "-y", "-hide_banner", *map(str, args)], stdin=subprocess.DEVNULL, check=True, **k)
+
+
+# ---------------------------------------------------------------- Sounds
+
+def sound_list():
+    return json.loads((ROOT / "sounds.json").read_text(encoding="utf-8"))
+
+
+def decode_audio(path, start=0.0, dur=None):
+    r = run(["-loglevel", "error", "-ss", start, *(["-t", dur] if dur else []), "-i", path, "-vn", "-ac", 2, "-ar", SR,
+             "-f", "f32le", "-"], capture_output=True).stdout
+    return np.frombuffer(r, np.float32).reshape(-1, 2).copy()
+
+
+def window_rms(x, n):
+    m = (x ** 2).mean(1)
+    c = np.concatenate([[0], np.cumsum(m)])
+    n = min(n, len(m))
+    return np.sqrt(np.maximum(c[n:] - c[:-n], 0) / n)
+
+
+_cache = {}
+
+
+def load_sound(name, speed=1.0):
+    """Sound ohne Stille am Anfang, auf einheitliche Lautheit gebracht."""
+    if (name, speed) in _cache:
+        return _cache[name, speed]
+    lib = sound_list()
+    if name not in lib:
+        sys.exit(f"Sound '{name}' steht nicht in sounds.json. Vorhanden: {', '.join(sorted(lib))}")
+    s = lib[name]
+    f = ROOT / "sounds" / s["file"]
+    if not f.exists():
+        sys.exit(f"{f} fehlt. Erst ausfuehren: python cats.py sounds ORDNER")
+    x = decode_audio(f, s.get("start", 0), s.get("dur"))
+    if speed != 1:                               # schneller = hoeher, wie bei Memes ueblich
+        i = np.arange(0, len(x) - 1, speed)
+        x = np.stack([np.interp(i, np.arange(len(x)), x[:, c]) for c in (0, 1)], 1).astype(np.float32)
+    loud = np.abs(x).max(1) > 0.05 * np.abs(x).max()
+    on = np.flatnonzero(loud)
+    x = x[max(0, on[0] - 48):on[-1] + 2400]
+    x *= 10 ** ((SFX_DB + s.get("gain", 0)) / 20) / window_rms(x, SR // 20).max()
+    k = min(480, len(x))
+    x[-k:] *= np.linspace(1, 0, k)[:, None]
+    _cache[name, speed] = x
+    return x
+
+
+# ---------------------------------------------------------------- Texte (mit farbigen Emojis)
+
+EMOJI = re.compile(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF][\uFE0F\u200D\U0001F3FB-\U0001F3FF]*")
+
+
+def font(files, size):
+    dirs = [ROOT / "fonts", Path("C:/Windows/Fonts"), Path.home() / "AppData/Local/Microsoft/Windows/Fonts"]
+    for f in files:
+        for d in dirs:
+            if (d / f).exists():
+                return ImageFont.truetype(str(d / f), size)
+    sys.exit(f"Keine dieser Schriften gefunden: {', '.join(files)}")
+
+
+def runs(text):
+    out, p = [], 0
+    for m in EMOJI.finditer(text):
+        if m.start() > p:
+            out.append((text[p:m.start()], False))
+        out.append((m.group(), True))
+        p = m.end()
+    if p < len(text):
+        out.append((text[p:], False))
+    return out
+
+
+def text_image(text, w, h, size, max_lines, margin=60):
+    """Weisser Text, zentriert, auf Schwarz. Wird kleiner, bis er passt."""
+    im = Image.new("RGB", (w, h), "black")
+    d = ImageDraw.Draw(im)
+    while True:
+        f = font(["Rubik-Bold.ttf", "Poppins-Bold.ttf", "arialbd.ttf"], size)
+        e = font(["seguiemj.ttf"], int(size * 0.95))
+
+        def width(s):
+            return sum(d.textlength(t, font=e if em else f) for t, em in runs(s))
+        lines, words = [], text.split()
+        for n in range(1, max_lines + 1):
+            if n == 1:
+                best = [text]
+            else:                                # Umbruch mit moeglichst gleich langen Zeilen
+                best = min(([" ".join(words[:i]), " ".join(words[i:])] for i in range(1, len(words))),
+                           key=lambda c: max(map(width, c)), default=[text])
+            if max(map(width, best)) <= w - 2 * margin and len(best) * size * 1.2 <= h:
+                lines = best
+                break
+        if lines or size < 30:
+            lines = lines or [text]
+            break
+        size -= 2
+    y = h / 2 - (len(lines) - 1) * size * 0.6
+    for s in lines:
+        x = (w - width(s)) / 2
+        for t, em in runs(s):
+            if em:                               # Emoji auf die Mitte der Grossbuchstaben setzen
+                b, c = d.textbbox((0, 0), t, font=e, anchor="ls"), d.textbbox((0, 0), "H", font=f, anchor="lm")
+                d.text((x, y + (c[1] + c[3]) / 2 - (b[1] + b[3]) / 2), t, font=e, anchor="ls", embedded_color=True)
+            else:
+                d.text((x, y), t, font=f, fill="white", anchor="lm")
+            x += d.textlength(t, font=e if em else f)
+        y += size * 1.2
+    return cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2BGR)
+
+
+# ---------------------------------------------------------------- Clip
+
+def video_size(path):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                        "stream=width,height:stream_side_data=rotation", "-of", "json", str(path)],
+                       capture_output=True, text=True, check=True).stdout
+    s = json.loads(r)["streams"][0]
+    w, h = s["width"], s["height"]
+    rot = next((int(x["rotation"]) for x in s.get("side_data_list", []) if "rotation" in x), 0)
+    return (h, w) if rot % 180 else (w, h)
+
+
+def has_audio(path):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0",
+                        str(path)], capture_output=True, text=True, check=True)
+    return bool(r.stdout.strip())
+
+
+def timeline(c):
+    """Liste der Ausgabebilder: (Quellbild, Freeze-Nummer oder None, Fortschritt 0..1)."""
+    s = c["start"]
+    n = round((c["end"] - s) * FPS)
+    cut = set()
+    for a, b in c.get("cut", []):
+        cut |= set(range(round((a - s) * FPS), round((b - s) * FPS)))
+    fr = {round((f["t"] - s) * FPS): i for i, f in enumerate(c.get("freeze", []))}
+    for k, i in fr.items():
+        if not 0 <= k < n or k in cut:
+            sys.exit(f"{c['title']}: Freeze bei {c['freeze'][i]['t']} s liegt ausserhalb des Ausschnitts")
+    out = []
+    for k in range(n):
+        if k in cut:
+            continue
+        if k in fr:
+            m = round(c["freeze"][fr[k]].get("len", 1.1) * FPS)
+            out += [(k, fr[k], j / m) for j in range(m)]
+        out.append((k, None, 0.0))
+    return out
+
+
+def fit(fr, cover):
+    """Clip einpassen. Liefert Bild und Lage des Clips darin (x, y, w, h)."""
+    h, w = fr.shape[:2]
+    k = max(AW / w, AH / h)
+    big = cv2.resize(fr, (max(AW, round(w * k)), max(AH, round(h * k))), interpolation=cv2.INTER_CUBIC if cover else cv2.INTER_LINEAR)
+    ox, oy = (big.shape[1] - AW) // 2, (big.shape[0] - AH) // 2
+    bg = big[oy:oy + AH, ox:ox + AW]
+    if cover:
+        return bg, (-ox, -oy, big.shape[1], big.shape[0])
+    s = cv2.GaussianBlur(cv2.resize(bg, (AW // 12, AH // 12), interpolation=cv2.INTER_AREA), (0, 0), 3)
+    bg = (cv2.resize(s, (AW, AH), interpolation=cv2.INTER_LINEAR) * 0.7).astype(np.uint8)
+    k = min(AW / w, AH / h)
+    fg = cv2.resize(fr, (round(w * k), round(h * k)), interpolation=cv2.INTER_CUBIC)
+    x, y = (AW - fg.shape[1]) // 2, (AH - fg.shape[0]) // 2
+    bg[y:y + fg.shape[0], x:x + fg.shape[1]] = fg
+    return bg, (x, y, fg.shape[1], fg.shape[0])
+
+
+def move(im, box, zoom, focus, dx=0.0, dy=0.0):
+    """Zoom auf einen Punkt (Anteile des Clips) und Verschiebung, ohne schwarze Raender."""
+    fx, fy = box[0] + focus[0] * box[2], box[1] + focus[1] * box[3]
+    tx = np.clip(AW / 2 - fx * zoom, AW - AW * zoom, 0) if zoom > 1 else 0
+    ty = np.clip(AH / 2 - fy * zoom, AH - AH * zoom, 0) if zoom > 1 else 0
+    M = np.float32([[zoom, 0, tx + dx], [0, zoom, ty + dy]])
+    return cv2.warpAffine(im, M, (AW, AH), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+
+
+def clip_frames(c, base, tl):
+    src = base / c["src"]
+    vw, vh = video_size(src)
+    x, y, w, h = c.get("crop", [0, 0, vw, vh])
+    w, h = w // 2 * 2, h // 2 * 2
+    ar = (w / h) / (AW / AH)
+    cover = c.get("fit") == "cover" or (c.get("fit") != "blur" and 0.93 < ar < 1.07)
+    n = tl[-1][0] + 1
+    p = subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-ss", str(c["start"]), "-i", str(src), "-an", "-vf",
+                          f"fps={FPS},crop={w}:{h}:{x}:{y}", "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
+                         stdout=subprocess.PIPE, stdin=subprocess.DEVNULL)
+    title = text_image(c["title"], W, BAR, 76, 2)
+    rng = np.random.default_rng(7)
+    cur, im, box = -1, None, None
+    for k, fz, u in tl:
+        while cur < k:
+            b = p.stdout.read(w * h * 3)
+            cur += 1
+            if len(b) == w * h * 3:
+                raw, im = np.frombuffer(b, np.uint8).reshape(h, w, 3), None
+            elif cur == 0:
+                sys.exit(f"{src}: kein Bild bei {c['start']} s")
+        if im is None:
+            im, box = fit(raw, cover)
+        a = im
+        if fz is not None:
+            f = c["freeze"][fz]
+            z1 = f.get("zoom", 1.5)
+            z = 1 + (z1 - 1) * (min(1, u * 6) * 0.8 + u * 0.2)       # schneller Ruck, dann langsam weiter
+            r = 14 * max(0, 1 - u * 3)
+            a = move(im, box, z, f.get("focus", [0.5, 0.5]), *(rng.uniform(-r, r, 2)))
+        else:
+            t = c["start"] + k / FPS
+            for s0, s1 in c.get("shake", []):
+                if s0 <= t < s1:
+                    a = move(im, box, 1.06, [0.5, 0.5], *rng.uniform(-22, 22, 2))
+        yield np.concatenate([title, a])
+    p.stdout.close()
+    p.wait()
+
+
+def measure(path_args, extra=""):
+    r = run([*path_args, "-vn", "-af", extra + "loudnorm=print_format=json", "-f", "null", "-"], capture_output=True, text=True,
+            encoding="utf-8", errors="replace").stderr
+    v = json.loads(r[r.rindex("{"):r.rindex("}") + 1])["input_i"]
+    return float(v)
+
+
+def put(dst, x, pos, g=1.0):
+    a, b = max(0, pos), min(len(dst), pos + len(x))
+    if b > a:
+        dst[a:b] += x[a - pos:b - pos] * g
+
+
+def clip_audio(c, base, tl, warn):
+    """Clipton (abgesenkt unter Sounds) plus Sounds. Liefert Ton und Liste der Einsaetze."""
+    N = len(tl) * Q
+    voice, sfx, music = (np.zeros((N, 2), np.float32) for _ in range(3))
+    src = base / c["src"]
+    if c.get("audio", 0) is not None and has_audio(src):
+        dur = c["end"] - c["start"]
+        x = decode_audio(src, c["start"], dur)
+        i = measure(["-ss", c["start"], "-t", dur, "-i", src])
+        if i > -50:                              # fast stumme Clips nicht hochziehen, das rauscht nur
+            x *= 10 ** ((min(20.0, CLIP_LUFS - i) + c.get("audio", 0)) / 20)
+            j = 0
+            while j < len(tl):                   # zusammenhaengende Bildfolgen am Stueck kopieren
+                if tl[j][1] is not None:
+                    j += 1
+                    continue
+                e = j
+                while e + 1 < len(tl) and tl[e + 1][1] is None and tl[e + 1][0] == tl[e][0] + 1:
+                    e += 1
+                s = x[tl[j][0] * Q:(tl[e][0] + 1) * Q].copy()
+                k = min(240, len(s) // 2)
+                if k:
+                    s[:k] *= np.linspace(0, 1, k)[:, None]
+                    s[-k:] *= np.linspace(1, 0, k)[:, None]
+                put(voice, s, j * Q)
+                j = e + 1
+    first = {}
+    for j, (k, fz, _) in enumerate(tl):
+        if fz is None:
+            first.setdefault(k, j)
+    keys = sorted(first)
+
+    def at(t):
+        k = (t - c["start"]) * FPS
+        i = int(np.searchsorted(keys, round(k)))
+        if k < -0.5 or i >= len(keys):
+            warn.append(f"{c['title']}: Sound bei {t} s liegt ausserhalb des Ausschnitts")
+            return None
+        return first[keys[i]] / FPS
+    ev = []
+    for i, f in enumerate(c.get("freeze", [])):
+        t = next(j for j, x in enumerate(tl) if x[1] == i) / FPS
+        for s in f.get("sfx", [{"s": "vine-boom"}]):
+            ev.append((t + s.get("dt", 0), s, "sfx"))
+    for s in c.get("sfx", []):
+        t = at(s["t"])
+        if t is not None:
+            ev.append((t + s.get("dt", 0), s, "sfx"))
+    for s in c.get("music", []):
+        t = at(s["t"])
+        if t is not None:
+            ev.append((t, s, "music"))
+    env, used = np.ones(N, np.float32), []
+    for t, s, kind in sorted(ev, key=lambda e: e[0]):
+        x = load_sound(s["s"], s.get("speed", 1.0))
+        if "len" in s:
+            x = x[:round(s["len"] * SR)].copy()
+            k = min(2400, len(x))
+            x[-k:] *= np.linspace(1, 0, k)[:, None]
+        p = round(t * SR)
+        if kind == "sfx":
+            put(sfx, x, p, 10 ** (s.get("gain", 0) / 20))
+            env[max(0, p - 960):p + len(x)] = DUCK
+        else:
+            put(music, x, p, 10 ** ((s.get("gain", 0) - 9) / 20))
+        used.append(dict(t=round(t, 2), sound=s["s"], speed=s.get("speed", 1.0), kind=kind, len=round(min(len(x), N - p) / SR, 2)))
+    k = np.hanning(2402)[1:-1]
+    env = np.convolve(np.pad(env, 1200, mode="edge"), k / k.sum(), "same")[1200:1200 + N]
+    mix = (voice + music) * env[:, None] + sfx
+    mix[-240:] *= np.linspace(1, 0, 240)[:, None]
+    return mix.astype(np.float32), used
+
+
+# ---------------------------------------------------------------- Befehle
+
+def cmd_render(a):
+    plan_file = Path(a.plan).resolve()
+    plan = json.loads(plan_file.read_text(encoding="utf-8"))
+    base, name = plan_file.parent, plan_file.stem
+    out = ROOT / "output"
+    out.mkdir(exist_ok=True)
+    clips, warn = plan["clips"], []
+    for c in clips:
+        if not (base / c["src"]).exists():
+            sys.exit(f"Quellvideo fehlt: {base / c['src']}")
+    T = [timeline(c) for c in clips]
+    parts, log, pos = [], [], 0
+    buzz = load_sound("buzzer")
+    for c, tl in zip(clips, T):
+        x, used = clip_audio(c, base, tl, warn)
+        log.append(dict(title=c["title"], start=round(pos / FPS, 2), length=round(len(tl) / FPS, 2), sounds=[
+            dict(u, t=round(u["t"] + pos / FPS, 2)) for u in used]))
+        card = np.zeros((CARD * Q, 2), np.float32)
+        put(card, buzz, 0)
+        card[-240:] *= np.linspace(1, 0, 240)[:, None]
+        parts += [x, card]
+        pos += len(tl) + CARD
+    mix = np.concatenate(parts)
+    raw = out / f"{name}.f32"
+    raw.write_bytes(mix.tobytes())
+    inp = ["-f", "f32le", "-ar", SR, "-ac", 2, "-i", raw]
+    gain = OUT_LUFS - measure(inp)
+    dst = out / f"{name}.mp4"
+    enc = subprocess.Popen(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
+                            "-r", str(FPS), "-i", "-", *map(str, inp), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast",
+                            "-crf", "19", "-pix_fmt", "yuv420p", "-af", f"volume={gain:.2f}dB,alimiter=limit=0.84:level=false,aresample={SR}",
+                            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(dst)], stdin=subprocess.PIPE)
+    card = text_image(plan["card"], W, H, 180, 1, margin=30).tobytes()
+    for c, tl in zip(clips, T):
+        for f in clip_frames(c, base, tl):
+            enc.stdin.write(f.tobytes())
+        for _ in range(CARD):
+            enc.stdin.write(card)
+        print("Clip fertig:", c["title"].encode("ascii", "ignore").decode(), flush=True)
+    enc.stdin.close()
+    if enc.wait():
+        sys.exit("ffmpeg konnte das Video nicht schreiben")
+    raw.unlink()
+    (out / f"{name}.log.json").write_text(json.dumps(dict(length=round(pos / FPS, 2), clips=log), ensure_ascii=False, indent=1), encoding="utf-8")
+    for w in warn:
+        print("WARNUNG:", w.encode("ascii", "ignore").decode())
+    print(f"Fertig: {dst} ({pos / FPS:.1f} s, {sum(len(c['sounds']) for c in log)} Sounds)")
+
+
+def cmd_sheet(a):
+    p = Path(a.path)
+    files = sorted(f for f in p.iterdir() if f.suffix.lower() in VIDEO) if p.is_dir() else [p]
+    out = ROOT / "output" / "sheets"
+    out.mkdir(parents=True, exist_ok=True)
+    for f in files:
+        cap = cv2.VideoCapture(str(f))
+        fps, n = cap.get(cv2.CAP_PROP_FPS) or 30, 0
+        step, tiles, nxt = 1 / a.fps, [], 0.0
+        while True:
+            ok, im = cap.read()
+            if not ok:
+                break
+            if n / fps >= nxt - 1e-6:
+                im = cv2.resize(im, (160, round(160 * im.shape[0] / im.shape[1])), interpolation=cv2.INTER_AREA)
+                cv2.putText(im, f"{n / fps:.1f}", (4, im.shape[0] - 8), 0, 0.6, (0, 0, 0), 4)
+                cv2.putText(im, f"{n / fps:.1f}", (4, im.shape[0] - 8), 0, 0.6, (0, 255, 255), 2)
+                tiles.append(im)
+                nxt += step
+            n += 1
+        for i in range(0, len(tiles), 48):
+            t = tiles[i:i + 48]
+            t += [np.zeros_like(t[0])] * (-len(t) % 12)
+            d = out / f"{f.stem}_{i // 48 + 1:02d}.png"
+            cv2.imencode(".png", np.vstack([np.hstack(t[j:j + 12]) for j in range(0, len(t), 12)]))[1].tofile(str(d))
+            print(d)
+
+
+def cmd_sounds(a):
+    d = ROOT / "sounds"
+    d.mkdir(exist_ok=True)
+    miss = 0
+    for f in sorted({s["file"] for s in sound_list().values()}):
+        if (d / f).exists():
+            continue
+        q = next((Path(o) / f for o in a.folders if (Path(o) / f).exists()), None)
+        if q:
+            shutil.copy2(q, d / f)
+        else:
+            miss += 1
+            print("fehlt:", f)
+    print(f"{len(list(d.iterdir()))} Sounddateien in {d}, {miss} fehlen")
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Katzen-Shorts bauen")
+    sub = ap.add_subparsers(required=True)
+    p = sub.add_parser("render"); p.add_argument("plan"); p.set_defaults(f=cmd_render)
+    p = sub.add_parser("sheet"); p.add_argument("path"); p.add_argument("--fps", type=float, default=5); p.set_defaults(f=cmd_sheet)
+    p = sub.add_parser("sounds"); p.add_argument("folders", nargs="+"); p.set_defaults(f=cmd_sounds)
+    a = ap.parse_args()
+    a.f(a)
+
+
+if __name__ == "__main__":
+    main()
