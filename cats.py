@@ -487,7 +487,7 @@ def cmd_render(a):
     dst = out / f"{name}.mp4"
     enc = subprocess.Popen(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
                             "-r", str(FPS), "-i", "-", *map(str, inp), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast",
-                            "-crf", "19", "-pix_fmt", "yuv420p", "-af", f"volume={gain:.2f}dB,alimiter=limit=0.84:level=false,aresample={SR}",
+                            "-crf", "19", "-pix_fmt", "yuv420p", "-af", f"volume={gain:.2f}dB,aresample=192000,alimiter=limit=0.75:level=false,aresample={SR}",
                             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(dst)], stdin=subprocess.PIPE)
     card = text_image(plan["card"], W, H, 180, 1, margin=30).tobytes()
     for c, tl in zip(clips, T):

@@ -115,7 +115,9 @@
  "fail": {
   "file": "fail-sound-effect.mp3",
   "gain": 0,
-  "use": "Scheitern"
+  "use": "Scheitern",
+  "start": 0.25,
+  "dur": 2.2
  },
  "spongebob-fail": {
   "file": "spongebob-fail.mp3",
@@ -406,7 +408,9 @@
   "file": "gta-san-andreas-mission-complete-sound-hq.mp3",
   "gain": 0.0,
   "use": "Triumph",
-  "source": "https://www.myinstants.com/media/sounds/gta-san-andreas-mission-complete-sound-hq.mp3"
+  "source": "https://www.myinstants.com/media/sounds/gta-san-andreas-mission-complete-sound-hq.mp3",
+  "start": 0.1,
+  "dur": 4.5
  },
  "awkward": {
   "file": "awkward-moment.mp3",
@@ -463,5 +467,123 @@
   "gain": 0.0,
   "use": "peinliche Stille",
   "source": "https://www.myinstants.com/media/sounds/awkward-cricket-sound-effect_YK6dDJG.mp3"
+ },
+ "door-open": {
+  "file": "door-open-close.mp3",
+  "gain": 0.0,
+  "use": "Tuer geht auf und zu",
+  "source": "https://www.myinstants.com/media/sounds/door-open-close.mp3",
+  "start": 1.5,
+  "dur": 0.9
+ },
+ "door-knock": {
+  "file": "knock-door.mp3",
+  "gain": 0.0,
+  "use": "Klopfen an der Tuer",
+  "source": "https://www.myinstants.com/media/sounds/knock-door.mp3",
+  "start": 0.65,
+  "dur": 1.4
+ },
+ "toilet-flush": {
+  "file": "toilet_flush.mp3",
+  "gain": 0.0,
+  "use": "Katze auf dem Klo",
+  "source": "https://www.myinstants.com/media/sounds/toilet_flush.mp3",
+  "start": 0.05,
+  "dur": 3
+ },
+ "fart-reverb": {
+  "file": "fart-with-reverb.mp3",
+  "gain": 0.0,
+  "use": "Klo, peinliche Stille",
+  "source": "https://www.myinstants.com/media/sounds/fart-with-reverb.mp3",
+  "start": 0,
+  "dur": 1.6
+ },
+ "my-swamp": {
+  "file": "what-are-you-doing-in-my-swamp-.mp3",
+  "gain": 0.0,
+  "use": "erwischt, Revier verteidigen",
+  "source": "https://www.myinstants.com/media/sounds/what-are-you-doing-in-my-swamp-.mp3",
+  "start": 0.05,
+  "dur": 2.75
+ },
+ "get-out": {
+  "file": "tuco-get-out.mp3",
+  "gain": 0.0,
+  "use": "Rauswurf",
+  "source": "https://www.myinstants.com/media/sounds/tuco-get-out.mp3",
+  "start": 0.08,
+  "dur": 0.92
+ },
+ "let-him-cook": {
+  "file": "let-him-cook-now.mp3",
+  "gain": 0.0,
+  "use": "Katze kocht oder hat einen Plan",
+  "source": "https://www.myinstants.com/media/sounds/let-him-cook-now.mp3",
+  "start": 0.15,
+  "dur": 0.8
+ },
+ "its-raw": {
+  "file": "rawwww_ramsay.mp3",
+  "gain": 0.0,
+  "use": "Essen probieren",
+  "source": "https://www.myinstants.com/media/sounds/rawwww_ramsay.mp3",
+  "start": 0,
+  "dur": 2.95
+ },
+ "sizzle": {
+  "file": "sizzle-cooking.mp3",
+  "gain": 0.0,
+  "use": "Pfanne, Braten",
+  "source": "https://www.myinstants.com/media/sounds/sizzle-cooking.mp3"
+ },
+ "page-flip": {
+  "file": "page-flip-03.mp3",
+  "gain": 0.0,
+  "use": "Buch, Zettel",
+  "source": "https://www.myinstants.com/media/sounds/page-flip-03.mp3",
+  "start": 0.2,
+  "dur": 0.5
+ },
+ "my-leg": {
+  "file": "my-leg-spongebob-fish-clear.mp3",
+  "gain": 0.0,
+  "use": "gespielte Verletzung",
+  "source": "https://www.myinstants.com/media/sounds/my-leg-spongebob-fish-clear.mp3",
+  "start": 0.25,
+  "dur": 0.95
+ },
+ "ambulance": {
+  "file": "ambulance-1.mp3",
+  "gain": 0.0,
+  "use": "Unfall",
+  "source": "https://www.myinstants.com/media/sounds/ambulance-1.mp3",
+  "start": 0.05,
+  "dur": 2.5
+ },
+ "emotional-damage": {
+  "file": "emotional-damage-meme.mp3",
+  "gain": 0.0,
+  "use": "Beleidigt, verletzt",
+  "source": "https://www.myinstants.com/media/sounds/emotional-damage-meme.mp3",
+  "start": 1.15,
+  "dur": 2.15
+ },
+ "fbi-open-up": {
+  "file": "fbi-open-up-sfx.mp3",
+  "gain": 0.0,
+  "use": "Tuer wird gestuermt",
+  "source": "https://www.myinstants.com/media/sounds/fbi-open-up-sfx.mp3",
+  "start": 0.1,
+  "dur": 1.8
+ },
+ "roblox-oof": {
+  "file": "roblox-death-sound_1.mp3",
+  "gain": 0.0,
+  "use": "Umfallen, Aufprall",
+  "source": "https://www.myinstants.com/media/sounds/roblox-death-sound_1.mp3",
+  "start": 0.45,
+  "dur": 0.4
  }
 }

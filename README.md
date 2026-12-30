@@ -113,6 +113,7 @@ Meme-Sounds haben meist keine gekl√§rte Lizenz. Neue Sounds vor dem Einsatz anh√
 python cats.py clip-search orange cat                       # YouTube, ohne Compilations (mit --cc nur Creative Commons)
 python cats.py clip-search funny cats --compilations          # auch Compilations, bis 15 Minuten
 python cats.py clip-search funny cats --compilations --months 6   # nur aus den letzten 6 Monaten
+python cats.py clip-search funny cats --compilations --months 6 --min-views 500000   # dazu mit vielen Aufrufen, meistgesehene zuerst
 python cats.py clip-search cat --source pixabay             # braucht PIXABAY_API_KEY in .env
 python cats.py clip-get yt:VIDEO_ID --theme "Orange Cats"
 python cats.py clip-scenes clips/Compilations/yt_VIDEO_ID.mp4  # Compilation in Szenen zerlegen

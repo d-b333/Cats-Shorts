@@ -1,0 +1,409 @@
+{
+ "card": "Roommate Cats",
+ "post": {
+  "title": "Worst roommate ever 🚽",
+  "text": "He never flushes, cooks with his bare hands, fakes injuries to skip chores and breaks in when you lock him out. Rent paid so far: 0.\n\nWould you live with him? 👇",
+  "tags": [
+   "cats",
+   "funnycats",
+   "catmemes",
+   "roommate",
+   "badroommate",
+   "catsbeingweird",
+   "orangecat",
+   "catfails",
+   "memes",
+   "shorts"
+  ]
+ },
+ "thumb": {
+  "clip": 1,
+  "t": 319.3,
+  "view": [
+   985,
+   540,
+   1080
+  ],
+  "text": "OCCUPIED!|GET OUT 🚽",
+  "pos": "bottom"
+ },
+ "clips": [
+  {
+   "src": "../clips/Compilations/yt_2O3AAcO6uzM.mp4",
+   "title": "I just wanted to pee 🚽",
+   "start": 315.1,
+   "end": 319.05,
+   "crop": [
+    660,
+    0,
+    703,
+    1080
+   ],
+   "audio": null,
+   "cut": [
+    [
+     316.3,
+     317.88
+    ]
+   ],
+   "freeze": [
+    {
+     "t": 316.2,
+     "len": 1.1,
+     "zoom": 1.9,
+     "focus": [
+      0.4,
+      0.45
+     ],
+     "sfx": [
+      {
+       "s": "fart-reverb",
+       "len": 1.3
+      }
+     ]
+    },
+    {
+     "t": 318.95,
+     "len": 2.75,
+     "zoom": 1.35,
+     "focus": [
+      0.46,
+      0.32
+     ],
+     "sfx": [
+      {
+       "s": "my-swamp",
+       "len": 2.75
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 315.12,
+     "s": "door-open",
+     "len": 0.8
+    },
+    {
+     "t": 315.7,
+     "s": "vine-boom"
+    },
+    {
+     "t": 317.9,
+     "s": "toilet-flush",
+     "len": 1.5
+    }
+   ]
+  },
+  {
+   "src": "../clips/Compilations/yt_2O3AAcO6uzM.mp4",
+   "title": "He cooks with his bare hands 🍝",
+   "start": 411.6,
+   "end": 416.35,
+   "crop": [
+    540,
+    0,
+    703,
+    1080
+   ],
+   "audio": null,
+   "cut": [
+    [
+     414.65,
+     415.5
+    ]
+   ],
+   "freeze": [
+    {
+     "t": 413.45,
+     "len": 1.5,
+     "zoom": 1.5,
+     "focus": [
+      0.5,
+      0.55
+     ],
+     "sfx": [
+      {
+       "s": "its-raw",
+       "len": 3.0
+      }
+     ]
+    },
+    {
+     "t": 416.15,
+     "len": 0.6,
+     "zoom": 1.4,
+     "focus": [
+      0.55,
+      0.4
+     ],
+     "sfx": [
+      {
+       "s": "shall-be-done",
+       "len": 1.3
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 411.62,
+     "s": "sizzle",
+     "len": 1.7
+    },
+    {
+     "t": 411.8,
+     "s": "let-him-cook"
+    },
+    {
+     "t": 415.55,
+     "s": "get-out",
+     "len": 0.7
+    }
+   ]
+  },
+  {
+   "src": "../clips/Compilations/yt_2O3AAcO6uzM.mp4",
+   "title": "His exam starts in 5 minutes 📚",
+   "start": 479.65,
+   "end": 486.3,
+   "crop": [
+    560,
+    0,
+    703,
+    1080
+   ],
+   "audio": null,
+   "cut": [
+    [
+     481.45,
+     482.0
+    ],
+    [
+     483.15,
+     484.75
+    ]
+   ],
+   "freeze": [
+    {
+     "t": 482.1,
+     "len": 1.0,
+     "zoom": 1.25,
+     "focus": [
+      0.55,
+      0.35
+     ]
+    },
+    {
+     "t": 486.2,
+     "len": 1.0,
+     "zoom": 1.4,
+     "focus": [
+      0.22,
+      0.4
+     ],
+     "sfx": [
+      {
+       "s": "xp-error",
+       "len": 1.4
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 479.85,
+     "s": "page-flip"
+    },
+    {
+     "t": 480.75,
+     "s": "page-flip"
+    },
+    {
+     "t": 482.55,
+     "s": "page-flip"
+    },
+    {
+     "t": 484.9,
+     "s": "page-flip"
+    },
+    {
+     "t": 485.6,
+     "s": "whoosh"
+    }
+   ],
+   "music": [
+    {
+     "t": 479.7,
+     "s": "dexter",
+     "gain": 6,
+     "len": 6.2
+    }
+   ]
+  },
+  {
+   "src": "../clips/Compilations/yt_2O3AAcO6uzM.mp4",
+   "title": "Fakes an injury to skip chores 🧹",
+   "start": 262.45,
+   "end": 269.7,
+   "crop": [
+    540,
+    0,
+    960,
+    1080
+   ],
+   "audio": null,
+   "fit": "blur",
+   "cut": [
+    [
+     263.05,
+     265.0
+    ],
+    [
+     266.2,
+     269.3
+    ]
+   ],
+   "freeze": [
+    {
+     "t": 265.9,
+     "len": 1.1,
+     "zoom": 1.4,
+     "focus": [
+      0.72,
+      0.72
+     ],
+     "sfx": [
+      {
+       "s": "my-leg",
+       "len": 0.95
+      }
+     ]
+    },
+    {
+     "t": 269.6,
+     "len": 2.1,
+     "zoom": 1.5,
+     "focus": [
+      0.53,
+      0.75
+     ],
+     "sfx": [
+      {
+       "s": "ambulance",
+       "len": 2.2
+      }
+     ]
+    }
+   ],
+   "music": [
+    {
+     "t": 265.02,
+     "s": "sad-violin",
+     "gain": 5,
+     "len": 2.6
+    }
+   ],
+   "sfx": [
+    {
+     "t": 262.7,
+     "s": "roblox-oof"
+    },
+    {
+     "t": 265.3,
+     "s": "tom-scream",
+     "len": 0.6
+    }
+   ]
+  },
+  {
+   "src": "../clips/Compilations/yt_2O3AAcO6uzM.mp4",
+   "title": "Locked him out. Didn't work 🚪",
+   "start": 343.6,
+   "end": 350.2,
+   "crop": [
+    600,
+    0,
+    703,
+    1080
+   ],
+   "audio": null,
+   "cut": [
+    [
+     345.0,
+     347.6
+    ],
+    [
+     348.35,
+     349.35
+    ]
+   ],
+   "freeze": [
+    {
+     "t": 344.62,
+     "len": 0.7,
+     "zoom": 1.4,
+     "focus": [
+      0.58,
+      0.4
+     ],
+     "sfx": [
+      {
+       "s": "boing",
+       "len": 0.9
+      }
+     ]
+    },
+    {
+     "t": 348.0,
+     "len": 1.5,
+     "zoom": 1.4,
+     "focus": [
+      0.58,
+      0.4
+     ],
+     "sfx": [
+      {
+       "s": "fbi-open-up",
+       "len": 1.8
+      }
+     ]
+    },
+    {
+     "t": 350.05,
+     "len": 2.3,
+     "zoom": 1.25,
+     "focus": [
+      0.65,
+      0.75
+     ],
+     "sfx": [
+      {
+       "s": "mission-passed",
+       "len": 2.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 343.62,
+     "s": "door-knock",
+     "len": 0.8
+    },
+    {
+     "t": 344.3,
+     "s": "jump"
+    },
+    {
+     "t": 344.75,
+     "s": "airy-impact"
+    },
+    {
+     "t": 349.4,
+     "s": "door-open"
+    }
+   ]
+  }
+ ]
+}
