@@ -239,7 +239,18 @@
      "gain": 6,
      "len": 6.2
     }
-   ]
+   ],
+   "ask": {
+    "text": "Would you|live with him?",
+    "cta": "Write it in|the comments 👇",
+    "clip": 1,
+    "t": 318.95,
+    "view": [
+     985,
+     540,
+     1080
+    ]
+   }
   },
   {
    "src": "../clips/Compilations/yt_2O3AAcO6uzM.mp4",

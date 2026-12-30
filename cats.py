@@ -11,7 +11,9 @@
 Aufbau von PLAN.json: siehe README.md. Alle Zeiten sind Sekunden im Quellvideo.
 """
 import argparse
+import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -78,14 +80,38 @@ def load_sound(name, speed=1.0):
     if speed != 1:                               # schneller = hoeher, wie bei Memes ueblich
         i = np.arange(0, len(x) - 1, speed)
         x = np.stack([np.interp(i, np.arange(len(x)), x[:, c]) for c in (0, 1)], 1).astype(np.float32)
-    loud = np.abs(x).max(1) > 0.05 * np.abs(x).max()
-    on = np.flatnonzero(loud)
-    x = x[max(0, on[0] - 48):on[-1] + 2400]
-    x *= 10 ** ((SFX_DB + s.get("gain", 0)) / 20) / window_rms(x, SR // 20).max()
+    _cache[name, speed] = x = level(x, s.get("gain", 0))
+    return x
+
+
+def level(x, gain=0):
+    """Stille am Rand abschneiden, auf einheitliche Lautheit bringen, weich ausblenden."""
+    on = np.flatnonzero(np.abs(x).max(1) > 0.05 * np.abs(x).max())
+    x = x[max(0, on[0] - 48):on[-1] + 2400].copy()
+    x *= 10 ** ((SFX_DB + gain) / 20) / window_rms(x, SR // 20).max()
     k = min(480, len(x))
     x[-k:] *= np.linspace(1, 0, k)[:, None]
-    _cache[name, speed] = x
     return x
+
+
+SPEAK = """Add-Type -AssemblyName System.Speech
+$s = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$v = $s.GetInstalledVoices() | ForEach-Object { $_.VoiceInfo } | Where-Object { $_.Culture.Name -like 'en*' } | Sort-Object { $_.Culture.Name -ne 'en-US' } | Select-Object -First 1
+if (-not $v) { exit 3 }
+$s.SelectVoice($v.Name); $s.Rate = [int]$env:CATS_RATE
+$s.SetOutputToWaveFile($env:CATS_WAV); $s.Speak($env:CATS_TEXT); $s.Dispose()"""
+
+
+def speak(text, rate=1):
+    """Text mit der englischen Windows-Stimme sprechen, lokal und ohne Internet. Ergebnis wird in sounds/ gemerkt."""
+    f = ROOT / "sounds" / f"voice_{hashlib.sha1(f'{rate}|{text}'.encode()).hexdigest()[:12]}.wav"
+    if not f.exists():
+        r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", SPEAK], capture_output=True, text=True,
+                           env={**os.environ, "CATS_TEXT": text, "CATS_WAV": str(f), "CATS_RATE": str(rate)})
+        if r.returncode or not f.exists():
+            f.unlink(missing_ok=True)
+            sys.exit("Keine englische Windows-Stimme gefunden. Eigene Aufnahme im Plan angeben: ask.file" if r.returncode == 3 else f"Stimme fehlgeschlagen: {r.stderr[-300:]}")
+    return decode_audio(f)
 
 
 # ---------------------------------------------------------------- Texte (mit farbigen Emojis)
@@ -409,6 +435,59 @@ def thumb_marks(im, arrow, circle):
     return im
 
 
+def portrait(im, c, view, fz):
+    """Hochkant-Ausschnitt 1080x1920. view = [Mitte x, Mitte y, Hoehe] in Pixeln des Quellvideos, sonst nach dem Standbild fz."""
+    x, y, w, h = c.get("crop", [0, 0, *im.size])
+    if view:
+        cx, cy, vh = view
+    else:
+        fx, fy = fz.get("focus", [0.5, 0.5])
+        cx, cy, vh = x + fx * w, y + fy * h, h / max(1.0, min(1.4, fz.get("zoom", 1)))
+    vh = min(vh, h, w * H / W)
+    vw = vh * W / H
+    x0, y0 = np.clip(cx - vw / 2, x, x + w - vw), np.clip(cy - vh / 2, y, y + h - vh)
+    return im.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + vw, y0 + vh))
+
+
+def ask_card(p, clips, i, base):
+    """Gesprochene Frage an die Zuschauer, ersetzt die Buzzer-Karte nach Clip i. Liefert (Ton, Bilder)."""
+    if not p.get("text"):
+        sys.exit("ask.text fehlt im Plan")
+    said = [re.sub(r"\s+", " ", EMOJI.sub("", x).replace("|", " ")).strip() for x in (p["text"], p.get("cta", ""))]
+    if p.get("file"):                            # eigene Aufnahme, der zweite Text kommt nach der Haelfte
+        voice = [level(decode_audio(base / p["file"]), p.get("gain", 0))]
+        second = len(voice[0]) // 2
+    else:
+        voice = [level(speak(x, p.get("rate", 1)), p.get("gain", 0)) for x in p.get("say", said) if x]
+        second = len(voice[0]) + SR // 12
+    lead, gap = SR // 12, SR // 12
+    n = -(-(lead + sum(map(len, voice)) + gap * len(voice)) // Q)
+    x, at = np.zeros((n * Q, 2), np.float32), lead
+    for v in voice:
+        put(x, v, at)
+        at += len(v) + gap
+    c = clips[p.get("clip", i + 1) - 1]
+    im = portrait(grab(base / c["src"], p.get("t", c["end"] - 0.1)), c, p.get("view"), {})
+    bg = cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2BGR) * p.get("dim", 0.65)
+    layers = []
+    for txt, pos, col in ((p["text"], "top", "#FFE600"), (p.get("cta", ""), "bottom", "white")):
+        lay = Image.new("RGBA", (W, H))
+        if txt:
+            thumb_text(lay, txt, pos, col)
+        a = np.asarray(lay).astype(np.float32)
+        layers.append((a[..., 2::-1], a[..., 3:] / 255))
+
+    def frames():
+        for k in range(n):
+            z = 1 + 0.10 * k / n                 # langsam heranfahren, damit es nicht wie eine Pause wirkt
+            f = cv2.warpAffine(bg, np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H / 2 * (1 - z)]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
+            for j, (rgb, al) in enumerate(layers):
+                if j == 0 or k * Q >= lead + second:
+                    f = f * (1 - al) + rgb * al
+            yield np.clip(f, 0, 255).astype(np.uint8)
+    return x, frames, n, " ".join(p.get("say", said))
+
+
 def make_thumb(plan, base, name):
     """Thumbnail aus dem Feld 'thumb'. Ohne Angaben: erstes Standbild des ersten Clips mit dem Kartentext."""
     p = plan.get("thumb") or {}
@@ -416,16 +495,7 @@ def make_thumb(plan, base, name):
     fz = (c.get("freeze") or [{}])[0]
     t = p.get("t", fz.get("t", (c["start"] + c["end"]) / 2))
     im = grab(base / c["src"], t)
-    x, y, w, h = c.get("crop", [0, 0, *im.size])
-    if "view" in p:                              # [Mitte x, Mitte y, Hoehe] in Pixeln des Quellvideos
-        cx, cy, vh = p["view"]
-    else:
-        fx, fy = fz.get("focus", [0.5, 0.5])
-        cx, cy, vh = x + fx * w, y + fy * h, h / max(1.0, min(1.4, fz.get("zoom", 1)))
-    vh = min(vh, h, w * H / W)
-    vw = vh * W / H
-    x0, y0 = np.clip(cx - vw / 2, x, x + w - vw), np.clip(cy - vh / 2, y, y + h - vh)
-    im = im.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + vw, y0 + vh))
+    im = portrait(im, c, p.get("view"), fz)
     g = float(p.get("bright", c.get("bright", 1)))
     im = im.point([round(255 * (i / 255) ** (1 / g)) for i in range(256)] * 3)
     im = ImageEnhance.Color(ImageEnhance.Contrast(im).enhance(1.12)).enhance(1.3).filter(ImageFilter.UnsharpMask(4, 90, 2))
@@ -468,12 +538,20 @@ def cmd_render(a):
         if not (base / c["src"]).exists():
             sys.exit(f"Quellvideo fehlt: {base / c['src']}")
     T = [timeline(c) for c in clips]
-    parts, log, pos = [], [], 0
+    parts, log, pos, asks = [], [], 0, {}
     buzz = load_sound("buzzer")
-    for c, tl in zip(clips, T):
+    for i, (c, tl) in enumerate(zip(clips, T)):
         x, used = clip_audio(c, base, tl, warn)
         log.append(dict(title=c["title"], start=round(pos / FPS, 2), length=round(len(tl) / FPS, 2), sounds=[
             dict(u, t=round(u["t"] + pos / FPS, 2)) for u in used]))
+        if c.get("ask"):
+            y, frames, n, said = ask_card(c["ask"], clips, i, base)
+            asks[i] = frames
+            parts += [x, y]
+            pos += len(tl)
+            log[-1]["ask"] = dict(start=round(pos / FPS, 2), length=round(n / FPS, 2), said=said)
+            pos += n
+            continue
         card = np.zeros((CARD * Q, 2), np.float32)
         put(card, buzz, 0)
         card[-240:] *= np.linspace(1, 0, 240)[:, None]
@@ -490,10 +568,12 @@ def cmd_render(a):
                             "-crf", "19", "-pix_fmt", "yuv420p", "-af", f"volume={gain:.2f}dB,aresample=192000,alimiter=limit=0.75:level=false,aresample={SR}",
                             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(dst)], stdin=subprocess.PIPE)
     card = text_image(plan["card"], W, H, 180, 1, margin=30).tobytes()
-    for c, tl in zip(clips, T):
+    for i, (c, tl) in enumerate(zip(clips, T)):
         for f in clip_frames(c, base, tl):
             enc.stdin.write(f.tobytes())
-        for _ in range(CARD):
+        for f in asks[i]() if i in asks else ():
+            enc.stdin.write(f.tobytes())
+        for _ in range(0 if i in asks else CARD):
             enc.stdin.write(card)
         print("Clip fertig:", c["title"].encode("ascii", "ignore").decode(), flush=True)
     enc.stdin.close()

@@ -64,6 +64,16 @@ Nur das Thumbnail neu bauen: `python cats.py thumb plans/criminal_cats_01.json`
 
 Hochladen am PC: YouTube Studio, Inhalte, Shorts, Short öffnen, unter „Thumbnail“ die Datei hochladen. Das Konto muss dafür bestätigt sein. Die Bilder bleiben lokal, weil sie Szenen aus fremden Videos zeigen.
 
+## Gesprochene Frage statt Buzzer
+
+Ein Clip mit dem Feld `ask` bekommt danach statt der Buzzer-Karte eine gesprochene Frage an die Zuschauer:
+
+```json
+"ask": {"text": "Would you|live with him?", "cta": "Write it in|the comments 👇", "clip": 1, "t": 318.95, "view": [985, 540, 1080]}
+```
+
+`text` steht oben, `cta` erscheint unten, sobald der zweite Satz gesprochen wird. `clip`, `t` und `view` wählen das Hintergrundbild wie beim Thumbnail, ohne Angabe ist es das Ende des Clips davor. Gesprochen wird mit der englischen Windows-Stimme, lokal und ohne Internet. Optional: `say` (Liste, falls anders gesprochen als geschrieben), `rate` (Tempo, -10 bis 10), `gain` (dB), `dim` (Helligkeit des Hintergrunds, 0 bis 1) und `file` (eigene Aufnahme statt der Windows-Stimme, Pfad relativ zum Plan).
+
 ## Hochladen auf YouTube
 
 Läuft über die YouTube Data API von Google, ohne Zusatzpakete. Standardkontingent: 100 Uploads pro Tag.
