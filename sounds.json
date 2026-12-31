@@ -585,5 +585,101 @@
   "source": "https://www.myinstants.com/media/sounds/roblox-death-sound_1.mp3",
   "start": 0.45,
   "dur": 0.4
+ },
+ "round-one-fight": {
+  "file": "mortal-kombat-9-sound-drop-round-1-fight.mp3",
+  "gain": 0.0,
+  "use": "Kampf beginnt",
+  "source": "https://www.myinstants.com/media/sounds/mortal-kombat-9-sound-drop-round-1-fight.mp3",
+  "start": 0.4,
+  "dur": 1.9
+ },
+ "bear-roar": {
+  "file": "bear-roar.mp3",
+  "gain": 0.0,
+  "use": "Baer oder grosses Tier",
+  "source": "https://www.myinstants.com/media/sounds/bear-roar.mp3",
+  "start": 0.05,
+  "dur": 1.3
+ },
+ "finish-him": {
+  "file": "finish-him.mp3",
+  "gain": 0.0,
+  "use": "letzter Schlag",
+  "source": "https://www.myinstants.com/media/sounds/finish-him.mp3",
+  "start": 0.05,
+  "dur": 1.1
+ },
+ "fatality": {
+  "file": "fatality.swf.mp3",
+  "gain": 0.0,
+  "use": "Katze hat gewonnen",
+  "source": "https://www.myinstants.com/media/sounds/fatality.swf.mp3",
+  "start": 0.1,
+  "dur": 1.4
+ },
+ "rko": {
+  "file": "rko_a4imkAl.mp3",
+  "gain": 0.0,
+  "use": "Sprung auf jemanden",
+  "source": "https://www.myinstants.com/media/sounds/rko_a4imkAl.mp3",
+  "start": 1.38,
+  "dur": 1.5
+ },
+ "boxing-bell": {
+  "file": "boxing-bell-single.mp3",
+  "gain": 0.0,
+  "use": "Rundenstart, Rundenende",
+  "source": "https://www.myinstants.com/media/sounds/boxing-bell-single.mp3",
+  "start": 0,
+  "dur": 1.5
+ },
+ "undertaker-bell": {
+  "file": "undertaker.mp3",
+  "gain": 0.0,
+  "use": "Endgegner taucht auf",
+  "source": "https://www.myinstants.com/media/sounds/undertaker.mp3",
+  "start": 0,
+  "dur": 2.2
+ },
+ "car-engine": {
+  "file": "car-engine-startin.mp3",
+  "gain": 0.0,
+  "use": "Fahrzeug, Saugroboter",
+  "source": "https://www.myinstants.com/media/sounds/car-engine-startin.mp3",
+  "start": 0.05,
+  "dur": 2.2
+ },
+ "street-fighter-ko": {
+  "file": "mlg-resource-street-fighter-ko-greenscreen.mp3",
+  "gain": 0.0,
+  "use": "K.o.",
+  "source": "https://www.myinstants.com/media/sounds/mlg-resource-street-fighter-ko-greenscreen.mp3",
+  "start": 0,
+  "dur": 2.4
+ },
+ "get-me-out": {
+  "file": "get-me-out-of-here.mp3",
+  "gain": 0.0,
+  "use": "Flucht",
+  "source": "https://www.myinstants.com/media/sounds/get-me-out-of-here.mp3",
+  "start": 0.05,
+  "dur": 1.95
+ },
+ "gta-wasted": {
+  "file": "gta-v-wasted-death-sound.mp3",
+  "gain": 0.0,
+  "use": "verloren, erledigt",
+  "source": "https://www.myinstants.com/media/sounds/gta-v-wasted-death-sound.mp3",
+  "start": 2.3,
+  "dur": 1.6
+ },
+ "boss-music": {
+  "file": "boss-music.mp3",
+  "gain": 0.0,
+  "use": "Musik: Endgegner",
+  "source": "https://www.myinstants.com/media/sounds/boss-music.mp3",
+  "start": 2.7,
+  "dur": 6
  }
 }

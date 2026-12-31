@@ -1,0 +1,288 @@
+{
+ "card": "Gangster Cats",
+ "post": {
+  "title": "This cat picked a fight with a BEAR 🐻",
+  "text": "A bear, a dog, a stolen car and one final boss. Fear was not installed in these cats.\n\n1, 2, 3 or 4: who wins? 👇",
+  "tags": [
+   "cats",
+   "funnycats",
+   "catmemes",
+   "catvsbear",
+   "bear",
+   "gangstercat",
+   "psychocat",
+   "funnyanimals",
+   "memes",
+   "shorts"
+  ]
+ },
+ "thumb": {
+  "clip": 1,
+  "t": 349.35,
+  "view": [
+   1093,
+   540,
+   1080
+  ],
+  "text": "CAT VS BEAR",
+  "pos": "top",
+  "circle": [
+   0.32,
+   0.72,
+   0.25
+  ]
+ },
+ "clips": [
+  {
+   "src": "../clips/Compilations/yt_OFORsl11qSg.mp4",
+   "title": "1. Cat vs. BEAR 🐻",
+   "start": 346.3,
+   "end": 364.0,
+   "crop": [
+    680,
+    0,
+    703,
+    1080
+   ],
+   "audio": null,
+   "cut": [
+    [
+     349.0,
+     362.2
+    ]
+   ],
+   "freeze": [
+    {
+     "t": 348.7,
+     "len": 1.0,
+     "zoom": 1.3,
+     "focus": [
+      0.6,
+      0.35
+     ]
+    },
+    {
+     "t": 363.9,
+     "len": 1.2,
+     "zoom": 1.6,
+     "focus": [
+      0.62,
+      0.72
+     ],
+     "sfx": [
+      {
+       "s": "street-fighter-ko",
+       "len": 1.3
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 346.32,
+     "s": "round-one-fight"
+    },
+    {
+     "t": 347.85,
+     "s": "punch"
+    },
+    {
+     "t": 348.12,
+     "s": "bear-roar"
+    },
+    {
+     "t": 362.22,
+     "s": "get-me-out",
+     "len": 1.7
+    }
+   ]
+  },
+  {
+   "src": "../clips/Compilations/yt_OFORsl11qSg.mp4",
+   "title": "2. RKO on a dog 🐶",
+   "start": 25.0,
+   "end": 27.3,
+   "crop": [
+    560,
+    0,
+    703,
+    1080
+   ],
+   "audio": null,
+   "cut": [
+    [
+     26.55,
+     27.1
+    ]
+   ],
+   "freeze": [
+    {
+     "t": 25.72,
+     "len": 0.8,
+     "zoom": 1.3,
+     "focus": [
+      0.38,
+      0.25
+     ]
+    },
+    {
+     "t": 27.2,
+     "len": 1.9,
+     "zoom": 1.5,
+     "focus": [
+      0.48,
+      0.5
+     ],
+     "sfx": [
+      {
+       "s": "emotional-damage",
+       "len": 2.0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 25.02,
+     "s": "rko"
+    },
+    {
+     "t": 26.1,
+     "s": "bone-crack"
+    }
+   ]
+  },
+  {
+   "src": "../clips/Compilations/yt_OFORsl11qSg.mp4",
+   "title": "3. Steals the car 🚗",
+   "start": 492.3,
+   "end": 495.8,
+   "crop": [
+    833,
+    0,
+    703,
+    1080
+   ],
+   "audio": null,
+   "freeze": [
+    {
+     "t": 494.55,
+     "len": 0.9,
+     "zoom": 1.4,
+     "focus": [
+      0.55,
+      0.5
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 492.32,
+     "s": "suspense",
+     "len": 1.2
+    },
+    {
+     "t": 492.75,
+     "s": "boxing-bell",
+     "len": 1.0
+    },
+    {
+     "t": 494.1,
+     "s": "car-engine"
+    },
+    {
+     "t": 495.0,
+     "s": "evil-cat-laugh",
+     "len": 1.2
+    }
+   ],
+   "ask": {
+    "text": "Who wins?|1, 2 or 3?",
+    "cta": "Comment 👇|but wait for 4",
+    "say": [
+     "Who wins?",
+     "Comment one two or three"
+    ],
+    "rate": 2,
+    "clip": 1,
+    "t": 349.35,
+    "view": [
+     1093,
+     540,
+     1080
+    ]
+   }
+  },
+  {
+   "src": "../clips/Compilations/yt_xbm3kzcKfO8.mp4",
+   "title": "4. The final boss 💀",
+   "start": 815.55,
+   "end": 818.4,
+   "crop": [
+    400,
+    0,
+    703,
+    1080
+   ],
+   "audio": null,
+   "shake": [
+    [
+     817.4,
+     818.35
+    ]
+   ],
+   "freeze": [
+    {
+     "t": 816.7,
+     "len": 1.1,
+     "zoom": 1.5,
+     "focus": [
+      0.54,
+      0.4
+     ],
+     "sfx": [
+      {
+       "s": "finish-him",
+       "len": 1.1
+      }
+     ]
+    },
+    {
+     "t": 818.2,
+     "len": 1.8,
+     "zoom": 1.35,
+     "focus": [
+      0.52,
+      0.42
+     ],
+     "sfx": [
+      {
+       "s": "fatality",
+       "len": 1.4
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 815.57,
+     "s": "undertaker-bell",
+     "len": 1.4
+    },
+    {
+     "t": 817.45,
+     "s": "cat-scream",
+     "len": 0.9
+    }
+   ],
+   "music": [
+    {
+     "t": 816.75,
+     "s": "boss-music",
+     "gain": 5,
+     "len": 4
+    }
+   ]
+  }
+ ]
+}
