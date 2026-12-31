@@ -7,8 +7,10 @@
 !cats.py
 !sources.py
 !upload.py
+!check.py
 !sounds.json
 !plans/
 !plans/*.json
 !posts/
 !posts/*.txt
+!STRATEGIE.md

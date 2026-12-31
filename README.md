@@ -74,6 +74,27 @@ Ein Clip mit dem Feld `ask` bekommt danach statt der Buzzer-Karte eine gesproche
 
 `text` steht oben, `cta` erscheint unten, sobald der zweite Satz gesprochen wird. `clip`, `t` und `view` wählen das Hintergrundbild wie beim Thumbnail, ohne Angabe ist es das Ende des Clips davor. Gesprochen wird mit der englischen Windows-Stimme, lokal und ohne Internet. Optional: `say` (Liste, falls anders gesprochen als geschrieben), `rate` (Tempo, -10 bis 10), `gain` (dB), `dim` (Helligkeit des Hintergrunds, 0 bis 1) `panels` (alle Kandidaten nebeneinander mit ihrer Nummer statt eines Hintergrundbilds, für Fragen wie „Who wins?“: Liste aus `{"clip": 1, "t": 349.9, "view": [1115, 540, 1080], "w": 440}`, `w` ist der Breitenanteil) und `file` (eigene Aufnahme statt der Windows-Stimme, Pfad relativ zum Plan).
 
+## Erzähler
+
+Das Feld `say` lässt eine Figur sprechen, zum Beispiel die Gedanken der Katze. Der Text erscheint dazu in kurzen Stücken im Bild:
+
+```json
+"say": [{"t": 347.25, "text": "You are in my parking spot.", "rate": 2, "pitch": 1.15}]
+```
+
+`t` ist die Zeit im Quellvideo. Gesprochen wird mit der englischen Windows-Stimme oder mit einer eigenen Aufnahme (`"file": "../sounds/meine_aufnahme.wav"`, `text` bleibt als Einblendung). `pitch` über 1 macht die Stimme höher und schneller. Clipton und Effekte werden währenddessen leiser. Optional: `show` (anderer Text im Bild), `gain` (dB), `dt` (Versatz in Sekunden).
+
+## Kontrolle und Probeläufe
+
+```
+python cats.py render PLAN.json --probe     nur ausprobieren: sperrt keine Sounds, schreibt keine Texte
+python cats.py check PLAN.json              fertiges Video messen
+```
+
+`check` meldet zu lange Clips und Standbilder, zu viele Effekte, einen ruhigen Anfang, stille Stellen, verdeckte Sounds, abgeschnittene Sprüche (Sounds mit `"speech": true` in `sounds.json`) und Ausschnitte, die in den unscharfen Seitenbalken der Quelle ragen. Dazu entsteht `output/<Plan>_kontrolle.jpg` mit den wichtigen Bildern. Die Zielwerte und ihre Herkunft stehen in [STRATEGIE.md](STRATEGIE.md).
+
+Mit `"buzz": 4` im Plan wird der Buzzer um 4 dB lauter.
+
 ## Hochladen auf YouTube
 
 Läuft über die YouTube Data API von Google, ohne Zusatzpakete. Standardkontingent: 100 Uploads pro Tag.

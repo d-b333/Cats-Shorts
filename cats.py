@@ -4,6 +4,7 @@
   python cats.py sheet VIDEO|ORDNER   Bildbogen mit Zeitangaben, um lustige Momente zu finden
   python cats.py render PLAN.json     Short rendern (1080x1920, 30 fps)
   python cats.py thumb PLAN.json      Thumbnail ohne neues Rendern bauen (1080x1920, JPG)
+  python cats.py check PLAN.json      fertiges Reel automatisch kontrollieren, mit Bildbogen
   python cats.py upload PLAN.json     auf YouTube hochladen (Standard: privat, vorher einmal upload-login)
   python cats.py sound-search | sound-get | sound-add | sound-list    neue Sounds holen, Sperren ansehen
   python cats.py clip-search | clip-get | clip-add                    Clips suchen und laden
@@ -24,6 +25,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
+import check
 import sources
 import upload
 
@@ -31,6 +33,7 @@ ROOT = Path(__file__).resolve().parent
 W, H, FPS, SR = 1080, 1920, 30, 48000
 BAR = 260                      # schwarzer Balken mit Ueberschrift
 AW, AH = W, H - BAR            # Flaeche fuer den Clip
+SAY_Y = 1340                   # Hoehe des Erzaehltexts, ueber Titel und Kanalname der Shorts-Ansicht
 CARD = 20                      # Buzzer-Karte: 0,67 s
 Q = SR // FPS                  # Audio-Samples pro Bild
 CLIP_LUFS, OUT_LUFS = -21.0, -14.0
@@ -78,8 +81,7 @@ def load_sound(name, speed=1.0):
         sys.exit(f"{f} fehlt. Erst ausfuehren: python cats.py sounds ORDNER")
     x = decode_audio(f, s.get("start", 0), s.get("dur"))
     if speed != 1:                               # schneller = hoeher, wie bei Memes ueblich
-        i = np.arange(0, len(x) - 1, speed)
-        x = np.stack([np.interp(i, np.arange(len(x)), x[:, c]) for c in (0, 1)], 1).astype(np.float32)
+        x = faster(x, speed)
     _cache[name, speed] = x = level(x, s.get("gain", 0))
     return x
 
@@ -112,6 +114,20 @@ def speak(text, rate=1):
             f.unlink(missing_ok=True)
             sys.exit("Keine englische Windows-Stimme gefunden. Eigene Aufnahme im Plan angeben: ask.file" if r.returncode == 3 else f"Stimme fehlgeschlagen: {r.stderr[-300:]}")
     return decode_audio(f)
+
+
+def faster(x, speed):
+    """Schneller und damit hoeher abspielen, wie bei Memes ueblich."""
+    i = np.arange(0, len(x) - 1, speed)
+    return np.stack([np.interp(i, np.arange(len(x)), x[:, c]) for c in (0, 1)], 1).astype(np.float32)
+
+
+def voice(v, base):
+    """Ein Satz des Erzaehlers: Windows-Stimme oder eigene Aufnahme (file), mit pitch als Figurenstimme."""
+    x = decode_audio(base / v["file"]) if v.get("file") else speak(v["text"], v.get("rate", 1))
+    if v.get("pitch", 1) != 1:
+        x = faster(x, v["pitch"])
+    return level(x, v.get("gain", 0) + 2)
 
 
 # ---------------------------------------------------------------- Texte (mit farbigen Emojis)
@@ -304,7 +320,7 @@ def put(dst, x, pos, g=1.0):
 def clip_audio(c, base, tl, warn):
     """Clipton (abgesenkt unter Sounds) plus Sounds. Liefert Ton und Liste der Einsaetze."""
     N = len(tl) * Q
-    voice, sfx, music = (np.zeros((N, 2), np.float32) for _ in range(3))
+    own, sfx, music, talk = (np.zeros((N, 2), np.float32) for _ in range(4))
     src = base / c["src"]
     if c.get("audio", 0) is not None and has_audio(src):
         dur = c["end"] - c["start"]
@@ -325,7 +341,7 @@ def clip_audio(c, base, tl, warn):
                 if k:
                     s[:k] *= np.linspace(0, 1, k)[:, None]
                     s[-k:] *= np.linspace(1, 0, k)[:, None]
-                put(voice, s, j * Q)
+                put(own, s, j * Q)
                 j = e + 1
     first = {}
     for j, (k, fz, _) in enumerate(tl):
@@ -354,6 +370,18 @@ def clip_audio(c, base, tl, warn):
         if t is not None:
             ev.append((t, s, "music"))
     env, used = np.ones(N, np.float32), []
+    under = np.ones(N, np.float32)               # Soundeffekte unter der Erzaehlstimme leiser
+    for v in c.get("say", []):
+        t = at(v["t"])
+        if t is None:
+            continue
+        x, p = voice(v, base), round((t + v.get("dt", 0)) * SR)
+        if p + len(x) > N + SR // 20:
+            warn.append(f"{c['title']}: Der Satz '{v['text']}' ist {(p + len(x) - N) / SR:.1f} s zu lang fuer den Clip")
+        put(talk, x, p)
+        env[max(0, p - 960):p + len(x)] = DUCK
+        under[max(0, p - 960):p + len(x)] = 0.45
+        used.append(dict(t=round(p / SR, 2), sound=v.get("show", v["text"]), kind="voice", len=round(min(len(x), N - p) / SR, 2)))
     for t, s, kind in sorted(ev, key=lambda e: e[0]):
         x = load_sound(s["s"], s.get("speed", 1.0))
         if "len" in s:
@@ -366,10 +394,10 @@ def clip_audio(c, base, tl, warn):
             env[max(0, p - 960):p + len(x)] = DUCK
         else:
             put(music, x, p, 10 ** ((s.get("gain", 0) - 9) / 20))
-        used.append(dict(t=round(t, 2), sound=s["s"], speed=s.get("speed", 1.0), kind=kind, len=round(min(len(x), N - p) / SR, 2)))
+        used.append(dict(t=round(t, 2), sound=s["s"], speed=s.get("speed", 1.0), kind=kind, gain=s.get("gain", 0), len=round(min(len(x), N - p) / SR, 2)))
     k = np.hanning(2402)[1:-1]
-    env = np.convolve(np.pad(env, 1200, mode="edge"), k / k.sum(), "same")[1200:1200 + N]
-    mix = (voice + music) * env[:, None] + sfx
+    env, under = (np.convolve(np.pad(e, 1200, mode="edge"), k / k.sum(), "same")[1200:1200 + N] for e in (env, under))
+    mix = (own + music) * env[:, None] + sfx * under[:, None] + talk
     mix[-240:] *= np.linspace(1, 0, 240)[:, None]
     return mix.astype(np.float32), used
 
@@ -412,6 +440,35 @@ def thumb_text(im, text, pos, color, width=W - 130):
                     d.text((x, y + size / 2), t, font=f, fill=color, anchor="lm")
                 x += d.textlength(t, font=e if em else f)
         y += size
+
+
+def captions(used):
+    """Text zur Erzaehlstimme in kurzen Stuecken: Liste (Anfang, Ende, Farbe, Deckkraft) in Sekunden seit Clipbeginn."""
+    out = []
+    for u in used:
+        if u["kind"] != "voice":
+            continue
+        parts, line = [], []
+        for word in u["sound"].split():          # hoechstens 3 Woerter oder 16 Zeichen, nach Satzzeichen neu
+            if line and (len(line) == 3 or len(" ".join(line + [word])) > 16 or line[-1][-1] in ".,!?"):
+                parts.append(" ".join(line))
+                line = []
+            line.append(word)
+        parts.append(" ".join(line))
+        full, t = sum(len(p) + 2 for p in parts), u["t"]
+        for p in parts:
+            e = t + u["len"] * (len(p) + 2) / full
+            lay = Image.new("RGBA", (W, H))
+            d, size = ImageDraw.Draw(lay), 120
+            f = font(["Rubik-Black.ttf", "Rubik-Bold.ttf", "ariblk.ttf", "arialbd.ttf"], size)
+            while d.textlength(p.upper(), font=f) > 800 and size > 50:       # rechts liegen die Knoepfe
+                size -= 4
+                f = font(["Rubik-Black.ttf", "Rubik-Bold.ttf", "ariblk.ttf", "arialbd.ttf"], size)
+            d.text((W / 2, SAY_Y), p.upper(), font=f, fill="white", anchor="mm", stroke_width=round(size * 0.1), stroke_fill="black")
+            a = np.asarray(lay)[SAY_Y - 90:SAY_Y + 90].astype(np.float32)
+            out.append((t, e, a[..., 2::-1], a[..., 3:] / 255))
+            t = e
+    return out
 
 
 def thumb_marks(im, arrow, circle):
@@ -577,7 +634,7 @@ def cmd_render(a):
             pos += n
             continue
         card = np.zeros((CARD * Q, 2), np.float32)
-        put(card, buzz, 0)
+        put(card, buzz, 0, 10 ** (plan.get("buzz", 0) / 20))
         card[-240:] *= np.linspace(1, 0, 240)[:, None]
         parts += [x, card]
         pos += len(tl) + CARD
@@ -593,7 +650,11 @@ def cmd_render(a):
                             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(dst)], stdin=subprocess.PIPE)
     card = text_image(plan["card"], W, H, 180, 1, margin=30).tobytes()
     for i, (c, tl) in enumerate(zip(clips, T)):
-        for f in clip_frames(c, base, tl):
+        caps = captions([dict(u, t=u["t"] - log[i]["start"]) for u in log[i]["sounds"]])
+        for j, f in enumerate(clip_frames(c, base, tl)):
+            for t0, t1, rgb, al in caps:
+                if t0 <= j / FPS < t1:
+                    f[SAY_Y - 90:SAY_Y + 90] = f[SAY_Y - 90:SAY_Y + 90] * (1 - al) + rgb * al
             enc.stdin.write(f.tobytes())
         for f in asks[i]() if i in asks else ():
             enc.stdin.write(f.tobytes())
@@ -604,9 +665,10 @@ def cmd_render(a):
     if enc.wait():
         sys.exit("ffmpeg konnte das Video nicht schreiben")
     raw.unlink()
-    sources.remember(plan, name)
+    if not a.probe:                              # Probelauf: Sounds nicht sperren, keine Texte schreiben
+        sources.remember(plan, name)
     print("Thumbnail:", make_thumb(plan, base, name))
-    missing = sources.credits_text(plan, base)[1] if err else sources.write_post(plan, base, name)[1]
+    missing = sources.credits_text(plan, base)[1] if err or a.probe else sources.write_post(plan, base, name)[1]
     warn += [f"Keine Quelle hinterlegt fuer {m}" for m in missing]
     (out / f"{name}.log.json").write_text(json.dumps(dict(length=round(pos / FPS, 2), clips=log), ensure_ascii=False, indent=1), encoding="utf-8")
     for w in warn:
@@ -664,12 +726,14 @@ def main():
     ap = argparse.ArgumentParser(description="Katzen-Shorts bauen")
     sub = ap.add_subparsers(required=True)
     p = sub.add_parser("render"); p.add_argument("plan")
-    p.add_argument("--force", action="store_true", help="trotz wiederholter Sounds oder fehlender Texte rendern"); p.set_defaults(f=cmd_render)
+    p.add_argument("--force", action="store_true", help="trotz wiederholter Sounds oder fehlender Texte rendern")
+    p.add_argument("--probe", action="store_true", help="nur ausprobieren: Sounds nicht sperren, keine Texte schreiben"); p.set_defaults(f=cmd_render)
     p = sub.add_parser("sheet"); p.add_argument("path"); p.add_argument("--fps", type=float, default=5); p.set_defaults(f=cmd_sheet)
     p = sub.add_parser("thumb"); p.add_argument("plans", nargs="+"); p.set_defaults(f=cmd_thumb)
     p = sub.add_parser("sounds"); p.add_argument("folders", nargs="+"); p.set_defaults(f=cmd_sounds)
     sources.register(sub)
     upload.register(sub)
+    check.register(sub)
     a = ap.parse_args()
     a.f(a)
 

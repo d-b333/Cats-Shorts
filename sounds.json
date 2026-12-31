@@ -19,7 +19,8 @@
  "bruh": {
   "file": "bruh.mp3",
   "gain": 0,
-  "use": "dumme Aktion"
+  "use": "dumme Aktion",
+  "speech": true
  },
  "metal-pipe": {
   "file": "metal-pipe-clang.mp3",
@@ -74,13 +75,15 @@
  "oh-my-god": {
   "file": "oh-my-god-meme.mp3",
   "gain": 0,
-  "use": "Entsetzen"
+  "use": "Entsetzen",
+  "speech": true
  },
  "oh-my-god-bro": {
   "file": "oh-my-god-bro-oh-hell-nah-man.mp3",
   "dur": 3.5,
   "gain": 0,
-  "use": "Entsetzen, vor dem Schimpfwort abgeschnitten"
+  "use": "Entsetzen, vor dem Schimpfwort abgeschnitten",
+  "speech": true
  },
  "meow": {
   "file": "m-e-o-w.mp3",
@@ -95,12 +98,14 @@
  "yippee": {
   "file": "yippeeeeeeeeeeeeee.mp3",
   "gain": 0,
-  "use": "geschafft"
+  "use": "geschafft",
+  "speech": true
  },
  "anime-wow": {
   "file": "anime-wow.mp3",
   "gain": 0,
-  "use": "Bewunderung"
+  "use": "Bewunderung",
+  "speech": true
  },
  "rizz": {
   "file": "rizz-sound-effect.mp3",
@@ -184,7 +189,8 @@
   "file": "Character Elf It Shall Be Done.wav",
   "gain": 0.0,
   "use": "Katze fuehrt Plan aus",
-  "source": "Sonniss GDC 2026 (lizenzfrei, auch kommerziell)"
+  "source": "Sonniss GDC 2026 (lizenzfrei, auch kommerziell)",
+  "speech": true
  },
  "airy-impact": {
   "file": "Cartoon Airy Impact Creaks.wav",
@@ -330,7 +336,8 @@
   "file": "engineer_no01.mp3",
   "gain": 0.0,
   "use": "Ablehnung",
-  "source": "https://www.myinstants.com/media/sounds/engineer_no01.mp3"
+  "source": "https://www.myinstants.com/media/sounds/engineer_no01.mp3",
+  "speech": true
  },
  "bo-womp": {
   "file": "bo-womp.mp3",
@@ -354,13 +361,15 @@
   "file": "thanos-says-nuh-uh.mp3",
   "gain": 0.0,
   "use": "Nein",
-  "source": "https://www.myinstants.com/media/sounds/thanos-says-nuh-uh.mp3"
+  "source": "https://www.myinstants.com/media/sounds/thanos-says-nuh-uh.mp3",
+  "speech": true
  },
  "be-right-back": {
   "file": "macdoodleers-well-be-right-back.mp3",
   "gain": 0.0,
   "use": "Abbruch vor dem Chaos",
-  "source": "https://www.myinstants.com/media/sounds/macdoodleers-well-be-right-back.mp3"
+  "source": "https://www.myinstants.com/media/sounds/macdoodleers-well-be-right-back.mp3",
+  "speech": true
  },
  "mission-impossible": {
   "file": "m3.mp3",
@@ -384,7 +393,8 @@
   "file": "caseoh-caught-in-4k-bud.mp3",
   "gain": 0.0,
   "use": "erwischt",
-  "source": "https://www.myinstants.com/media/sounds/caseoh-caught-in-4k-bud.mp3"
+  "source": "https://www.myinstants.com/media/sounds/caseoh-caught-in-4k-bud.mp3",
+  "speech": true
  },
  "bonk": {
   "file": "bonk_7zPAD7C.mp3",
@@ -402,7 +412,8 @@
   "file": "mission-failed-well-get-em-next-time-sound-effect-zxhixnbk.mp3",
   "gain": 0.0,
   "use": "Plan gescheitert",
-  "source": "https://www.myinstants.com/media/sounds/mission-failed-well-get-em-next-time-sound-effect-zxhixnbk.mp3"
+  "source": "https://www.myinstants.com/media/sounds/mission-failed-well-get-em-next-time-sound-effect-zxhixnbk.mp3",
+  "speech": true
  },
  "mission-passed": {
   "file": "gta-san-andreas-mission-complete-sound-hq.mp3",
@@ -410,7 +421,8 @@
   "use": "Triumph",
   "source": "https://www.myinstants.com/media/sounds/gta-san-andreas-mission-complete-sound-hq.mp3",
   "start": 0.1,
-  "dur": 4.5
+  "dur": 4.5,
+  "speech": true
  },
  "awkward": {
   "file": "awkward-moment.mp3",
@@ -422,7 +434,8 @@
   "file": "wait-wait-wait-what-the-hell-legend-sound.mp3",
   "gain": 0.0,
   "use": "Mensch versteht nichts",
-  "source": "https://www.myinstants.com/media/sounds/wait-wait-wait-what-the-hell-legend-sound.mp3"
+  "source": "https://www.myinstants.com/media/sounds/wait-wait-wait-what-the-hell-legend-sound.mp3",
+  "speech": true
  },
  "cartoon-slip": {
   "file": "cartoonslip.mp3",
@@ -506,7 +519,8 @@
   "use": "erwischt, Revier verteidigen",
   "source": "https://www.myinstants.com/media/sounds/what-are-you-doing-in-my-swamp-.mp3",
   "start": 0.05,
-  "dur": 2.75
+  "dur": 2.75,
+  "speech": true
  },
  "get-out": {
   "file": "tuco-get-out.mp3",
@@ -514,7 +528,8 @@
   "use": "Rauswurf",
   "source": "https://www.myinstants.com/media/sounds/tuco-get-out.mp3",
   "start": 0.08,
-  "dur": 0.92
+  "dur": 0.92,
+  "speech": true
  },
  "let-him-cook": {
   "file": "let-him-cook-now.mp3",
@@ -522,7 +537,8 @@
   "use": "Katze kocht oder hat einen Plan",
   "source": "https://www.myinstants.com/media/sounds/let-him-cook-now.mp3",
   "start": 0.15,
-  "dur": 0.8
+  "dur": 0.8,
+  "speech": true
  },
  "its-raw": {
   "file": "rawwww_ramsay.mp3",
@@ -530,7 +546,8 @@
   "use": "Essen probieren",
   "source": "https://www.myinstants.com/media/sounds/rawwww_ramsay.mp3",
   "start": 0,
-  "dur": 2.95
+  "dur": 2.95,
+  "speech": true
  },
  "sizzle": {
   "file": "sizzle-cooking.mp3",
@@ -552,7 +569,8 @@
   "use": "gespielte Verletzung",
   "source": "https://www.myinstants.com/media/sounds/my-leg-spongebob-fish-clear.mp3",
   "start": 0.25,
-  "dur": 0.95
+  "dur": 0.95,
+  "speech": true
  },
  "ambulance": {
   "file": "ambulance-1.mp3",
@@ -568,7 +586,8 @@
   "use": "Beleidigt, verletzt",
   "source": "https://www.myinstants.com/media/sounds/emotional-damage-meme.mp3",
   "start": 1.15,
-  "dur": 2.15
+  "dur": 2.15,
+  "speech": true
  },
  "fbi-open-up": {
   "file": "fbi-open-up-sfx.mp3",
@@ -576,7 +595,8 @@
   "use": "Tuer wird gestuermt",
   "source": "https://www.myinstants.com/media/sounds/fbi-open-up-sfx.mp3",
   "start": 0.1,
-  "dur": 1.8
+  "dur": 1.8,
+  "speech": true
  },
  "roblox-oof": {
   "file": "roblox-death-sound_1.mp3",
@@ -592,7 +612,8 @@
   "use": "Kampf beginnt",
   "source": "https://www.myinstants.com/media/sounds/mortal-kombat-9-sound-drop-round-1-fight.mp3",
   "start": 0.4,
-  "dur": 1.9
+  "dur": 1.9,
+  "speech": true
  },
  "bear-roar": {
   "file": "bear-roar.mp3",
@@ -608,7 +629,8 @@
   "use": "letzter Schlag",
   "source": "https://www.myinstants.com/media/sounds/finish-him.mp3",
   "start": 0.05,
-  "dur": 1.1
+  "dur": 1.1,
+  "speech": true
  },
  "fatality": {
   "file": "fatality.swf.mp3",
@@ -616,7 +638,8 @@
   "use": "Katze hat gewonnen",
   "source": "https://www.myinstants.com/media/sounds/fatality.swf.mp3",
   "start": 0.1,
-  "dur": 1.4
+  "dur": 1.4,
+  "speech": true
  },
  "rko": {
   "file": "rko_a4imkAl.mp3",
@@ -624,7 +647,8 @@
   "use": "Sprung auf jemanden",
   "source": "https://www.myinstants.com/media/sounds/rko_a4imkAl.mp3",
   "start": 0.88,
-  "dur": 2.18
+  "dur": 2.18,
+  "speech": true
  },
  "boxing-bell": {
   "file": "boxing-bell-single.mp3",
@@ -656,7 +680,8 @@
   "use": "K.o.",
   "source": "https://www.myinstants.com/media/sounds/mlg-resource-street-fighter-ko-greenscreen.mp3",
   "start": 0,
-  "dur": 2.4
+  "dur": 2.4,
+  "speech": true
  },
  "get-me-out": {
   "file": "get-me-out-of-here.mp3",
@@ -664,7 +689,8 @@
   "use": "Flucht",
   "source": "https://www.myinstants.com/media/sounds/get-me-out-of-here.mp3",
   "start": 0.05,
-  "dur": 1.95
+  "dur": 1.95,
+  "speech": true
  },
  "gta-wasted": {
   "file": "gta-v-wasted-death-sound.mp3",
