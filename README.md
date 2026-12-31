@@ -72,7 +72,7 @@ Ein Clip mit dem Feld `ask` bekommt danach statt der Buzzer-Karte eine gesproche
 "ask": {"text": "Would you|live with him?", "cta": "Write it in|the comments 👇", "clip": 1, "t": 318.95, "view": [985, 540, 1080]}
 ```
 
-`text` steht oben, `cta` erscheint unten, sobald der zweite Satz gesprochen wird. `clip`, `t` und `view` wählen das Hintergrundbild wie beim Thumbnail, ohne Angabe ist es das Ende des Clips davor. Gesprochen wird mit der englischen Windows-Stimme, lokal und ohne Internet. Optional: `say` (Liste, falls anders gesprochen als geschrieben), `rate` (Tempo, -10 bis 10), `gain` (dB), `dim` (Helligkeit des Hintergrunds, 0 bis 1) und `file` (eigene Aufnahme statt der Windows-Stimme, Pfad relativ zum Plan).
+`text` steht oben, `cta` erscheint unten, sobald der zweite Satz gesprochen wird. `clip`, `t` und `view` wählen das Hintergrundbild wie beim Thumbnail, ohne Angabe ist es das Ende des Clips davor. Gesprochen wird mit der englischen Windows-Stimme, lokal und ohne Internet. Optional: `say` (Liste, falls anders gesprochen als geschrieben), `rate` (Tempo, -10 bis 10), `gain` (dB), `dim` (Helligkeit des Hintergrunds, 0 bis 1) `panels` (alle Kandidaten nebeneinander mit ihrer Nummer statt eines Hintergrundbilds, für Fragen wie „Who wins?“: Liste aus `{"clip": 1, "t": 349.9, "view": [1115, 540, 1080], "w": 440}`, `w` ist der Breitenanteil) und `file` (eigene Aufnahme statt der Windows-Stimme, Pfad relativ zum Plan).
 
 ## Hochladen auf YouTube
 

@@ -215,6 +215,8 @@ def timeline(c):
             m = round(c["freeze"][fr[k]].get("len", 1.1) * FPS)
             out += [(k, fr[k], j / m) for j in range(m)]
         out.append((k, None, 0.0))
+    if len(out) > 1 and out[-1][1] is None and out[-2][1] is not None:
+        out.pop()                                # endet der Clip mit einem Standbild, nicht noch kurz zurueckzoomen
     return out
 
 
@@ -383,7 +385,7 @@ def grab(src, t):
     return Image.fromarray(cv2.cvtColor(im, cv2.COLOR_BGR2RGB))
 
 
-def thumb_text(im, text, pos, color):
+def thumb_text(im, text, pos, color, width=W - 130):
     """Grosse Schlagzeile mit dickem Rand, jede Zeile (Umbruch mit |) so breit wie moeglich."""
     d, rows = ImageDraw.Draw(im), []
     for line in (x.strip() for x in text.upper().split("|")):
@@ -391,7 +393,7 @@ def thumb_text(im, text, pos, color):
         while True:
             f, e = font(["Rubik-Black.ttf", "Rubik-Bold.ttf", "ariblk.ttf", "arialbd.ttf"], size), font(["seguiemj.ttf"], int(size * 0.9))
             w = sum(d.textlength(t, font=e if em else f) for t, em in runs(line))
-            if w <= W - 130 or size <= 60:
+            if w <= width or size <= 60:
                 break
             size -= 6
         rows.append((line, size, f, e, w))
@@ -449,6 +451,26 @@ def portrait(im, c, view, fz):
     return im.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + vw, y0 + vh))
 
 
+def ask_panels(panels, clips, base):
+    """Kandidaten nebeneinander mit Nummer: panels = [{"clip": 1, "t": Sekunde, "view": [Mitte x, Mitte y, Hoehe], "w": Breitenanteil}, ...]."""
+    im, top, bottom = Image.new("RGB", (W, H)), 330, 1270
+    d, f = ImageDraw.Draw(im), font(["Rubik-Black.ttf", "Rubik-Bold.ttf", "ariblk.ttf", "arialbd.ttf"], 230)
+    edge = np.cumsum([0] + [q.get("w", 1) for q in panels])
+    for k, q in enumerate(panels):
+        c = clips[q["clip"] - 1]
+        x0, x1 = (round(W * e / edge[-1]) for e in edge[k:k + 2])
+        cx, cy, vh = q["view"]
+        x, y, w, h = c["crop"]
+        vh = min(vh, h, w * (bottom - top) / (x1 - x0))
+        vw = vh * (x1 - x0) / (bottom - top)
+        a, b = np.clip(cx - vw / 2, x, x + w - vw), np.clip(cy - vh / 2, y, y + h - vh)
+        im.paste(grab(base / c["src"], q["t"]).resize((x1 - x0, bottom - top), Image.LANCZOS, box=(a, b, a + vw, b + vh)), (x0, top))
+        if k:
+            d.rectangle((x0 - 5, top, x0 + 4, bottom), fill="white")
+        d.text((min((x0 + x1) / 2, W - 230), bottom - 130), str(q["clip"]), font=f, fill="white", anchor="mm", stroke_width=20, stroke_fill="black")
+    return im
+
+
 def ask_card(p, clips, i, base):
     """Gesprochene Frage an die Zuschauer, ersetzt die Buzzer-Karte nach Clip i. Liefert (Ton, Bilder)."""
     if not p.get("text"):
@@ -467,19 +489,21 @@ def ask_card(p, clips, i, base):
         put(x, v, at)
         at += len(v) + gap
     c = clips[p.get("clip", i + 1) - 1]
-    im = portrait(grab(base / c["src"], p.get("t", c["end"] - 0.1)), c, p.get("view"), {})
-    bg = cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2BGR) * p.get("dim", 0.65)
+    if p.get("panels"):                          # alle Kandidaten zeigen, Aufforderung von Anfang an
+        second = -lead
+    im = ask_panels(p["panels"], clips, base) if p.get("panels") else portrait(grab(base / c["src"], p.get("t", c["end"] - 0.1)), c, p.get("view"), {})
+    bg = cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2BGR) * p.get("dim", 1 if p.get("panels") else 0.65)
     layers = []
     for txt, pos, col in ((p["text"], "top", "#FFE600"), (p.get("cta", ""), "bottom", "white")):
         lay = Image.new("RGBA", (W, H))
         if txt:
-            thumb_text(lay, txt, pos, col)
+            thumb_text(lay, txt, pos, col, W - (300 if p.get("panels") else 130))      # rechts liegen die Knoepfe
         a = np.asarray(lay).astype(np.float32)
         layers.append((a[..., 2::-1], a[..., 3:] / 255))
 
     def frames():
         for k in range(n):
-            z = 1 + 0.10 * k / n                 # langsam heranfahren, damit es nicht wie eine Pause wirkt
+            z = 1 + (0.04 if p.get("panels") else 0.10) * k / n                 # langsam heranfahren, damit es nicht wie eine Pause wirkt
             f = cv2.warpAffine(bg, np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H / 2 * (1 - z)]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
             for j, (rgb, al) in enumerate(layers):
                 if j == 0 or k * Q >= lead + second:

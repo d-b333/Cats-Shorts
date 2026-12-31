@@ -2,7 +2,7 @@
  "card": "Gangster Cats",
  "post": {
   "title": "This cat picked a fight with a BEAR 🐻",
-  "text": "A bear, a dog, a stolen car and one final boss. Fear was not installed in these cats.\n\n1, 2, 3 or 4: who wins? 👇",
+  "text": "A bear, a dog, a stolen car and one final boss. Fear was not installed in these cats.\n\nWho wins: 1, 2 or 3? Or does 4 beat them all? 👇",
   "tags": [
    "cats",
    "funnycats",
@@ -37,7 +37,7 @@
    "src": "../clips/Compilations/yt_OFORsl11qSg.mp4",
    "title": "1. Cat vs. BEAR 🐻",
    "start": 346.3,
-   "end": 364.0,
+   "end": 363.94,
    "crop": [
     680,
     0,
@@ -47,32 +47,36 @@
    "audio": null,
    "cut": [
     [
-     349.0,
-     362.2
+     348.73,
+     350.8
+    ],
+    [
+     351.7,
+     362.6
     ]
    ],
    "freeze": [
     {
      "t": 348.7,
      "len": 1.0,
-     "zoom": 1.3,
+     "zoom": 1.12,
      "focus": [
-      0.6,
-      0.35
+      0.54,
+      0.5
      ]
     },
     {
      "t": 363.9,
-     "len": 1.2,
-     "zoom": 1.6,
+     "len": 1.3,
+     "zoom": 1.15,
      "focus": [
-      0.62,
-      0.72
+      0.55,
+      0.6
      ],
      "sfx": [
       {
        "s": "street-fighter-ko",
-       "len": 1.3
+       "len": 1.4
       }
      ]
     }
@@ -80,20 +84,21 @@
    "sfx": [
     {
      "t": 346.32,
-     "s": "round-one-fight"
+     "s": "round-one-fight",
+     "gain": 3
     },
     {
-     "t": 347.85,
+     "t": 348.25,
      "s": "punch"
     },
     {
-     "t": 348.12,
+     "t": 348.43,
      "s": "bear-roar"
     },
     {
-     "t": 362.22,
+     "t": 350.98,
      "s": "get-me-out",
-     "len": 1.7
+     "len": 1.8
     }
    ]
   },
@@ -101,9 +106,9 @@
    "src": "../clips/Compilations/yt_OFORsl11qSg.mp4",
    "title": "2. RKO on a dog 🐶",
    "start": 25.0,
-   "end": 27.3,
+   "end": 27.29,
    "crop": [
-    560,
+    600,
     0,
     703,
     1080
@@ -111,8 +116,8 @@
    "audio": null,
    "cut": [
     [
-     26.55,
-     27.1
+     26.6,
+     26.9
     ]
    ],
    "freeze": [
@@ -126,19 +131,14 @@
      ]
     },
     {
-     "t": 27.2,
-     "len": 1.9,
+     "t": 27.25,
+     "len": 1.65,
      "zoom": 1.5,
      "focus": [
-      0.48,
+      0.55,
       0.5
      ],
-     "sfx": [
-      {
-       "s": "emotional-damage",
-       "len": 2.0
-      }
-     ]
+     "sfx": []
     }
    ],
    "sfx": [
@@ -148,7 +148,13 @@
     },
     {
      "t": 26.1,
-     "s": "bone-crack"
+     "s": "bone-crack",
+     "gain": 4
+    },
+    {
+     "t": 26.42,
+     "s": "emotional-damage",
+     "len": 2.15
     }
    ]
   },
@@ -166,11 +172,11 @@
    "audio": null,
    "freeze": [
     {
-     "t": 494.55,
+     "t": 494.4,
      "len": 0.9,
-     "zoom": 1.4,
+     "zoom": 1.35,
      "focus": [
-      0.55,
+      0.78,
       0.5
      ]
     }
@@ -187,29 +193,55 @@
      "len": 1.0
     },
     {
-     "t": 494.1,
+     "t": 493.6,
      "s": "car-engine"
     },
     {
      "t": 495.0,
      "s": "evil-cat-laugh",
-     "len": 1.2
+     "len": 1.2,
+     "gain": 3
     }
    ],
    "ask": {
-    "text": "Who wins?|1, 2 or 3?",
+    "text": "Who wins?",
     "cta": "Comment 👇|but wait for 4",
     "say": [
      "Who wins?",
      "Comment one two or three"
     ],
-    "rate": 2,
-    "clip": 1,
-    "t": 349.35,
-    "view": [
-     1093,
-     540,
-     1080
+    "rate": 1,
+    "panels": [
+     {
+      "clip": 1,
+      "t": 349.9,
+      "view": [
+       1115,
+       540,
+       1080
+      ],
+      "w": 440
+     },
+     {
+      "clip": 2,
+      "t": 25.74,
+      "view": [
+       850,
+       500,
+       1000
+      ],
+      "w": 290
+     },
+     {
+      "clip": 3,
+      "t": 494.4,
+      "view": [
+       1350,
+       500,
+       1000
+      ],
+      "w": 350
+     }
     ]
    }
   },
@@ -217,9 +249,9 @@
    "src": "../clips/Compilations/yt_xbm3kzcKfO8.mp4",
    "title": "4. The final boss 💀",
    "start": 815.55,
-   "end": 818.4,
+   "end": 818.24,
    "crop": [
-    400,
+    455,
     0,
     703,
     1080
@@ -235,9 +267,9 @@
     {
      "t": 816.7,
      "len": 1.1,
-     "zoom": 1.5,
+     "zoom": 1.2,
      "focus": [
-      0.54,
+      0.62,
       0.4
      ],
      "sfx": [
@@ -249,10 +281,10 @@
     },
     {
      "t": 818.2,
-     "len": 1.8,
+     "len": 1.5,
      "zoom": 1.35,
      "focus": [
-      0.52,
+      0.45,
       0.42
      ],
      "sfx": [

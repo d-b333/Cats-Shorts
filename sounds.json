@@ -623,8 +623,8 @@
   "gain": 0.0,
   "use": "Sprung auf jemanden",
   "source": "https://www.myinstants.com/media/sounds/rko_a4imkAl.mp3",
-  "start": 1.38,
-  "dur": 1.5
+  "start": 0.88,
+  "dur": 2.18
  },
  "boxing-bell": {
   "file": "boxing-bell-single.mp3",
