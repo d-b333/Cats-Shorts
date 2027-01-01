@@ -96,24 +96,44 @@ def level(x, gain=0):
     return x
 
 
-SPEAK = """Add-Type -AssemblyName System.Speech
-$s = New-Object System.Speech.Synthesis.SpeechSynthesizer
-$v = $s.GetInstalledVoices() | ForEach-Object { $_.VoiceInfo } | Where-Object { $_.Culture.Name -like 'en*' } | Sort-Object { $_.Culture.Name -ne 'en-US' } | Select-Object -First 1
-if (-not $v) { exit 3 }
-$s.SelectVoice($v.Name); $s.Rate = [int]$env:CATS_RATE
-$s.SetOutputToWaveFile($env:CATS_WAV); $s.Speak($env:CATS_TEXT); $s.Dispose()"""
+def narrate(texts):
+    """Saetze mit der lokalen Erzaehlstimme (stimme.py) sprechen. Ergebnisse werden in sounds/ gemerkt. Liefert {Text: Datei}."""
+    d = ROOT / "sounds"
+    conf = d / "erzaehler.json"
+    if not conf.exists():
+        sys.exit("Erzaehlstimme ist nicht eingerichtet (README, Abschnitt Erzaehler). Oder eigene Aufnahme angeben: file")
+    v = json.loads(conf.read_text(encoding="utf-8"))
+    ref = d / v["ref"]
+    key = hashlib.sha1(ref.read_bytes() + v["model"].encode()).hexdigest()
+    files = {x: d / f"voice_{hashlib.sha1(f'{key}|{x}'.encode()).hexdigest()[:12]}.wav" for x in texts}
+    jobs = [{"text": x, "out": str(f)} for x, f in files.items() if not f.exists()]
+    if jobs:
+        print(f"Erzaehlstimme spricht {len(jobs)} Saetze, das kann je Satz bis zu einer Minute dauern", flush=True)
+        todo = d / "voice_jobs.json"
+        todo.write_text(json.dumps(dict(model=str((d / v["model"]).resolve()), ref=str(ref), ref_text=v["ref_text"], jobs=jobs)), encoding="utf-8")
+        r = subprocess.run([str(d / v["python"]), str(ROOT / "stimme.py"), str(todo)], stdin=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
+        todo.unlink()
+        if r.returncode or not all(f.exists() for f in files.values()):
+            sys.exit(f"Erzaehlstimme fehlgeschlagen: {r.stderr[-500:]}")
+    return files
 
 
-def speak(text, rate=1):
-    """Text mit der englischen Windows-Stimme sprechen, lokal und ohne Internet. Ergebnis wird in sounds/ gemerkt."""
-    f = ROOT / "sounds" / f"voice_{hashlib.sha1(f'{rate}|{text}'.encode()).hexdigest()[:12]}.wav"
-    if not f.exists():
-        r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", SPEAK], capture_output=True, text=True,
-                           env={**os.environ, "CATS_TEXT": text, "CATS_WAV": str(f), "CATS_RATE": str(rate)})
-        if r.returncode or not f.exists():
-            f.unlink(missing_ok=True)
-            sys.exit("Keine englische Windows-Stimme gefunden. Eigene Aufnahme im Plan angeben: ask.file" if r.returncode == 3 else f"Stimme fehlgeschlagen: {r.stderr[-300:]}")
-    return decode_audio(f)
+def speak(text, rate=0):
+    """Ein Satz der Erzaehlstimme. rate: je Stufe 5 % schneller oder langsamer, die Tonhoehe bleibt."""
+    f = narrate([text])[text]
+    if not rate:
+        return decode_audio(f)
+    r = run(["-loglevel", "error", "-i", f, "-af", f"atempo={min(2, max(0.5, 1 + rate * 0.05)):.2f}", "-ac", 2, "-ar", SR, "-f", "f32le", "-"], capture_output=True).stdout
+    return np.frombuffer(r, np.float32).reshape(-1, 2).copy()
+
+
+def spoken(plan):
+    """Alle Saetze, die das Modell fuer diesen Plan sprechen muss."""
+    out = [v["text"] for c in plan["clips"] for v in c.get("say", []) if not v.get("file")]
+    for c in plan["clips"]:
+        if c.get("ask") and not c["ask"].get("file"):
+            out += ask_lines(c["ask"])
+    return list(dict.fromkeys(out))
 
 
 def faster(x, speed):
@@ -123,8 +143,8 @@ def faster(x, speed):
 
 
 def voice(v, base):
-    """Ein Satz des Erzaehlers: Windows-Stimme oder eigene Aufnahme (file), mit pitch als Figurenstimme."""
-    x = decode_audio(base / v["file"]) if v.get("file") else speak(v["text"], v.get("rate", 1))
+    """Ein Satz des Erzaehlers: Erzaehlstimme oder eigene Aufnahme (file), mit pitch als Figurenstimme."""
+    x = decode_audio(base / v["file"]) if v.get("file") else speak(v["text"], v.get("rate", 0))
     if v.get("pitch", 1) != 1:
         x = faster(x, v["pitch"])
     return level(x, v.get("gain", 0) + 2)
@@ -528,16 +548,22 @@ def ask_panels(panels, clips, base):
     return im
 
 
+def ask_lines(p):
+    """Was bei der Frage gesprochen wird: say oder die Texte ohne Emojis."""
+    said = [re.sub(r"\s+", " ", EMOJI.sub("", x).replace("|", " ")).strip() for x in (p["text"], p.get("cta", ""))]
+    return [x for x in p.get("say", said) if x]
+
+
 def ask_card(p, clips, i, base):
     """Gesprochene Frage an die Zuschauer, ersetzt die Buzzer-Karte nach Clip i. Liefert (Ton, Bilder)."""
     if not p.get("text"):
         sys.exit("ask.text fehlt im Plan")
-    said = [re.sub(r"\s+", " ", EMOJI.sub("", x).replace("|", " ")).strip() for x in (p["text"], p.get("cta", ""))]
+    said = ask_lines(p)
     if p.get("file"):                            # eigene Aufnahme, der zweite Text kommt nach der Haelfte
         voice = [level(decode_audio(base / p["file"]), p.get("gain", 0))]
         second = len(voice[0]) // 2
     else:
-        voice = [level(speak(x, p.get("rate", 1)), p.get("gain", 0)) for x in p.get("say", said) if x]
+        voice = [level(speak(x, p.get("rate", 0)), p.get("gain", 0)) for x in said]
         second = len(voice[0]) + SR // 12
     lead, gap = SR // 12, SR // 12
     n = -(-(lead + sum(map(len, voice)) + gap * len(voice)) // Q)
@@ -566,7 +592,7 @@ def ask_card(p, clips, i, base):
                 if j == 0 or k * Q >= lead + second:
                     f = f * (1 - al) + rgb * al
             yield np.clip(f, 0, 255).astype(np.uint8)
-    return x, frames, n, " ".join(p.get("say", said))
+    return x, frames, n, " ".join(said)
 
 
 def make_thumb(plan, base, name):
@@ -619,6 +645,9 @@ def cmd_render(a):
         if not (base / c["src"]).exists():
             sys.exit(f"Quellvideo fehlt: {base / c['src']}")
     T = [timeline(c) for c in clips]
+    lines = spoken(plan)
+    if lines:
+        narrate(lines)                           # alle auf einmal, das Modell laedt nur einmal
     parts, log, pos, asks = [], [], 0, {}
     buzz = load_sound("buzzer")
     for i, (c, tl) in enumerate(zip(clips, T)):

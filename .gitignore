@@ -8,6 +8,7 @@
 !sources.py
 !upload.py
 !check.py
+!stimme.py
 !sounds.json
 !plans/
 !plans/*.json

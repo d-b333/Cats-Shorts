@@ -72,17 +72,32 @@ Ein Clip mit dem Feld `ask` bekommt danach statt der Buzzer-Karte eine gesproche
 "ask": {"text": "Would you|live with him?", "cta": "Write it in|the comments 👇", "clip": 1, "t": 318.95, "view": [985, 540, 1080]}
 ```
 
-`text` steht oben, `cta` erscheint unten, sobald der zweite Satz gesprochen wird. `clip`, `t` und `view` wählen das Hintergrundbild wie beim Thumbnail, ohne Angabe ist es das Ende des Clips davor. Gesprochen wird mit der englischen Windows-Stimme, lokal und ohne Internet. Optional: `say` (Liste, falls anders gesprochen als geschrieben), `rate` (Tempo, -10 bis 10), `gain` (dB), `dim` (Helligkeit des Hintergrunds, 0 bis 1) `panels` (alle Kandidaten nebeneinander mit ihrer Nummer statt eines Hintergrundbilds, für Fragen wie „Who wins?“: Liste aus `{"clip": 1, "t": 349.9, "view": [1115, 540, 1080], "w": 440}`, `w` ist der Breitenanteil) und `file` (eigene Aufnahme statt der Windows-Stimme, Pfad relativ zum Plan).
+`text` steht oben, `cta` erscheint unten, sobald der zweite Satz gesprochen wird. `clip`, `t` und `view` wählen das Hintergrundbild wie beim Thumbnail, ohne Angabe ist es das Ende des Clips davor. Gesprochen wird mit der lokalen Erzählstimme (siehe Abschnitt Erzähler). Optional: `say` (Liste, falls anders gesprochen als geschrieben), `rate` (Tempo, je Stufe 5 %), `gain` (dB), `dim` (Helligkeit des Hintergrunds, 0 bis 1) `panels` (alle Kandidaten nebeneinander mit ihrer Nummer statt eines Hintergrundbilds, für Fragen wie „Who wins?“: Liste aus `{"clip": 1, "t": 349.9, "view": [1115, 540, 1080], "w": 440}`, `w` ist der Breitenanteil) und `file` (eigene Aufnahme, Pfad relativ zum Plan).
 
 ## Erzähler
 
 Das Feld `say` lässt eine Figur sprechen, zum Beispiel die Gedanken der Katze. Der Text erscheint dazu in kurzen Stücken im Bild:
 
 ```json
-"say": [{"t": 347.25, "text": "You are in my parking spot.", "rate": 2, "pitch": 1.15}]
+"say": [{"t": 347.25, "text": "You are in my parking spot.", "rate": 0}]
 ```
 
-`t` ist die Zeit im Quellvideo. Gesprochen wird mit der englischen Windows-Stimme oder mit einer eigenen Aufnahme (`"file": "../sounds/meine_aufnahme.wav"`, `text` bleibt als Einblendung). `pitch` über 1 macht die Stimme höher und schneller. Clipton und Effekte werden währenddessen leiser. Optional: `show` (anderer Text im Bild), `gain` (dB), `dt` (Versatz in Sekunden).
+`t` ist die Zeit im Quellvideo. Gesprochen wird mit der Erzählstimme oder mit einer eigenen Aufnahme (`"file": "../sounds/meine_aufnahme.wav"`, `text` bleibt als Einblendung). `rate` ändert das Tempo in Schritten von 5 %, `pitch` über 1 macht die Stimme höher und schneller. Clipton und Effekte werden währenddessen leiser. Optional: `show` (anderer Text im Bild), `gain` (dB), `dt` (Versatz in Sekunden).
+
+### Erzählstimme einrichten
+
+Die Stimme kommt von [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) (Apache-2.0) und läuft komplett lokal. Sie braucht eine eigene Python-Umgebung:
+
+```
+uv venv ../.venv-tts --python 3.12
+uv pip install --python ../.venv-tts torch torchaudio --index-url https://download.pytorch.org/whl/cu126
+uv pip install --python ../.venv-tts qwen-tts
+huggingface-cli download Qwen/Qwen3-TTS-12Hz-0.6B-Base --local-dir ../.modelle/Qwen3-TTS-0.6B-Base
+```
+
+Dazu gehören zwei Dateien in `sounds/`: eine kurze Sprachprobe `erzaehler.wav` und `erzaehler.json` mit `ref`, `ref_text` (was in der Probe gesagt wird), `model` und `python` (Pfade relativ zu `sounds/`). Die verwendete Probe wurde mit dem VoiceDesign-Modell aus einer Beschreibung entworfen und ahmt keine echte Person nach. Nur Stimmen verwenden, die man verwenden darf.
+
+Die Grafikkarte wird nur benutzt, wenn sie frei ist. Sonst rechnet der Prozessor mit niedrigster Priorität. Erzwingen mit der Umgebungsvariable `CATS_TTS=cuda` oder `cpu`. Fertige Sätze werden in `sounds/` gemerkt.
 
 ## Kontrolle und Probeläufe
 
