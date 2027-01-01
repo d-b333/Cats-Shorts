@@ -40,6 +40,10 @@ Q = SR // FPS                  # Audio-Samples pro Bild
 CLIP_LUFS, OUT_LUFS = -21.0, -14.0
 SFX_DB = -12.0                 # lautestes 50-ms-Fenster jedes Sounds
 DUCK = 0.4                     # Clipton unter einem Soundeffekt
+SHARP = 0.35                   # Nachschaerfen nach dem Vergroessern, 0 = aus
+SWS = "flags=lanczos+accurate_rnd+full_chroma_int"      # genaue Farbumrechnung statt der schnellen
+ENC = ["-c:v", "libx264", "-preset", "slow", "-crf", "15", "-vf", f"scale=out_color_matrix=bt709:out_range=tv:{SWS},format=yuv420p",
+       "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]   # ohne Kennzeichnung raten Player die Farben
 VIDEO = {".mp4", ".mov", ".webm", ".mkv", ".m4v"}
 
 
@@ -237,6 +241,15 @@ def video_size(path):
     return (h, w) if rot % 180 else (w, h)
 
 
+def to_rgb(path):
+    """ffmpeg-Filter fuer richtige Farben. Ohne Kennzeichnung gilt fuer HD-Video bt709, ffmpeg naehme sonst bt601."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_space,height", "-of", "json", str(path)],
+                       capture_output=True, text=True, check=True).stdout
+    s = json.loads(r)["streams"][0]
+    hd = s.get("color_space", "unknown") == "unknown" and s["height"] >= 720
+    return f",scale={'in_color_matrix=bt709:' if hd else ''}{SWS}"
+
+
 def has_audio(path):
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0",
                         str(path)], capture_output=True, text=True, check=True)
@@ -267,19 +280,24 @@ def timeline(c):
     return out
 
 
+def sharpen(im):
+    return cv2.addWeighted(im, 1 + SHARP, cv2.GaussianBlur(im, (0, 0), 1.6), -SHARP, 0) if SHARP else im
+
+
 def fit(fr, cover):
     """Clip einpassen. Liefert Bild und Lage des Clips darin (x, y, w, h)."""
     h, w = fr.shape[:2]
     k = max(AW / w, AH / h)
-    big = cv2.resize(fr, (max(AW, round(w * k)), max(AH, round(h * k))), interpolation=cv2.INTER_CUBIC if cover else cv2.INTER_LINEAR)
+    big = cv2.resize(fr, (max(AW, round(w * k)), max(AH, round(h * k))), interpolation=cv2.INTER_LANCZOS4 if cover else cv2.INTER_LINEAR)
     ox, oy = (big.shape[1] - AW) // 2, (big.shape[0] - AH) // 2
     bg = big[oy:oy + AH, ox:ox + AW]
     if cover:
-        return bg, (-ox, -oy, big.shape[1], big.shape[0])
+        return sharpen(bg) if k > 1 else bg, (-ox, -oy, big.shape[1], big.shape[0])
     s = cv2.GaussianBlur(cv2.resize(bg, (AW // 12, AH // 12), interpolation=cv2.INTER_AREA), (0, 0), 3)
     bg = (cv2.resize(s, (AW, AH), interpolation=cv2.INTER_LINEAR) * 0.7).astype(np.uint8)
     k = min(AW / w, AH / h)
-    fg = cv2.resize(fr, (round(w * k), round(h * k)), interpolation=cv2.INTER_CUBIC)
+    fg = cv2.resize(fr, (round(w * k), round(h * k)), interpolation=cv2.INTER_LANCZOS4 if k > 1 else cv2.INTER_AREA)
+    fg = sharpen(fg) if k > 1 else fg
     x, y = (AW - fg.shape[1]) // 2, (AH - fg.shape[0]) // 2
     bg[y:y + fg.shape[0], x:x + fg.shape[1]] = fg
     return bg, (x, y, fg.shape[1], fg.shape[0])
@@ -291,7 +309,7 @@ def move(im, box, zoom, focus, dx=0.0, dy=0.0):
     tx = np.clip(AW / 2 - fx * zoom, AW - AW * zoom, 0) if zoom > 1 else 0
     ty = np.clip(AH / 2 - fy * zoom, AH - AH * zoom, 0) if zoom > 1 else 0
     M = np.float32([[zoom, 0, tx + dx], [0, zoom, ty + dy]])
-    return cv2.warpAffine(im, M, (AW, AH), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    return cv2.warpAffine(im, M, (AW, AH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
 
 
 def clip_frames(c, base, tl):
@@ -306,7 +324,7 @@ def clip_frames(c, base, tl):
         v = f"{x0}+({x1 - x0})*(t-{t0 - c['start']:.3f})/{max(t1 - t0, 0.001):.3f}"       # Ausschnitt wandert mit dem Tier
         x = v if t1 == 1e6 else f"if(lt(t,{t1 - c['start']:.3f}),{v},{x})"
     p = subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-ss", str(c["start"]), "-i", str(src), "-an", "-vf",
-                          f"fps={FPS},crop={w}:{h}:'{x}':{y},eq=gamma={float(c.get('bright', 1))}", "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
+                          f"fps={FPS},crop={w}:{h}:'{x}':{y},eq=gamma={float(c.get('bright', 1))}{to_rgb(src)}", "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
                          stdout=subprocess.PIPE, stdin=subprocess.DEVNULL)
     title = text_image(c["title"], W, BAR, 76, 2)
     rng = np.random.default_rng(7)
@@ -700,8 +718,8 @@ def cmd_render(a):
     gain = OUT_LUFS - measure(inp)
     dst = out / f"{name}.mp4"
     enc = subprocess.Popen(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
-                            "-r", str(FPS), "-i", "-", *map(str, inp), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast",
-                            "-crf", "19", "-pix_fmt", "yuv420p", "-af", f"volume={gain:.2f}dB,aresample=192000,alimiter=limit=0.75:level=false,aresample={SR}",
+                            "-r", str(FPS), "-i", "-", *map(str, inp), "-map", "0:v", "-map", "1:a", *ENC,
+                            "-af", f"volume={gain:.2f}dB,aresample=192000,alimiter=limit=0.75:level=false,aresample={SR}",
                             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(dst)], stdin=subprocess.PIPE)
     card = text_image(plan["card"], W, H, 180, 1, margin=30).tobytes()
     for i, (c, tl) in enumerate(zip(clips, T)):

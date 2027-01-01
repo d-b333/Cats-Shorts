@@ -117,6 +117,8 @@ python cats.py check PLAN.json              fertiges Video messen
 
 `check` meldet Übergangseffekte der Quelle am Clipende, zu lange Clips und Standbilder, zu viel Erzähler, zu viele Effekte, einen ruhigen Anfang, stille Stellen, verdeckte Sounds, abgeschnittene Sprüche (Sounds mit `"speech": true` in `sounds.json`) und Ausschnitte, die in den unscharfen Seitenbalken der Quelle ragen. Dazu entsteht `output/<Plan>_kontrolle.jpg` mit den wichtigen Bildern. Die Zielwerte und ihre Herkunft stehen in [STRATEGIE.md](STRATEGIE.md).
 
+`Vergroesserung` zeigt pro Clip, wie stark die Quelle hochskaliert wird. 1,0 wäre echtes 1080p. Ein Hochkant-Ausschnitt aus einem Querformat-Video mit 1080p liegt schon bei 1,54, jeder Zoom kommt dazu. Ab 2,0 warnt `check`. Nachschärfen lässt sich mit `SHARP` oben in `cats.py` einstellen.
+
 Mit `"buzz": 4` im Plan wird der Buzzer um 4 dB lauter.
 
 ## Hochladen auf YouTube

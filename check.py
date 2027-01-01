@@ -15,6 +15,7 @@ import numpy as np
 # Herkunft der Werte: STRATEGIE.md. Es sind Zielwerte aus einer kleinen Stichprobe, keine Gesetze.
 MAX_LEN, MAX_STILL, MAX_HOLD, MAX_SILENCE = 30.0, 0.20, 1.2, 0.30
 FIRST_CLIP, NEXT_CLIP, MAX_SFX, BUZZ_OVER = 5.0, 6.0, 3, 6.0     # Cliplaengen ohne Standbilder
+MAX_UP = 2.0                                 # staerkste Vergroesserung der Quelle samt Zoom
 MAX_VOICE, MAX_VOICE_HOLD = 0.20, 2.5        # Anteil der Erzaehlstimme, Standbild mit Erzaehler
 
 
@@ -182,6 +183,22 @@ def analyse(plan_file):
         xs, cw = [x for _, x in c.get("pan", [])] or [c["crop"][0]], c["crop"][2]
         if min(xs) < a - 2 or max(xs) + cw > b + 2:
             bad.append(f"{l['title']}: Ausschnitt x {min(xs)} bis {max(xs) + cw}, scharfes Bild nur {a} bis {b}")
+
+    # Schaerfe: wie stark die Quelle vergroessert wird, 1,0 waere echtes 1080p
+    val["Vergroesserung"] = ""
+    for c, l in zip(plan["clips"], log["clips"]):
+        src = f.parent / c["src"]
+        if not src.exists():
+            continue
+        vw, vh = k.video_size(src)
+        cw, ch = c.get("crop", [0, 0, vw, vh])[2:]
+        ar = cw / ch / (k.AW / k.AH)
+        cover = c.get("fit") == "cover" or (c.get("fit") != "blur" and 0.93 < ar < 1.07)
+        u = (max if cover else min)(k.AW / cw, k.AH / ch)
+        z = max([z.get("zoom", 1.5) for z in c.get("freeze", [])], default=1)
+        val["Vergroesserung"] += f"{'' if l is log['clips'][0] else ', '}{u:.2f}x" + (f" (Standbild {u * z:.2f}x)" if z > 1 else "")
+        if vh < 1080 and vw < 1080 or u * z > MAX_UP:
+            bad.append(f"{l['title']}: Quelle {vw}x{vh} wird bis {u * z:.1f}-fach vergroessert, wirkt weich. Bessere Quelle suchen oder weniger Zoom")
 
     # Kontrollbogen: Anfang, erstes und letztes Bild jedes Clips, jedes Standbild kurz vor dem Ende, Fragekarte
     want = [(0.0, "Start"), (1.0, "1 s")]
