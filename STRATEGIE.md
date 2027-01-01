@@ -29,7 +29,7 @@ Der Clip endet mitten im lustigsten Moment, der Buzzer ist die Pointe. Gegenbele
 3. Auf dem Höhepunkt hart in den Buzzer schneiden. Direkt vor dem Buzzer kein Standbild, das die Pointe erklärt.
 4. Standbilder sind die Ausnahme: ein bis zwei pro Reel, als Highlight mit Spotlight auf der Katze. Nur dort spricht der Erzähler, je einen kurzen Satz. Danach läuft der Clip weiter. Höchstens die Hälfte der Clips hat einen Erzähler.
 5. Höchstens drei Effekte pro Clip, dafür genau auf dem Moment. Guten Originalton behalten. Spricht in der Compilation ein fremder Sprecher, den Originalton stummschalten (`"audio": null`) und die Szene mit eigenen Sounds füllen.
-6. Eigene Geschichte: Eine Figur oder ein Laufwitz zieht sich durch das ganze Reel. Der Erzähler sagt, was die Katze denkt, und beschreibt nicht, was man ohnehin sieht.
+6. Eigene Geschichte: Ein Laufwitz zieht sich durch das ganze Reel. Da jede Szene eine andere Katze zeigt, bekommen sie Rollen oder Nummern (Agent 1, Agent 2) statt Vornamen. Ein Name nur, wenn wirklich dieselbe Katze zu sehen ist. Der Erzähler sagt, was die Katze denkt, und beschreibt nicht, was man ohnehin sieht.
 7. Der stärkste Clip kommt zuletzt und löst die Geschichte auf, danach ist sofort Schluss.
 8. Aufbau abwechseln, nicht jedes Reel nach derselben Schablone.
 9. Harte Schnitte behalten. Keine farbigen Rahmen und keine weißen Blitze: Im direkten Vergleich lenkte der Rahmen zum Bildrand, der Blitz verdeckte die Katze. Zahlen dazu, ob Rahmen Zuschauer halten, haben wir nicht gefunden. Treffer bekommen stattdessen höchstens einen kleinen Zoom-Ruck (`punch`), ein bis zwei pro Reel.
