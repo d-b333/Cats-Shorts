@@ -64,6 +64,8 @@ Nur das Thumbnail neu bauen: `python cats.py thumb plans/criminal_cats_01.json`
 
 Hochladen am PC: YouTube Studio, Inhalte, Shorts, Short öffnen, unter „Thumbnail“ die Datei hochladen. Das Konto muss dafür bestätigt sein. Die Bilder bleiben lokal, weil sie Szenen aus fremden Videos zeigen.
 
+Mit `thumb.src` kommt das Bild aus einer anderen Datei als der Clip, z. B. ohne eingeblendete Anzeige. `view` ist Bildmitte x, Bildmitte y und Höhe des Ausschnitts.
+
 ## Gesprochene Frage statt Buzzer
 
 Ein Clip mit dem Feld `ask` bekommt danach statt der Buzzer-Karte eine gesprochene Frage an die Zuschauer:
@@ -180,6 +182,19 @@ python cats.py clip-add clip.mp4 --theme "Orange Cats" --author "@name" --url "h
 `clip-scenes` legt pro Video Übersichtsbilder mit Szenennummern und Zeiten in `output/sheets/` ab. Daraus die Szenen aussuchen und Start und Ende in den Plan übernehmen.
 
 `clip-search` zeigt die Lizenz an: `CC-BY` oder `Standard`. Bei `Standard` gibt es keine Nutzungserlaubnis, der Rechteinhaber kann das Video sperren lassen. Quelle und Lizenz stehen in `clips/<Thema>/credits.json`. Die Quellenangaben kommen automatisch in die Videobeschreibung.
+
+## Spiel-Effekte (vfx.py)
+
+`vfx.py` baut Szenen mit Lebensbalken, Schadenszahlen, Trefferstrahlen, K.o., Kameraruckeln mit Bewegungsunschärfe, Neonschrift hinter der Katze und Zeitlupe. Das Ergebnis ist ein fertiger Clip in 1080x1660, den der Plan wie jeden anderen benutzt. Beispiel: `szenen/boss_cats_01.py`.
+
+1. Szene zuschneiden und als Einzelbilder speichern: `ffmpeg -ss 127.2 -t 2.6 -i quelle.mp4 -vf "crop=640:880:560:200" -q:v 1 vfx_src/roh/%04d.jpg`
+2. Doppelte Bilder suchen. Auf 25 oder 30 Bilder aufgefüllte Quellen ruckeln sonst in der Zeitlupe, dafür gibt es `keep` in `Frames`.
+3. `python zeitlupe.py vfx_src/roh vfx_src/r3w 4` rechnet die Zwischenbilder (RIFE, ohne Grafikkarte mit `--cpu`, rund 0,3 bis 1,3 s je Bild).
+4. Treffer bildgenau notieren und die Szene in `szenen/<Plan>.py` beschreiben.
+5. Kontrollbilder: `python vfx.py szenen/<Plan>.py clips/VFX boss_1 --bild 0.5,1.2`. Fertig rendern: dasselbe ohne `--bild`. `VFX_SRC` zeigt auf den Ordner mit den Zwischenbildern.
+6. Die ausgegebenen Zeiten (`h1`, `ko`) als Soundzeiten in den Plan übernehmen und die Quelle in `clips/VFX/credits.json` eintragen.
+
+Schrift hinter der Katze braucht eine Maske, z. B. mit `rembg` und dem Modell `birefnet-general-lite`. Das Standardmodell von rembg ist für gewerbliche Nutzung kostenpflichtig. Schwarze Katzen vor dunklem Grund lassen sich nicht sauber freistellen.
 
 ## Aufbau eines Plans
 

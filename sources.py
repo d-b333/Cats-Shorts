@@ -354,7 +354,7 @@ def credits_text(plan, base):
             lines.append(f"\"{c['title']}\" by {c['author']}, {c['url']}")
         elif c["author"]:
             lines.append(f"{c['author']} {c['url']}".strip())
-    return "Clips:\n" + "\n".join(lines) + "\n" if lines else "", missing
+    return "Clips:\n" + "\n".join(dict.fromkeys(lines)) + "\n" if lines else "", missing
 
 
 def check_post(plan):

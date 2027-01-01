@@ -644,7 +644,7 @@ def make_thumb(plan, base, name):
     c = plan["clips"][p.get("clip", 1) - 1]
     fz = (c.get("freeze") or [{}])[0]
     t = p.get("t", fz.get("t", (c["start"] + c["end"]) / 2))
-    im = grab(base / c["src"], t)
+    im = grab(base / p.get("src", c["src"]), t)         # eigenes Bild, z. B. ohne eingeblendete Anzeige
     im = portrait(im, c, p.get("view"), fz)
     g = float(p.get("bright", c.get("bright", 1)))
     im = im.point([round(255 * (i / 255) ** (1 / g)) for i in range(256)] * 3)

@@ -7,6 +7,10 @@
 !cats.py
 !sources.py
 !upload.py
+!vfx.py
+!zeitlupe.py
+!szenen/
+!szenen/*.py
 !check.py
 !stimme.py
 !sounds.json

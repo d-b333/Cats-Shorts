@@ -1,0 +1,234 @@
+{
+ "card": "Boss Cats",
+ "buzz": 2,
+ "post": {
+  "title": "4 cat bosses. Nobody beats the last one 👀",
+  "text": "Level 1 is tiny. Level 2 controls the light. Level 3 already beat a human.\n\nHow far would you get? 👇",
+  "tags": [
+   "cats",
+   "funnycats",
+   "catmemes",
+   "finalboss",
+   "bosscat",
+   "blackcat",
+   "kitten",
+   "gaming",
+   "memes",
+   "shorts"
+  ]
+ },
+ "thumb": {
+  "clip": 4,
+  "src": "../clips/VFX/boss_thumb.png",
+  "t": 0,
+  "view": [
+   540,
+   960,
+   1920
+  ],
+  "text": "FINAL|BOSS",
+  "pos": "top",
+  "bright": 1.0
+ },
+ "clips": [
+  {
+   "src": "../clips/VFX/boss_1.mp4",
+   "title": "Level 1: Tiny but angry 🥊",
+   "start": 0,
+   "end": 4.3,
+   "crop": [
+    0,
+    0,
+    1080,
+    1660
+   ],
+   "audio": null,
+   "sfx": [
+    {
+     "t": 0.5,
+     "s": "bonk",
+     "gain": -3
+    },
+    {
+     "t": 0.87,
+     "s": "bonk",
+     "gain": -3
+    },
+    {
+     "t": 1.23,
+     "s": "bonk",
+     "gain": -3
+    },
+    {
+     "t": 1.7,
+     "s": "bonk",
+     "gain": -3
+    },
+    {
+     "t": 2.53,
+     "s": "whoosh",
+     "gain": 0
+    },
+    {
+     "t": 3.3,
+     "s": "punch",
+     "speed": 0.8
+    },
+    {
+     "t": 3.5,
+     "s": "street-fighter-ko",
+     "len": 0.8
+    }
+   ],
+   "music": [
+    {
+     "t": 0,
+     "s": "boss-music",
+     "gain": 6
+    }
+   ]
+  },
+  {
+   "src": "../clips/VFX/boss_2.mp4",
+   "title": "Level 2: He controls the light 👀",
+   "start": 0,
+   "end": 2.86,
+   "crop": [
+    0,
+    0,
+    1080,
+    1660
+   ],
+   "audio": null,
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "rogue-stealth",
+     "len": 1.1,
+     "gain": -3
+    },
+    {
+     "t": 1.17,
+     "s": "light-switch"
+    },
+    {
+     "t": 1.5,
+     "s": "vine-boom"
+    }
+   ],
+   "music": []
+  },
+  {
+   "src": "../clips/VFX/boss_3.mp4",
+   "title": "Level 3: Human vs. cat 🏥",
+   "start": 0,
+   "end": 3.8,
+   "crop": [
+    0,
+    0,
+    1080,
+    1660
+   ],
+   "audio": null,
+   "sfx": [
+    {
+     "t": 0.15,
+     "s": "finish-him"
+    },
+    {
+     "t": 1.37,
+     "s": "punch",
+     "gain": -3
+    },
+    {
+     "t": 1.73,
+     "s": "whoosh",
+     "gain": 0
+    },
+    {
+     "t": 2.07,
+     "s": "punch",
+     "gain": -4
+    },
+    {
+     "t": 2.4,
+     "s": "whoosh",
+     "gain": 0
+    },
+    {
+     "t": 2.73,
+     "s": "punch",
+     "speed": 0.8
+    },
+    {
+     "t": 2.97,
+     "s": "roblox-oof"
+    }
+   ],
+   "music": [
+    {
+     "t": 0,
+     "s": "boss-music-2",
+     "gain": 6
+    }
+   ]
+  },
+  {
+   "src": "../clips/VFX/boss_4.mp4",
+   "title": "Final level: RUN 🏃",
+   "start": 0,
+   "end": 5.79,
+   "crop": [
+    0,
+    0,
+    1080,
+    1660
+   ],
+   "audio": null,
+   "sfx": [
+    {
+     "t": 0,
+     "s": "undertaker-bell",
+     "gain": -1
+    },
+    {
+     "t": 0.4,
+     "s": "heart-beep",
+     "len": 0.22,
+     "gain": -4
+    },
+    {
+     "t": 0.93,
+     "s": "heart-beep",
+     "len": 0.22,
+     "gain": -4
+    },
+    {
+     "t": 1.47,
+     "s": "heart-beep",
+     "len": 0.22,
+     "gain": -4
+    },
+    {
+     "t": 3.85,
+     "s": "bear-roar",
+     "gain": 6
+    },
+    {
+     "t": 4.93,
+     "s": "flatline",
+     "len": 0.85,
+     "gain": -6
+    }
+   ],
+   "music": [
+    {
+     "t": 0.8,
+     "s": "boss-music",
+     "len": 2.75,
+     "gain": 9
+    }
+   ]
+  }
+ ]
+}
