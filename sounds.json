@@ -779,17 +779,17 @@
  "sneaky-snitch-2": {
   "file": "untitled_897.mp3",
   "gain": 0.0,
-  "use": "Musik: Schleichen, Fortsetzung ab 5,25 s",
+  "use": "Musik: Schleichen, Fortsetzung ab 4,97 s",
   "source": "https://www.myinstants.com/media/sounds/untitled_897.mp3",
-  "start": 5.25,
+  "start": 4.97,
   "dur": 6.0
  },
  "sneaky-snitch-3": {
   "file": "untitled_897.mp3",
   "gain": 0.0,
-  "use": "Musik: Schleichen, Fortsetzung ab 9,85 s",
+  "use": "Musik: Schleichen, Fortsetzung ab 8,4 s",
   "source": "https://www.myinstants.com/media/sounds/untitled_897.mp3",
-  "start": 9.85,
+  "start": 8.4,
   "dur": 6.0
  }
 }

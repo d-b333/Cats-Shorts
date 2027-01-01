@@ -1,5 +1,5 @@
 {
- "card": "Cats at the Vet",
+ "card": "Vet Cats",
  "post": {
   "title": "4 cats at the vet. The last one got hired 🩺",
   "text": "One tried to leave, one tried to hide, one tried to fight. And one simply took the job.\n\nWhich one is your cat? 👇",
@@ -31,8 +31,8 @@
   {
    "src": "../clips/Compilations/yt_7DEfnuWVxcA.mp4",
    "title": "Vet patient 1 wants to go home 🚪",
-   "start": 21.75,
-   "end": 27.0,
+   "start": 28.4,
+   "end": 33.367,
    "crop": [
     715,
     220,
@@ -42,24 +42,23 @@
    "audio": null,
    "sfx": [
     {
-     "t": 22.97,
+     "t": 28.9,
      "s": "door-handle"
     }
    ],
    "music": [
     {
-     "t": 21.75,
+     "t": 28.4,
      "s": "sneaky-snitch",
      "gain": 7
     }
-   ],
-   "card": false
+   ]
   },
   {
    "src": "../clips/Compilations/yt_7DEfnuWVxcA.mp4",
    "title": "Patient 2 hides from the doctor 🫣",
    "start": 385.0,
-   "end": 389.6,
+   "end": 388.433,
    "crop": [
     690,
     0,
@@ -89,7 +88,7 @@
      735
     ],
     [
-     389.6,
+     388.433,
      735
     ]
    ],
@@ -107,13 +106,22 @@
      "gain": 7
     }
    ],
-   "card": false
+   "punch": [
+    {
+     "t": 387.6,
+     "focus": [
+      0.47,
+      0.3
+     ],
+     "zoom": 1.1
+    }
+   ]
   },
   {
    "src": "../clips/Compilations/yt_7DEfnuWVxcA.mp4",
    "title": "Patient 3 wants to fight 🥊",
-   "start": 349.2,
-   "end": 352.5,
+   "start": 348.85,
+   "end": 351.867,
    "crop": [
     530,
     0,
@@ -122,6 +130,10 @@
    ],
    "audio": null,
    "pan": [
+    [
+     348.85,
+     476
+    ],
     [
      349.2,
      530
@@ -135,34 +147,29 @@
      490
     ],
     [
-     351.9,
-     476
-    ],
-    [
-     352.5,
-     476
+     351.867,
+     478
     ]
    ],
    "sfx": [
     {
-     "t": 349.22,
+     "t": 348.87,
      "s": "boxing-bell"
     }
    ],
    "music": [
     {
-     "t": 349.2,
+     "t": 348.85,
      "s": "sneaky-snitch-3",
      "gain": 7
     }
-   ],
-   "card": false
+   ]
   },
   {
    "src": "../clips/Compilations/yt_7DEfnuWVxcA.mp4",
    "title": "Patient 4 is the doctor now 🏥",
    "start": 547.95,
-   "end": 549.2,
+   "end": 549.233,
    "crop": [
     590,
     0,
@@ -173,7 +180,7 @@
    "freeze": [
     {
      "t": 549.17,
-     "len": 2.4,
+     "len": 1.8,
      "zoom": 1.2,
      "focus": [
       0.52,
@@ -192,10 +199,10 @@
     {
      "t": 547.95,
      "s": "dr-livesey",
-     "gain": 9
+     "gain": 6
     }
-   ],
-   "card": false
+   ]
   }
- ]
+ ],
+ "buzz": 2
 }
