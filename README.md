@@ -196,6 +196,10 @@ python cats.py clip-add clip.mp4 --theme "Orange Cats" --author "@name" --url "h
 
 Schrift hinter der Katze braucht eine Maske, z. B. mit `rembg` und dem Modell `birefnet-general-lite`. Das Standardmodell von rembg ist für gewerbliche Nutzung kostenpflichtig. Schwarze Katzen vor dunklem Grund lassen sich nicht sauber freistellen.
 
+`szenen/heavy_cats_01.py` zeigt die zweite Spielart: Katze freistellen und in andere Räume setzen, mit Leuchtanzeige, Trümmern, Lava und passendem Licht auf dem Fell. Die Hintergründe liegen als `bg/<name>.png` im Ordner aus `VFX_SRC`, sie sind KI-Bilder und nicht im Repo.
+
+`python klang.py` berechnet eigene Geräusche (Aufprall, Krachen, Knarzen, Fahrstuhlmusik, Pieptöne) als `sounds/eigen-*.wav`.
+
 ## Aufbau eines Plans
 
 ```json

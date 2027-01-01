@@ -1,0 +1,179 @@
+{
+ "card": "Heavy Cats",
+ "buzz": 2,
+ "clips": [
+  {
+   "src": "../clips/VFX/heavy_1.mp4",
+   "title": "Vet: \"He's a little heavy\" ⚖️",
+   "start": 0,
+   "end": 4.59,
+   "crop": [
+    0,
+    0,
+    1080,
+    1660
+   ],
+   "audio": null,
+   "sfx": [
+    {
+     "t": 0,
+     "s": "eigen-slam",
+     "gain": 2
+    },
+    {
+     "t": 0.53,
+     "s": "eigen-beep1",
+     "gain": -5
+    },
+    {
+     "t": 1.0,
+     "s": "eigen-beep2",
+     "gain": -5
+    },
+    {
+     "t": 1.43,
+     "s": "eigen-beep3",
+     "gain": -5
+    },
+    {
+     "t": 1.9,
+     "s": "eigen-error",
+     "gain": -3
+    },
+    {
+     "t": 2.2,
+     "s": "eigen-creak",
+     "len": 0.62,
+     "gain": -6
+    },
+    {
+     "t": 2.87,
+     "s": "eigen-crash",
+     "gain": 4
+    },
+    {
+     "t": 3.36,
+     "s": "ding",
+     "gain": -3
+    }
+   ],
+   "music": []
+  },
+  {
+   "src": "../clips/VFX/heavy_2.mp4",
+   "title": "Bro is STILL falling 💀",
+   "start": 0,
+   "end": 4.99,
+   "crop": [
+    0,
+    0,
+    1080,
+    1660
+   ],
+   "audio": null,
+   "sfx": [
+    {
+     "t": 0.07,
+     "s": "eigen-crash",
+     "gain": 1,
+     "speed": 1.15,
+     "len": 0.9
+    },
+    {
+     "t": 1.73,
+     "s": "eigen-crash",
+     "gain": 2,
+     "len": 1.0
+    },
+    {
+     "t": 3.37,
+     "s": "eigen-crash",
+     "gain": 3,
+     "speed": 0.85,
+     "len": 1.1
+    },
+    {
+     "t": 4.8,
+     "s": "eigen-slam",
+     "gain": 4
+    }
+   ],
+   "music": [
+    {
+     "t": 0.25,
+     "s": "eigen-lift",
+     "len": 4.5,
+     "gain": -1
+    },
+    {
+     "t": 0,
+     "s": "eigen-fall",
+     "len": 4.9,
+     "gain": -9
+    }
+   ]
+  },
+  {
+   "src": "../clips/VFX/heavy_3.mp4",
+   "title": "Now Earth orbits HIM 🌍",
+   "start": 0,
+   "end": 4.79,
+   "crop": [
+    0,
+    0,
+    1080,
+    1660
+   ],
+   "audio": null,
+   "sfx": [
+    {
+     "t": 0.87,
+     "s": "eigen-beep2",
+     "gain": -5
+    },
+    {
+     "t": 2.67,
+     "s": "eigen-bell",
+     "gain": 0
+    }
+   ],
+   "music": [
+    {
+     "t": 0,
+     "s": "eigen-space",
+     "len": 4.75,
+     "gain": -3
+    }
+   ]
+  }
+ ],
+ "post": {
+  "title": "The vet said he's a little heavy 💀",
+  "text": "He broke the scale. Then the floor. Then the planet.\n\nHow much does your cat weigh? 👇",
+  "tags": [
+   "cats",
+   "funnycats",
+   "fatcat",
+   "chonkycat",
+   "heavycat",
+   "catmemes",
+   "vet",
+   "vfx",
+   "memes",
+   "shorts"
+  ]
+ },
+ "thumb": {
+  "clip": 3,
+  "src": "../clips/VFX/heavy_thumb.png",
+  "t": 0,
+  "view": [
+   540,
+   960,
+   1920
+  ],
+  "text": "TOO|HEAVY",
+  "pos": "top",
+  "bright": 1.08
+ }
+}

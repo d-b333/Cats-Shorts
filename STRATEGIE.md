@@ -39,6 +39,7 @@ Der Clip endet mitten im lustigsten Moment, der Buzzer ist die Pointe. Gegenbele
 
 ## Formate zum Ausprobieren
 
+- **Eine Katze, eine Idee, die immer größer wird:** in drei Szenen ins Absurde steigern (`heavy_cats_01`). Unter 104 Katzen-Shorts, von denen nur Titel, Länge und Aufrufe bekannt waren, hatten die größten Erfolge kleiner Kanäle meist diese Form. Das ist ein Zusammenhang, kein Beweis.
 - **Videospiel:** Level 1 bis Endgegner mit Lebensbalken, am Ende „GAME OVER“ (`boss_cats_01`).
 - **Tempo:** sechs kurze Clips, fast nur Originalton, lauter Buzzer.
 - **Figur:** Eine Katze erzählt in Ich-Form, zum Beispiel ihren ersten Arbeitstag.

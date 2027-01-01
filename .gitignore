@@ -9,6 +9,7 @@
 !upload.py
 !vfx.py
 !zeitlupe.py
+!klang.py
 !szenen/
 !szenen/*.py
 !check.py

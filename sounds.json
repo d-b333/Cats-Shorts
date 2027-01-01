@@ -801,5 +801,70 @@
   "source": "https://www.myinstants.com/media/sounds/boss-music.mp3",
   "start": 8.7,
   "dur": 6
+ },
+ "eigen-slam": {
+  "file": "eigen-slam.wav",
+  "gain": 0,
+  "use": "schwerer Aufprall"
+ },
+ "eigen-crash": {
+  "file": "eigen-crash.wav",
+  "gain": 0,
+  "use": "Boden oder Wand bricht"
+ },
+ "eigen-creak": {
+  "file": "eigen-creak.wav",
+  "gain": 0,
+  "use": "Holz aechzt vor dem Bruch"
+ },
+ "eigen-fall": {
+  "file": "eigen-fall.wav",
+  "gain": 0,
+  "use": "Fahrtwind, als Musikspur"
+ },
+ "eigen-lava": {
+  "file": "eigen-lava.wav",
+  "gain": 0,
+  "use": "tiefes Grollen"
+ },
+ "eigen-space": {
+  "file": "eigen-space.wav",
+  "gain": 0,
+  "use": "ruhiges Weltall, als Musikspur"
+ },
+ "eigen-bell": {
+  "file": "eigen-bell.wav",
+  "gain": 0,
+  "use": "Waage oder Anzeige zufrieden"
+ },
+ "eigen-tink": {
+  "file": "eigen-tink.wav",
+  "gain": 0,
+  "use": "kleiner Gegenstand stoesst an"
+ },
+ "eigen-beep1": {
+  "file": "eigen-beep1.wav",
+  "gain": 0,
+  "use": "Waage zaehlt, tief"
+ },
+ "eigen-beep2": {
+  "file": "eigen-beep2.wav",
+  "gain": 0,
+  "use": "Waage zaehlt, mittel"
+ },
+ "eigen-beep3": {
+  "file": "eigen-beep3.wav",
+  "gain": 0,
+  "use": "Waage zaehlt, hoch"
+ },
+ "eigen-error": {
+  "file": "eigen-error.wav",
+  "gain": 0,
+  "use": "Anzeige meldet Fehler"
+ },
+ "eigen-lift": {
+  "file": "eigen-lift.wav",
+  "gain": 0,
+  "use": "Fahrstuhlmusik, als Musikspur"
  }
 }
