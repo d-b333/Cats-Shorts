@@ -33,6 +33,7 @@ Der Clip endet mitten im lustigsten Moment, der Buzzer ist die Pointe. Gegenbele
 7. Der stärkste Clip kommt zuletzt und löst die Geschichte auf, danach ist sofort Schluss.
 8. Aufbau abwechseln, nicht jedes Reel nach derselben Schablone.
 9. Harte Schnitte behalten. Keine farbigen Rahmen und keine weißen Blitze: Im direkten Vergleich lenkte der Rahmen zum Bildrand, der Blitz verdeckte die Katze. Zahlen dazu, ob Rahmen Zuschauer halten, haben wir nicht gefunden. Treffer bekommen stattdessen höchstens einen kleinen Zoom-Ruck (`punch`), ein bis zwei pro Reel.
+10. Verständlich vor schnell. Testzuschauer fanden fünf Szenen in 17 Sekunden hektisch und verstanden die Handlung nicht. Deshalb drei bis vier Szenen mit je 3,5 bis 6 s, eine klare Handlung pro Szene und keine Schnitte innerhalb einer Szene. Szenen mit wild schwenkender Kamera weglassen. Ort und Situation müssen im ersten Titel stehen.
 
 ## Formate zum Ausprobieren
 

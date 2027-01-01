@@ -706,6 +706,10 @@ def cmd_render(a):
             log[-1]["ask"] = dict(start=round(pos / FPS, 2), length=round(n / FPS, 2), said=said)
             pos += n
             continue
+        if c.get("card") is False:               # ohne Buzzer-Karte, z. B. damit das Reel auf der Pointe endet
+            parts.append(x)
+            pos += len(tl)
+            continue
         card = np.zeros((CARD * Q, 2), np.float32)
         put(card, buzz, 0, 10 ** (plan.get("buzz", 0) / 20))
         card[-960:] *= np.linspace(1, 0, 960)[:, None]
@@ -731,7 +735,7 @@ def cmd_render(a):
             enc.stdin.write(f.tobytes())
         for f in asks[i]() if i in asks else ():
             enc.stdin.write(f.tobytes())
-        for _ in range(0 if i in asks else CARD):
+        for _ in range(0 if i in asks or c.get("card") is False else CARD):
             enc.stdin.write(card)
         print("Clip fertig:", c["title"].encode("ascii", "ignore").decode(), flush=True)
     enc.stdin.close()

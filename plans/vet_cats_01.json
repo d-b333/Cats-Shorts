@@ -1,9 +1,8 @@
 {
- "card": "Bad Patients",
- "buzz": 4,
+ "card": "Cats at the Vet",
  "post": {
-  "title": "The vet was not ready for patient 5 🩺",
-  "text": "Patient 1 took the ceiling. Patient 2 was never here. Patient 3 almost made it out.\n\nWhich patient is your cat? 👇",
+  "title": "4 cats at the vet. The last one got hired 🩺",
+  "text": "One tried to leave, one tried to hide, one tried to fight. And one simply took the job.\n\nWhich one is your cat? 👇",
   "tags": [
    "cats",
    "funnycats",
@@ -18,7 +17,7 @@
   ]
  },
  "thumb": {
-  "clip": 5,
+  "clip": 4,
   "t": 549.15,
   "view": [
    955,
@@ -31,109 +30,36 @@
  "clips": [
   {
    "src": "../clips/Compilations/yt_7DEfnuWVxcA.mp4",
-   "title": "Patient 1 refused the checkup 🏃",
-   "start": 99.54,
-   "end": 111.53,
+   "title": "Vet patient 1 wants to go home 🚪",
+   "start": 21.75,
+   "end": 27.0,
    "crop": [
-    650,
-    0,
-    703,
-    1080
+    715,
+    220,
+    560,
+    860
    ],
    "audio": null,
-   "cut": [
-    [
-     100.2,
-     100.94
-    ],
-    [
-     101.44,
-     108.87
-    ],
-    [
-     109.5,
-     111.1
-    ]
-   ],
-   "pan": [
-    [
-     99.54,
-     650
-    ],
-    [
-     99.95,
-     560
-    ],
-    [
-     100.1,
-     640
-    ],
-    [
-     100.6,
-     515
-    ],
-    [
-     101.2,
-     515
-    ],
-    [
-     101.44,
-     515
-    ],
-    [
-     108.87,
-     690
-    ],
-    [
-     109.1,
-     620
-    ],
-    [
-     109.35,
-     590
-    ],
-    [
-     111.1,
-     515
-    ],
-    [
-     111.35,
-     560
-    ],
-    [
-     111.5,
-     650
-    ]
-   ],
    "sfx": [
     {
-     "t": 99.56,
-     "s": "faaah",
-     "len": 1.2
-    },
-    {
-     "t": 100.97,
-     "s": "metal-pipe",
-     "len": 0.6
-    },
-    {
-     "t": 109.01,
-     "s": "jump"
+     "t": 22.97,
+     "s": "door-handle"
     }
    ],
    "music": [
     {
-     "t": 99.6,
-     "s": "run-vine",
-     "gain": 8
+     "t": 21.75,
+     "s": "sneaky-snitch",
+     "gain": 7
     }
-   ]
+   ],
+   "card": false
   },
   {
    "src": "../clips/Compilations/yt_7DEfnuWVxcA.mp4",
-   "title": "Patient 2 is not here 🫣",
-   "start": 386.0,
-   "end": 388.3,
+   "title": "Patient 2 hides from the doctor 🫣",
+   "start": 385.0,
+   "end": 389.6,
    "crop": [
     690,
     0,
@@ -143,8 +69,12 @@
    "audio": null,
    "pan": [
     [
-     386.0,
-     650
+     385.0,
+     700
+    ],
+    [
+     385.7,
+     690
     ],
     [
      386.5,
@@ -157,86 +87,33 @@
     [
      388.25,
      735
-    ]
-   ],
-   "freeze": [
-    {
-     "t": 387.87,
-     "len": 0.9,
-     "zoom": 1.2,
-     "focus": [
-      0.5,
-      0.35
-     ],
-     "spot": [
-      0.5,
-      0.42,
-      0.45
-     ],
-     "sfx": [
-      {
-       "s": "metal-gear-alert",
-       "len": 0.5
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "t": 386.02,
-     "s": "rogue-stealth"
-    }
-   ],
-   "music": [
-    {
-     "t": 386.0,
-     "s": "sneaky-snitch",
-     "gain": 8
-    }
-   ]
-  },
-  {
-   "src": "../clips/Compilations/yt_7DEfnuWVxcA.mp4",
-   "title": "Patient 3 almost escaped 🚪",
-   "start": 22.4,
-   "end": 33.43,
-   "crop": [
-    715,
-    220,
-    560,
-    860
-   ],
-   "audio": null,
-   "sfx": [
-    {
-     "t": 22.97,
-     "s": "door-handle",
-     "len": 0.33
-    },
-    {
-     "t": 23.3,
-     "s": "get-me-out"
-    }
-   ],
-   "cut": [
+    ],
     [
-     24.7,
-     32.6
+     389.6,
+     735
     ]
+   ],
+   "freeze": [],
+   "sfx": [
+    {
+     "t": 387.6,
+     "s": "metal-gear-alert"
+    }
    ],
    "music": [
     {
-     "t": 22.4,
-     "s": "sneaky-snitch",
-     "gain": 8
+     "t": 385.0,
+     "s": "sneaky-snitch-2",
+     "gain": 7
     }
-   ]
+   ],
+   "card": false
   },
   {
    "src": "../clips/Compilations/yt_7DEfnuWVxcA.mp4",
-   "title": "Patient 4 chose violence 🥊",
-   "start": 349.03,
-   "end": 351.8,
+   "title": "Patient 3 wants to fight 🥊",
+   "start": 349.2,
+   "end": 352.5,
    "crop": [
     530,
     0,
@@ -246,7 +123,7 @@
    "audio": null,
    "pan": [
     [
-     349.03,
+     349.2,
      530
     ],
     [
@@ -258,37 +135,34 @@
      490
     ],
     [
-     351.75,
+     351.9,
+     476
+    ],
+    [
+     352.5,
      476
     ]
    ],
    "sfx": [
     {
-     "t": 349.04,
+     "t": 349.22,
      "s": "boxing-bell"
-    },
-    {
-     "t": 350.58,
-     "s": "whoosh"
-    },
-    {
-     "t": 351.08,
-     "s": "whoosh"
     }
    ],
    "music": [
     {
-     "t": 349.03,
-     "s": "boss-music",
-     "gain": 5
+     "t": 349.2,
+     "s": "sneaky-snitch-3",
+     "gain": 7
     }
-   ]
+   ],
+   "card": false
   },
   {
    "src": "../clips/Compilations/yt_7DEfnuWVxcA.mp4",
-   "title": "Patient 5 works here now 🏥",
+   "title": "Patient 4 is the doctor now 🏥",
    "start": 547.95,
-   "end": 549.33,
+   "end": 549.2,
    "crop": [
     590,
     0,
@@ -299,7 +173,7 @@
    "freeze": [
     {
      "t": 549.17,
-     "len": 1.2,
+     "len": 2.4,
      "zoom": 1.2,
      "focus": [
       0.52,
@@ -313,30 +187,15 @@
      "sfx": []
     }
    ],
-   "sfx": [
-    {
-     "t": 547.97,
-     "s": "heart-beep",
-     "len": 0.25
-    },
-    {
-     "t": 548.37,
-     "s": "heart-beep",
-     "len": 0.25
-    },
-    {
-     "t": 548.77,
-     "s": "heart-beep",
-     "len": 0.25
-    }
-   ],
+   "sfx": [],
    "music": [
     {
-     "t": 549.13,
+     "t": 547.95,
      "s": "dr-livesey",
-     "gain": 11
+     "gain": 9
     }
-   ]
+   ],
+   "card": false
   }
  ]
 }

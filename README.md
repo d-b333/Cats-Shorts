@@ -209,4 +209,5 @@ Alle Zeiten `t` sind Sekunden im Quellvideo, `src` ist relativ zur Plandatei.
 | `punch` | kurzer Zoom-Ruck auf einen Treffer: `[{"t": 348.3, "focus": [0.38, 0.6], "zoom": 1.08}]` |
 | `sfx` | Soundeffekte, optional `gain` (dB), `len` (Sekunden), `speed` (schneller = höher) und `dt` (Versatz) |
 | `music` | wie `sfx`, aber leiser und unter Effekten abgesenkt |
+| `card` | `false` lässt die Buzzer-Karte nach diesem Clip weg, z. B. beim letzten |
 | `audio` | Clipton in dB lauter oder leiser, `null` schaltet ihn stumm |

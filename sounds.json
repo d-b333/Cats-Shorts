@@ -775,5 +775,21 @@
   "gain": 0.0,
   "use": "Tuerklinke",
   "source": "https://www.myinstants.com/media/sounds/phasmophobia-sound-board-effects-21-sound-effects-door-handle-open_Jv9oBbR.mp3"
+ },
+ "sneaky-snitch-2": {
+  "file": "untitled_897.mp3",
+  "gain": 0.0,
+  "use": "Musik: Schleichen, Fortsetzung ab 5,25 s",
+  "source": "https://www.myinstants.com/media/sounds/untitled_897.mp3",
+  "start": 5.25,
+  "dur": 6.0
+ },
+ "sneaky-snitch-3": {
+  "file": "untitled_897.mp3",
+  "gain": 0.0,
+  "use": "Musik: Schleichen, Fortsetzung ab 9,85 s",
+  "source": "https://www.myinstants.com/media/sounds/untitled_897.mp3",
+  "start": 9.85,
+  "dur": 6.0
  }
 }

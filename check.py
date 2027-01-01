@@ -97,7 +97,7 @@ def analyse(plan_file):
 
     # Aufbau
     still = sum(sum(x[1] is not None for x in t) for t in TL) / k.FPS
-    cards = sum(k.CARD / k.FPS for c in plan["clips"] if not c.get("ask"))
+    cards = sum(k.CARD / k.FPS for c in plan["clips"] if not c.get("ask") and c.get("card") is not False)
     val["Laenge"], val["Standbilder"], val["Karten"] = f"{total:.1f} s", f"{still / total:.0%}", f"{cards / total:.0%}"
     if total > MAX_LEN:
         bad.append(f"Laenge {total:.1f} s, Ziel hoechstens {MAX_LEN:.0f} s")
@@ -154,8 +154,8 @@ def analyse(plan_file):
     if abs(float(j["input_i"]) - k.OUT_LUFS) > 1.5 or float(j["input_tp"]) > -1:
         bad.append(f"Lautheit {j['input_i']} LUFS, Spitze {j['input_tp']} dBTP")
     over = []                                    # wie weit der Buzzer ueber dem Clip davor liegt
-    for l in log["clips"]:
-        if "ask" not in l:
+    for c, l in zip(plan["clips"], log["clips"]):
+        if "ask" not in l and c.get("card") is not False:
             a, b = round(l["start"] * k.SR), round((l["start"] + l["length"]) * k.SR)
             over.append(db(x[b:b + k.CARD * k.Q]) - db(x[a:b]))
     if over:
