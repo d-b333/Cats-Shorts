@@ -32,6 +32,7 @@ Der Clip endet mitten im lustigsten Moment, der Buzzer ist die Pointe. Gegenbele
 6. Eigene Geschichte: Eine Figur oder ein Laufwitz zieht sich durch das ganze Reel. Der Erzähler sagt, was die Katze denkt, und beschreibt nicht, was man ohnehin sieht.
 7. Der stärkste Clip kommt zuletzt und löst die Geschichte auf, danach ist sofort Schluss.
 8. Aufbau abwechseln, nicht jedes Reel nach derselben Schablone.
+9. Harte Schnitte behalten. Keine farbigen Rahmen und keine weißen Blitze: Im direkten Vergleich lenkte der Rahmen zum Bildrand, der Blitz verdeckte die Katze. Zahlen dazu, ob Rahmen Zuschauer halten, haben wir nicht gefunden. Treffer bekommen stattdessen höchstens einen kleinen Zoom-Ruck (`punch`), ein bis zwei pro Reel.
 
 ## Formate zum Ausprobieren
 

@@ -138,6 +138,12 @@ def analyse(plan_file):
     if go is None or go > 1.0:
         bad.append("In der ersten Sekunde bewegt sich kaum etwas")
 
+    # Uebergangseffekt der Quelle am Clipende: letzte Bilder stehen, obwohl der Clip sich sonst bewegt
+    for l, tl in zip(log["clips"], TL):
+        a, e = round(l["start"] * k.FPS), round((l["start"] + l["length"]) * k.FPS)
+        if tl[-1][1] is None and mv[e - 3:e].max() < 0.3 < np.median(mv[a + 1:e - 5]) / 3:
+            bad.append(f"{l['title']}: die letzten Bilder stehen still, vermutlich der Uebergang der Quelle. Frueher enden")
+
     # Ton
     x = k.decode_audio(video).mean(1)
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(video), "-vn", "-af", "loudnorm=print_format=json", "-f", "null", "-"],

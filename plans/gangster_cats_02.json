@@ -1,0 +1,210 @@
+{
+ "card": "Gangster Cats",
+ "post": {
+  "title": "Kevin does not share his driveway 🐻",
+  "text": "A bear walked up to the wrong house.\n\nWho is the real gangster: Kevin, the wrestler, the driver or the one in the box? 👇",
+  "tags": [
+   "cats",
+   "funnycats",
+   "catmemes",
+   "catvsbear",
+   "bear",
+   "gangstercat",
+   "robotvacuum",
+   "funnyanimals",
+   "memes",
+   "shorts"
+  ]
+ },
+ "thumb": {
+  "clip": 1,
+  "t": 349.35,
+  "view": [
+   1093,
+   540,
+   1080
+  ],
+  "text": "KEVIN VS BEAR",
+  "pos": "top",
+  "circle": [
+   0.32,
+   0.72,
+   0.25
+  ]
+ },
+ "clips": [
+  {
+   "src": "../clips/Compilations/yt_OFORsl11qSg.mp4",
+   "title": "Kevin vs. the bear 🐻",
+   "start": 347.3,
+   "end": 352.0,
+   "crop": [
+    680,
+    0,
+    703,
+    1080
+   ],
+   "audio": 0,
+   "cut": [],
+   "freeze": [
+    {
+     "t": 349.2,
+     "zoom": 1.15,
+     "focus": [
+      0.38,
+      0.72
+     ],
+     "spot": [
+      0.38,
+      0.74,
+      0.27
+     ],
+     "say": {
+      "text": "Kevin does not share his driveway.",
+      "y": 760,
+      "gain": -3
+     },
+     "sfx": [
+      {
+       "s": "record-scratch",
+       "len": 0.5,
+       "gain": -4
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 347.32,
+     "s": "suspense",
+     "gain": -5
+    },
+    {
+     "t": 348.3,
+     "s": "punch"
+    }
+   ],
+   "punch": [
+    {
+     "t": 348.3,
+     "focus": [
+      0.38,
+      0.6
+     ],
+     "zoom": 1.08
+    }
+   ]
+  },
+  {
+   "src": "../clips/Compilations/yt_OFORsl11qSg.mp4",
+   "title": "The dog did nothing 🐶",
+   "start": 24.6,
+   "end": 27.9,
+   "crop": [
+    600,
+    0,
+    703,
+    1080
+   ],
+   "audio": 0,
+   "cut": [],
+   "freeze": [],
+   "sfx": [
+    {
+     "t": 24.62,
+     "s": "dun-dun",
+     "len": 1.4,
+     "gain": -4
+    },
+    {
+     "t": 26.1,
+     "s": "bone-crack"
+    },
+    {
+     "t": 26.4,
+     "s": "gta-wasted"
+    }
+   ],
+   "punch": [
+    {
+     "t": 26.1,
+     "focus": [
+      0.55,
+      0.6
+     ],
+     "zoom": 1.08
+    }
+   ]
+  },
+  {
+   "src": "../clips/Compilations/yt_OFORsl11qSg.mp4",
+   "title": "Grand theft vacuum 🚗",
+   "start": 491.95,
+   "end": 495.3,
+   "crop": [
+    833,
+    0,
+    703,
+    1080
+   ],
+   "audio": 0,
+   "freeze": [
+    {
+     "t": 494.4,
+     "zoom": 1.35,
+     "focus": [
+      0.75,
+      0.45
+     ],
+     "spot": [
+      0.76,
+      0.46,
+      0.3
+     ],
+     "say": {
+      "text": "He does not have a license.",
+      "y": 480,
+      "gain": -2
+     },
+     "sfx": []
+    }
+   ],
+   "sfx": [
+    {
+     "t": 493.6,
+     "s": "car-engine",
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "src": "../clips/Compilations/yt_xbm3kzcKfO8.mp4",
+   "title": "Do not look in the box 💀",
+   "start": 814.95,
+   "end": 819.0,
+   "crop": [
+    455,
+    0,
+    703,
+    1080
+   ],
+   "audio": 0,
+   "shake": [
+    [
+     817.4,
+     818.3
+    ]
+   ],
+   "freeze": [],
+   "sfx": [
+    {
+     "t": 817.45,
+     "s": "cat-scream",
+     "len": 0.9
+    }
+   ],
+   "music": []
+  }
+ ],
+ "buzz": 2
+}

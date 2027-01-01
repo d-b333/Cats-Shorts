@@ -154,10 +154,7 @@ def voice(v, base):
 
 
 def prepare(plan, base):
-    """Alle Saetze sprechen. Ein Standbild mit Erzaehler dauert so lange wie sein Satz, mit kurzer Pause davor und danach."""
-    lines = spoken(plan)
-    if lines:
-        narrate(lines)                           # alle auf einmal, das Modell laedt nur einmal
+    """Ein Standbild mit Erzaehler dauert so lange wie sein Satz, mit kurzer Pause davor und danach."""
     for c in plan["clips"]:
         for f in c.get("freeze", []):
             if f.get("say"):
@@ -340,6 +337,10 @@ def clip_frames(c, base, tl):
             for s0, s1 in c.get("shake", []):
                 if s0 <= t < s1:
                     a = move(im, box, 1.06, [0.5, 0.5], *rng.uniform(-22, 22, 2))
+            for q in c.get("punch", []):         # kurzer Zoom-Ruck auf einen Treffer, federt in 0,25 s zurueck
+                v = (t - q["t"]) / 0.25
+                if -0.001 <= v < 1:
+                    a = move(a, box, 1 + (q.get("zoom", 1.07) - 1) * (1 - v) ** 2, q.get("focus", [0.5, 0.5]))
         yield np.concatenate([title, a])
     p.stdout.close()
     p.wait()
@@ -665,6 +666,9 @@ def cmd_render(a):
     for c in clips:
         if not (base / c["src"]).exists():
             sys.exit(f"Quellvideo fehlt: {base / c['src']}")
+    lines = spoken(plan)
+    if lines:
+        narrate(lines)                           # alle auf einmal, das Modell laedt nur einmal
     prepare(plan, base)
     T = [timeline(c) for c in clips]
     parts, log, pos, asks = [], [], 0, {}

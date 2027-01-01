@@ -115,7 +115,7 @@ python cats.py render PLAN.json --probe     nur ausprobieren: sperrt keine Sound
 python cats.py check PLAN.json              fertiges Video messen
 ```
 
-`check` meldet zu lange Clips und Standbilder, zu viel Erzähler, zu viele Effekte, einen ruhigen Anfang, stille Stellen, verdeckte Sounds, abgeschnittene Sprüche (Sounds mit `"speech": true` in `sounds.json`) und Ausschnitte, die in den unscharfen Seitenbalken der Quelle ragen. Dazu entsteht `output/<Plan>_kontrolle.jpg` mit den wichtigen Bildern. Die Zielwerte und ihre Herkunft stehen in [STRATEGIE.md](STRATEGIE.md).
+`check` meldet Übergangseffekte der Quelle am Clipende, zu lange Clips und Standbilder, zu viel Erzähler, zu viele Effekte, einen ruhigen Anfang, stille Stellen, verdeckte Sounds, abgeschnittene Sprüche (Sounds mit `"speech": true` in `sounds.json`) und Ausschnitte, die in den unscharfen Seitenbalken der Quelle ragen. Dazu entsteht `output/<Plan>_kontrolle.jpg` mit den wichtigen Bildern. Die Zielwerte und ihre Herkunft stehen in [STRATEGIE.md](STRATEGIE.md).
 
 Mit `"buzz": 4` im Plan wird der Buzzer um 4 dB lauter.
 
@@ -203,6 +203,7 @@ Alle Zeiten `t` sind Sekunden im Quellvideo, `src` ist relativ zur Plandatei.
 | `freeze` | Standbild mit Zoom auf `focus` (Anteile 0 bis 1). Ohne `sfx` spielt der Vine Boom. Optional `spot` (Spotlight) und `say` (Erzähler) |
 | `bright` | dunkle Clips aufhellen, z. B. `1.5` (Standard: `1`) |
 | `shake` | Bild wackelt: `[[von, bis]]` |
+| `punch` | kurzer Zoom-Ruck auf einen Treffer: `[{"t": 348.3, "focus": [0.38, 0.6], "zoom": 1.08}]` |
 | `sfx` | Soundeffekte, optional `gain` (dB), `len` (Sekunden), `speed` (schneller = höher) und `dt` (Versatz) |
 | `music` | wie `sfx`, aber leiser und unter Effekten abgesenkt |
 | `audio` | Clipton in dB lauter oder leiser, `null` schaltet ihn stumm |
