@@ -25,9 +25,9 @@ Der Clip endet mitten im lustigsten Moment, der Buzzer ist die Pointe. Gegenbele
 ## Regeln für jedes Reel
 
 1. Im allerersten Bild ist die Katze groß zu sehen, in der ersten Sekunde passiert etwas.
-2. Erster Clip höchstens 3,5 s, danach höchstens 5 s.
-3. Auf dem Höhepunkt hart in den Buzzer schneiden. Kein Standbild davor, das die Pointe erklärt.
-4. Standbilder sind die Ausnahme: ein bis zwei kurze pro Reel.
+2. Erster Clip höchstens 5 s, danach höchstens 6 s, Standbilder nicht mitgezählt. Länger als beim Vorbild, damit die Katzen und nicht die Erzählstimme das Reel tragen.
+3. Auf dem Höhepunkt hart in den Buzzer schneiden. Direkt vor dem Buzzer kein Standbild, das die Pointe erklärt.
+4. Standbilder sind die Ausnahme: ein bis zwei pro Reel, als Highlight mit Spotlight auf der Katze. Nur dort spricht der Erzähler, je einen kurzen Satz. Danach läuft der Clip weiter. Höchstens die Hälfte der Clips hat einen Erzähler.
 5. Höchstens drei Effekte pro Clip, dafür genau auf dem Moment. Guten Originalton behalten.
 6. Eigene Geschichte: Eine Figur oder ein Laufwitz zieht sich durch das ganze Reel. Der Erzähler sagt, was die Katze denkt, und beschreibt nicht, was man ohnehin sieht.
 7. Der stärkste Clip kommt zuletzt und löst die Geschichte auf, danach ist sofort Schluss.

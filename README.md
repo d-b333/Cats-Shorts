@@ -84,6 +84,15 @@ Das Feld `say` lässt eine Figur sprechen, zum Beispiel die Gedanken der Katze. 
 
 `t` ist die Zeit im Quellvideo. Gesprochen wird mit der Erzählstimme oder mit einer eigenen Aufnahme (`"file": "../sounds/meine_aufnahme.wav"`, `text` bleibt als Einblendung). `rate` ändert das Tempo in Schritten von 5 %, `pitch` über 1 macht die Stimme höher und schneller. Clipton und Effekte werden währenddessen leiser. Optional: `show` (anderer Text im Bild), `gain` (dB), `dt` (Versatz in Sekunden).
 
+Besser als über laufendem Bild wirkt der Erzähler in einem Highlight-Standbild:
+
+```json
+"freeze": [{"t": 349.2, "zoom": 1.35, "focus": [0.38, 0.72], "spot": [0.38, 0.74, 0.27],
+            "say": {"text": "Kevin does not share his driveway.", "y": 760}}]
+```
+
+Das Bild friert ein, `spot` (Mitte x, Mitte y, Radius als Anteil der Breite) lässt nur die Katze hell, der Satz wird gesprochen, dann läuft der Clip weiter. Die Länge ergibt sich aus dem Satz. `y` ist die Höhe des Textes im Bild (Standard 1340), damit er die Katze nicht verdeckt. Der Vine Boom entfällt hier, eigene Sounds gehen über `sfx`.
+
 ### Erzählstimme einrichten
 
 Die Stimme kommt von [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) (Apache-2.0) und läuft komplett lokal. Sie braucht eine eigene Python-Umgebung:
@@ -106,7 +115,7 @@ python cats.py render PLAN.json --probe     nur ausprobieren: sperrt keine Sound
 python cats.py check PLAN.json              fertiges Video messen
 ```
 
-`check` meldet zu lange Clips und Standbilder, zu viele Effekte, einen ruhigen Anfang, stille Stellen, verdeckte Sounds, abgeschnittene Sprüche (Sounds mit `"speech": true` in `sounds.json`) und Ausschnitte, die in den unscharfen Seitenbalken der Quelle ragen. Dazu entsteht `output/<Plan>_kontrolle.jpg` mit den wichtigen Bildern. Die Zielwerte und ihre Herkunft stehen in [STRATEGIE.md](STRATEGIE.md).
+`check` meldet zu lange Clips und Standbilder, zu viel Erzähler, zu viele Effekte, einen ruhigen Anfang, stille Stellen, verdeckte Sounds, abgeschnittene Sprüche (Sounds mit `"speech": true` in `sounds.json`) und Ausschnitte, die in den unscharfen Seitenbalken der Quelle ragen. Dazu entsteht `output/<Plan>_kontrolle.jpg` mit den wichtigen Bildern. Die Zielwerte und ihre Herkunft stehen in [STRATEGIE.md](STRATEGIE.md).
 
 Mit `"buzz": 4` im Plan wird der Buzzer um 4 dB lauter.
 
@@ -191,7 +200,7 @@ Alle Zeiten `t` sind Sekunden im Quellvideo, `src` ist relativ zur Plandatei.
 | `crop` | Ausschnitt `[x, y, Breite, Höhe]` in Pixeln, z. B. um alte Balken zu entfernen |
 | `fit` | `cover` füllt die Fläche, `blur` zeigt das ganze Bild vor unscharfem Hintergrund (Standard: automatisch) |
 | `cut` | Stellen, die herausfallen: `[[von, bis]]` |
-| `freeze` | Standbild mit Zoom auf `focus` (Anteile 0 bis 1). Ohne `sfx` spielt der Vine Boom |
+| `freeze` | Standbild mit Zoom auf `focus` (Anteile 0 bis 1). Ohne `sfx` spielt der Vine Boom. Optional `spot` (Spotlight) und `say` (Erzähler) |
 | `bright` | dunkle Clips aufhellen, z. B. `1.5` (Standard: `1`) |
 | `shake` | Bild wackelt: `[[von, bis]]` |
 | `sfx` | Soundeffekte, optional `gain` (dB), `len` (Sekunden), `speed` (schneller = höher) und `dt` (Versatz) |

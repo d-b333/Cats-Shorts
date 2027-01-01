@@ -13,8 +13,9 @@ import numpy as np
 
 # Zielwerte: (Grenze, Text). Aendern, sobald eigene Zahlen aus YouTube Studio etwas anderes zeigen.
 # Herkunft der Werte: STRATEGIE.md. Es sind Zielwerte aus einer kleinen Stichprobe, keine Gesetze.
-MAX_LEN, MAX_STILL, MAX_HOLD, MAX_SILENCE = 30.0, 0.15, 1.2, 0.30
-FIRST_CLIP, NEXT_CLIP, MAX_SFX, BUZZ_OVER = 3.5, 5.0, 3, 6.0
+MAX_LEN, MAX_STILL, MAX_HOLD, MAX_SILENCE = 30.0, 0.20, 1.2, 0.30
+FIRST_CLIP, NEXT_CLIP, MAX_SFX, BUZZ_OVER = 5.0, 6.0, 3, 6.0     # Cliplaengen ohne Standbilder
+MAX_VOICE, MAX_VOICE_HOLD = 0.20, 2.5        # Anteil der Erzaehlstimme, Standbild mit Erzaehler
 
 
 def cats():
@@ -88,6 +89,7 @@ def analyse(plan_file):
         sys.exit(f"{name}: erst rendern")
     log = json.loads(logf.read_text(encoding="utf-8"))
     bad, val, total = [], {}, log["length"]
+    k.prepare(plan, f.parent)
     TL = [k.timeline(c) for c in plan["clips"]]
     if [round(len(t) / k.FPS, 2) for t in TL] != [c["length"] for c in log["clips"]]:
         bad.append("Der Plan wurde nach dem Rendern geaendert, das Video ist veraltet")
@@ -102,16 +104,23 @@ def analyse(plan_file):
         bad.append(f"{still / total:.0%} der Laufzeit sind Standbilder, Ziel hoechstens {MAX_STILL:.0%}")
     for c, l in zip(plan["clips"], log["clips"]):
         for z in c.get("freeze", []):
-            if z.get("len", 1.1) > MAX_HOLD:
-                bad.append(f"{l['title']}: Standbild {z.get('len', 1.1)} s, Ziel hoechstens {MAX_HOLD} s")
+            top = MAX_VOICE_HOLD if z.get("say") else MAX_HOLD
+            if z.get("len", 1.1) > top:
+                bad.append(f"{l['title']}: Standbild {z.get('len', 1.1):.1f} s, Ziel hoechstens {top} s")
 
-    long = [f"{l['title']} {l['length']:.1f} s" for i, l in enumerate(log["clips"]) if l["length"] > (NEXT_CLIP if i else FIRST_CLIP)]
+    moving = [sum(x[1] is None for x in t) / k.FPS for t in TL]
+    long = [f"{l['title']} {m:.1f} s" for i, (l, m) in enumerate(zip(log["clips"], moving)) if m > (NEXT_CLIP if i else FIRST_CLIP)]
     if long:
-        bad.append(f"Lange Clips (Ziel: erster {FIRST_CLIP} s, danach {NEXT_CLIP:.0f} s): " + ", ".join(long))
+        bad.append(f"Lange Clips (Ziel: erster {FIRST_CLIP:.0f} s, danach {NEXT_CLIP:.0f} s): " + ", ".join(long))
     many = [f"{l['title']} {n}" for l in log["clips"] if (n := sum(s["kind"] == "sfx" for s in l["sounds"])) > MAX_SFX]
     if many:
         bad.append(f"Viele Effekte in einem Clip (Ziel hoechstens {MAX_SFX}): " + ", ".join(many))
-    val["Erzaehler"] = f"{sum(s['kind'] == 'voice' for l in log['clips'] for s in l['sounds'])} Saetze"
+    said = [s["len"] for l in log["clips"] for s in l["sounds"] if s["kind"] == "voice"]
+    val["Erzaehler"] = f"{len(said)} Saetze, {sum(said) / total:.0%} der Laufzeit"
+    if sum(said) / total > MAX_VOICE:
+        bad.append(f"Erzaehler spricht {sum(said) / total:.0%} der Laufzeit, Ziel hoechstens {MAX_VOICE:.0%}")
+    if any(c.get("say") for c in plan["clips"]):
+        bad.append("Erzaehler spricht ueber laufendem Bild. Besser als 'say' in einem Highlight-Standbild (freeze)")
 
     # Bewegung im fertigen Bild
     cap, prev, mv = cv2.VideoCapture(str(video)), None, []

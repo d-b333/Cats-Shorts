@@ -34,6 +34,7 @@ W, H, FPS, SR = 1080, 1920, 30, 48000
 BAR = 260                      # schwarzer Balken mit Ueberschrift
 AW, AH = W, H - BAR            # Flaeche fuer den Clip
 SAY_Y = 1340                   # Hoehe des Erzaehltexts, ueber Titel und Kanalname der Shorts-Ansicht
+SAY_IN, SAY_OUT = 0.3, 0.12     # Pause vor und nach dem Satz im Standbild
 CARD = 20                      # Buzzer-Karte: 0,67 s
 Q = SR // FPS                  # Audio-Samples pro Bild
 CLIP_LUFS, OUT_LUFS = -21.0, -14.0
@@ -82,6 +83,8 @@ def load_sound(name, speed=1.0):
     x = decode_audio(f, s.get("start", 0), s.get("dur"))
     if speed != 1:                               # schneller = hoeher, wie bei Memes ueblich
         x = faster(x, speed)
+    if (x.mean(1) ** 2).mean() < 0.4 * (x ** 2).mean():     # Kanaele loeschen sich auf Mono-Handys aus: nur einen nehmen
+        x = np.repeat(x[:, [int((x[:, 1] ** 2).sum() > (x[:, 0] ** 2).sum())]], 2, 1)
     _cache[name, speed] = x = level(x, s.get("gain", 0))
     return x
 
@@ -129,7 +132,7 @@ def speak(text, rate=0):
 
 def spoken(plan):
     """Alle Saetze, die das Modell fuer diesen Plan sprechen muss."""
-    out = [v["text"] for c in plan["clips"] for v in c.get("say", []) if not v.get("file")]
+    out = [v["text"] for c in plan["clips"] for v in c.get("say", []) + [f["say"] for f in c.get("freeze", []) if f.get("say")] if not v.get("file")]
     for c in plan["clips"]:
         if c.get("ask") and not c["ask"].get("file"):
             out += ask_lines(c["ask"])
@@ -148,6 +151,17 @@ def voice(v, base):
     if v.get("pitch", 1) != 1:
         x = faster(x, v["pitch"])
     return level(x, v.get("gain", 0) + 2)
+
+
+def prepare(plan, base):
+    """Alle Saetze sprechen. Ein Standbild mit Erzaehler dauert so lange wie sein Satz, mit kurzer Pause davor und danach."""
+    lines = spoken(plan)
+    if lines:
+        narrate(lines)                           # alle auf einmal, das Modell laedt nur einmal
+    for c in plan["clips"]:
+        for f in c.get("freeze", []):
+            if f.get("say"):
+                f["len"] = round(SAY_IN + len(voice(f["say"], base)) / SR + SAY_OUT, 3)
 
 
 # ---------------------------------------------------------------- Texte (mit farbigen Emojis)
@@ -313,7 +327,14 @@ def clip_frames(c, base, tl):
             z1 = f.get("zoom", 1.5)
             z = 1 + (z1 - 1) * (min(1, u * 6) * 0.8 + u * 0.2)       # schneller Ruck, dann langsam weiter
             r = 14 * max(0, 1 - u * 3)
-            a = move(im, box, z, f.get("focus", [0.5, 0.5]), *(rng.uniform(-r, r, 2)))
+            if f.get("spot"):                    # Spotlight: alles ausser dem Kreis dunkel und fast grau
+                sx, sy, sr = f["spot"]
+                yy, xx = np.ogrid[:AH, :AW]
+                d = np.hypot(xx - box[0] - sx * box[2], yy - box[1] - sy * box[3]) / (sr * box[2])
+                m = (np.clip((d - 1) / 0.12, 0, 1) * min(1, u * 8))[..., None]
+                dark = (a * 0.3 + a.mean(2, keepdims=True) * 0.7) * 0.32
+                a = (a * (1 - m) + dark * m).astype(np.uint8)
+            a = move(a, box, z, f.get("focus", [0.5, 0.5]), *(rng.uniform(-r, r, 2)))
         else:
             t = c["start"] + k / FPS
             for s0, s1 in c.get("shake", []):
@@ -376,11 +397,13 @@ def clip_audio(c, base, tl, warn):
             warn.append(f"{c['title']}: Sound bei {t} s liegt ausserhalb des Ausschnitts")
             return None
         return first[keys[i]] / FPS
-    ev = []
+    ev, lines = [], []
     for i, f in enumerate(c.get("freeze", [])):
         t = next(j for j, x in enumerate(tl) if x[1] == i) / FPS
-        for s in f.get("sfx", [{"s": "vine-boom"}]):
+        for s in f.get("sfx", [] if f.get("say") else [{"s": "vine-boom"}]):
             ev.append((t + s.get("dt", 0), s, "sfx"))
+        if f.get("say"):
+            lines.append((t + SAY_IN, f["say"]))
     for s in c.get("sfx", []):
         t = at(s["t"])
         if t is not None:
@@ -391,17 +414,15 @@ def clip_audio(c, base, tl, warn):
             ev.append((t, s, "music"))
     env, used = np.ones(N, np.float32), []
     under = np.ones(N, np.float32)               # Soundeffekte unter der Erzaehlstimme leiser
-    for v in c.get("say", []):
-        t = at(v["t"])
-        if t is None:
-            continue
+    lines += [(t, v) for v in c.get("say", []) if (t := at(v["t"])) is not None]
+    for t, v in lines:
         x, p = voice(v, base), round((t + v.get("dt", 0)) * SR)
         if p + len(x) > N + SR // 20:
             warn.append(f"{c['title']}: Der Satz '{v['text']}' ist {(p + len(x) - N) / SR:.1f} s zu lang fuer den Clip")
         put(talk, x, p)
         env[max(0, p - 960):p + len(x)] = DUCK
         under[max(0, p - 960):p + len(x)] = 0.45
-        used.append(dict(t=round(p / SR, 2), sound=v.get("show", v["text"]), kind="voice", len=round(min(len(x), N - p) / SR, 2)))
+        used.append(dict(t=round(p / SR, 2), sound=v.get("show", v["text"]), kind="voice", y=v.get("y", SAY_Y), len=round(min(len(x), N - p) / SR, 2)))
     for t, s, kind in sorted(ev, key=lambda e: e[0]):
         x = load_sound(s["s"], s.get("speed", 1.0))
         if "len" in s:
@@ -463,7 +484,7 @@ def thumb_text(im, text, pos, color, width=W - 130):
 
 
 def captions(used):
-    """Text zur Erzaehlstimme in kurzen Stuecken: Liste (Anfang, Ende, Farbe, Deckkraft) in Sekunden seit Clipbeginn."""
+    """Text zur Erzaehlstimme in kurzen Stuecken: Liste (Anfang, Ende, oberste Zeile, Farbe, Deckkraft) in Sekunden seit Clipbeginn."""
     out = []
     for u in used:
         if u["kind"] != "voice":
@@ -486,7 +507,7 @@ def captions(used):
                 f = font(["Rubik-Black.ttf", "Rubik-Bold.ttf", "ariblk.ttf", "arialbd.ttf"], size)
             d.text((W / 2, SAY_Y), p.upper(), font=f, fill="white", anchor="mm", stroke_width=round(size * 0.1), stroke_fill="black")
             a = np.asarray(lay)[SAY_Y - 90:SAY_Y + 90].astype(np.float32)
-            out.append((t, e, a[..., 2::-1], a[..., 3:] / 255))
+            out.append((t, e, u["y"] - 90, a[..., 2::-1], a[..., 3:] / 255))
             t = e
     return out
 
@@ -644,10 +665,8 @@ def cmd_render(a):
     for c in clips:
         if not (base / c["src"]).exists():
             sys.exit(f"Quellvideo fehlt: {base / c['src']}")
+    prepare(plan, base)
     T = [timeline(c) for c in clips]
-    lines = spoken(plan)
-    if lines:
-        narrate(lines)                           # alle auf einmal, das Modell laedt nur einmal
     parts, log, pos, asks = [], [], 0, {}
     buzz = load_sound("buzzer")
     for i, (c, tl) in enumerate(zip(clips, T)):
@@ -664,7 +683,7 @@ def cmd_render(a):
             continue
         card = np.zeros((CARD * Q, 2), np.float32)
         put(card, buzz, 0, 10 ** (plan.get("buzz", 0) / 20))
-        card[-240:] *= np.linspace(1, 0, 240)[:, None]
+        card[-960:] *= np.linspace(1, 0, 960)[:, None]
         parts += [x, card]
         pos += len(tl) + CARD
     mix = np.concatenate(parts)
@@ -681,9 +700,9 @@ def cmd_render(a):
     for i, (c, tl) in enumerate(zip(clips, T)):
         caps = captions([dict(u, t=u["t"] - log[i]["start"]) for u in log[i]["sounds"]])
         for j, f in enumerate(clip_frames(c, base, tl)):
-            for t0, t1, rgb, al in caps:
+            for t0, t1, y, rgb, al in caps:
                 if t0 <= j / FPS < t1:
-                    f[SAY_Y - 90:SAY_Y + 90] = f[SAY_Y - 90:SAY_Y + 90] * (1 - al) + rgb * al
+                    f[y:y + 180] = f[y:y + 180] * (1 - al) + rgb * al
             enc.stdin.write(f.tobytes())
         for f in asks[i]() if i in asks else ():
             enc.stdin.write(f.tobytes())
