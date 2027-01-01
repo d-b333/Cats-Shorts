@@ -739,5 +739,41 @@
   "gain": 0.0,
   "use": "faellt ins Wasser",
   "source": "https://www.myinstants.com/media/sounds/minecraft-water-splash-sound-effect.mp3"
+ },
+ "dr-livesey": {
+  "file": "dr-livesey.mp3",
+  "gain": 0.0,
+  "use": "Musik: Katze laeuft wie der Chef, Arzt",
+  "source": "https://www.myinstants.com/media/sounds/dr-livesey.mp3"
+ },
+ "heart-beep": {
+  "file": "heart-monitor-beep-sound-effect-free-download.mp3",
+  "gain": 0.0,
+  "use": "Krankenhaus, Herzmonitor",
+  "source": "https://www.myinstants.com/media/sounds/heart-monitor-beep-sound-effect-free-download.mp3"
+ },
+ "flatline": {
+  "file": "ekg-heart-monitor-followed-by-flatline-in-middle-of-screen.mp3",
+  "gain": 0.0,
+  "use": "Krankenhaus, Herzstillstand",
+  "source": "https://www.myinstants.com/media/sounds/ekg-heart-monitor-followed-by-flatline-in-middle-of-screen.mp3"
+ },
+ "rogue-stealth": {
+  "file": "wow-rogue-stelth.mp3",
+  "gain": 0.0,
+  "use": "Katze versteckt sich",
+  "source": "https://www.myinstants.com/media/sounds/wow-rogue-stelth.mp3"
+ },
+ "sneaky-snitch": {
+  "file": "untitled_897.mp3",
+  "gain": 0.0,
+  "use": "Musik: Schleichen",
+  "source": "https://www.myinstants.com/media/sounds/untitled_897.mp3"
+ },
+ "door-handle": {
+  "file": "phasmophobia-sound-board-effects-21-sound-effects-door-handle-open_Jv9oBbR.mp3",
+  "gain": 0.0,
+  "use": "Tuerklinke",
+  "source": "https://www.myinstants.com/media/sounds/phasmophobia-sound-board-effects-21-sound-effects-door-handle-open_Jv9oBbR.mp3"
  }
 }

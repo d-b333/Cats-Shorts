@@ -217,6 +217,8 @@ def yt_info(vid):
     if not out.strip():
         return None
     i = json.loads(out)
+    if not i:                                    # geloescht, gesperrt oder Altersgrenze
+        return None
     return dict(id=f"yt:{vid}", title=i["title"], seconds=i.get("duration") or 0, author=i.get("channel") or i.get("uploader") or "?",
                 url=f"https://www.youtube.com/watch?v={vid}", license=i.get("license") or "Standard", date=i.get("upload_date") or "", views=i.get("view_count") or 0, size=f"{i.get('width')}x{i.get('height')}")
 
