@@ -198,6 +198,7 @@ Alle Zeiten `t` sind Sekunden im Quellvideo, `src` ist relativ zur Plandatei.
 | Feld | Bedeutung |
 |---|---|
 | `crop` | Ausschnitt `[x, y, Breite, Höhe]` in Pixeln, z. B. um alte Balken zu entfernen |
+| `pan` | Ausschnitt folgt dem Tier: `[[Zeit, x], ...]`, dazwischen gleitend. Braucht `crop` für Breite und Höhe |
 | `fit` | `cover` füllt die Fläche, `blur` zeigt das ganze Bild vor unscharfem Hintergrund (Standard: automatisch) |
 | `cut` | Stellen, die herausfallen: `[[von, bis]]` |
 | `freeze` | Standbild mit Zoom auf `focus` (Anteile 0 bis 1). Ohne `sfx` spielt der Vine Boom. Optional `spot` (Spotlight) und `say` (Erzähler) |

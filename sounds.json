@@ -707,5 +707,37 @@
   "source": "https://www.myinstants.com/media/sounds/boss-music.mp3",
   "start": 2.7,
   "dur": 6
+ },
+ "red-spy-is-in-the-base": {
+  "file": "red-spy-is-in-the-base.mp3",
+  "gain": 0.0,
+  "use": "Agent enttarnt",
+  "source": "https://www.myinstants.com/media/sounds/red-spy-is-in-the-base.mp3",
+  "speech": true
+ },
+ "enemy-spotted-cs": {
+  "file": "enemy-spotted-cs.mp3",
+  "gain": 0.0,
+  "use": "Ziel entdeckt",
+  "source": "https://www.myinstants.com/media/sounds/enemy-spotted-cs.mp3",
+  "speech": true
+ },
+ "dun-dun-dun": {
+  "file": "dun_dun_dun.mp3",
+  "gain": 0.0,
+  "use": "grosse Enthuellung",
+  "source": "https://www.myinstants.com/media/sounds/dun_dun_dun.mp3"
+ },
+ "tf2-spy-cloak": {
+  "file": "tf2-spy-cloak.mp3",
+  "gain": 0.0,
+  "use": "Agent taucht auf oder verschwindet",
+  "source": "https://www.myinstants.com/media/sounds/tf2-spy-cloak.mp3"
+ },
+ "minecraft-splash": {
+  "file": "minecraft-water-splash-sound-effect.mp3",
+  "gain": 0.0,
+  "use": "faellt ins Wasser",
+  "source": "https://www.myinstants.com/media/sounds/minecraft-water-splash-sound-effect.mp3"
  }
 }

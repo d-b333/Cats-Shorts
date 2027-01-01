@@ -1,0 +1,298 @@
+{
+ "card": "Spy Cats",
+ "buzz": 2,
+ "post": {
+  "title": "These cats are definitely spies 🕵️",
+  "text": "Dave knew too much. Kevin lied on his resume. And the last two already know where you live.\n\nWhich agent is the worst at this job? 👇",
+  "tags": [
+   "cats",
+   "funnycats",
+   "catmemes",
+   "spycats",
+   "secretagent",
+   "ninjacat",
+   "catfails",
+   "funnyanimals",
+   "memes",
+   "shorts"
+  ]
+ },
+ "thumb": {
+  "clip": 3,
+  "t": 240.66,
+  "view": [
+   850,
+   540,
+   1000
+  ],
+  "text": "WORST SPY EVER",
+  "pos": "bottom"
+ },
+ "clips": [
+  {
+   "src": "../clips/Compilations/yt_vOzHqq08aOc.mp4",
+   "title": "Dave met the boss 🌊",
+   "start": 126.3,
+   "end": 129.25,
+   "crop": [
+    370,
+    0,
+    703,
+    1080
+   ],
+   "audio": null,
+   "pan": [
+    [
+     127.2,
+     370
+    ],
+    [
+     127.74,
+     770
+    ],
+    [
+     128.08,
+     810
+    ],
+    [
+     128.3,
+     840
+    ],
+    [
+     128.6,
+     840
+    ],
+    [
+     129.1,
+     640
+    ]
+   ],
+   "freeze": [
+    {
+     "t": 128.26,
+     "zoom": 1.12,
+     "focus": [
+      0.5,
+      0.68
+     ],
+     "spot": [
+      0.5,
+      0.69,
+      0.45
+     ],
+     "say": {
+      "text": "Dave knew too much.",
+      "y": 640,
+      "gain": -3
+     },
+     "sfx": [
+      {
+       "s": "minecraft-splash",
+       "dt": 1.32
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 126.32,
+     "s": "tiptoe",
+     "len": 0.75,
+     "gain": -5
+    },
+    {
+     "t": 127.05,
+     "s": "plankton-augh",
+     "len": 1.2,
+     "gain": 3
+    }
+   ]
+  },
+  {
+   "src": "../clips/Compilations/yt_vOzHqq08aOc.mp4",
+   "title": "Undercover agent found 📦",
+   "start": 273.05,
+   "end": 278.33,
+   "crop": [
+    260,
+    0,
+    703,
+    1080
+   ],
+   "audio": null,
+   "cut": [
+    [
+     275.0,
+     276.8
+    ]
+   ],
+   "pan": [
+    [
+     277.3,
+     300
+    ],
+    [
+     277.7,
+     400
+    ],
+    [
+     278.1,
+     640
+    ],
+    [
+     278.4,
+     760
+    ]
+   ],
+   "sfx": [
+    {
+     "t": 273.07,
+     "s": "tf2-spy-cloak",
+     "len": 0.6,
+     "gain": -2
+    },
+    {
+     "t": 273.3,
+     "s": "red-spy-is-in-the-base"
+    },
+    {
+     "t": 277.95,
+     "s": "huh-cat"
+    }
+   ]
+  },
+  {
+   "src": "../clips/Compilations/yt_vOzHqq08aOc.mp4",
+   "title": "Mission: Impossible 🚪",
+   "start": 236.3,
+   "end": 240.9,
+   "crop": [
+    660,
+    0,
+    703,
+    1080
+   ],
+   "audio": null,
+   "pan": [
+    [
+     236.5,
+     550
+    ],
+    [
+     236.9,
+     550
+    ],
+    [
+     237.34,
+     550
+    ],
+    [
+     237.75,
+     330
+    ],
+    [
+     238.1,
+     360
+    ],
+    [
+     238.45,
+     540
+    ],
+    [
+     238.82,
+     450
+    ],
+    [
+     239.18,
+     570
+    ],
+    [
+     240.0,
+     540
+    ]
+   ],
+   "freeze": [
+    {
+     "t": 239.18,
+     "zoom": 1.12,
+     "focus": [
+      0.52,
+      0.42
+     ],
+     "spot": [
+      0.51,
+      0.4,
+      0.52
+     ],
+     "say": {
+      "text": "Kevin lied on his resume.",
+      "y": 1560,
+      "gain": -3
+     },
+     "sfx": []
+    }
+   ],
+   "sfx": [
+    {
+     "t": 236.95,
+     "s": "vibrato-spin",
+     "len": 0.9,
+     "gain": 4
+    }
+   ],
+   "music": [
+    {
+     "t": 236.32,
+     "s": "mission-impossible",
+     "gain": 8
+    }
+   ]
+  },
+  {
+   "src": "../clips/Compilations/yt_vOzHqq08aOc.mp4",
+   "title": "They know where you live 👀",
+   "start": 748.2,
+   "end": 751.25,
+   "crop": [
+    585,
+    0,
+    703,
+    1080
+   ],
+   "audio": null,
+   "pan": [
+    [
+     748.9,
+     605
+    ],
+    [
+     749.4,
+     615
+    ],
+    [
+     750.0,
+     570
+    ],
+    [
+     750.3,
+     540
+    ],
+    [
+     750.9,
+     250
+    ]
+   ],
+   "sfx": [
+    {
+     "t": 748.35,
+     "s": "enemy-spotted-cs"
+    },
+    {
+     "t": 749.6,
+     "s": "dun-dun-dun"
+    }
+   ],
+   "bright": 1.25
+  }
+ ]
+}

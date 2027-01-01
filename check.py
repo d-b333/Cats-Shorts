@@ -179,9 +179,9 @@ def analyse(plan_file):
         if c.get("fit") == "blur" or not c.get("crop") or not (f.parent / c["src"]).exists():
             continue
         a, b = content(f.parent / c["src"], c, k.grab)
-        cx, cw = c["crop"][0], c["crop"][2]
-        if cx < a - 2 or cx + cw > b + 2:
-            bad.append(f"{l['title']}: Ausschnitt x {cx} bis {cx + cw}, scharfes Bild nur {a} bis {b}")
+        xs, cw = [x for _, x in c.get("pan", [])] or [c["crop"][0]], c["crop"][2]
+        if min(xs) < a - 2 or max(xs) + cw > b + 2:
+            bad.append(f"{l['title']}: Ausschnitt x {min(xs)} bis {max(xs) + cw}, scharfes Bild nur {a} bis {b}")
 
     # Kontrollbogen: Anfang, erstes und letztes Bild jedes Clips, jedes Standbild kurz vor dem Ende, Fragekarte
     want = [(0.0, "Start"), (1.0, "1 s")]

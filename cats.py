@@ -302,8 +302,11 @@ def clip_frames(c, base, tl):
     ar = (w / h) / (AW / AH)
     cover = c.get("fit") == "cover" or (c.get("fit") != "blur" and 0.93 < ar < 1.07)
     n = tl[-1][0] + 1
+    for (t0, x0), (t1, x1) in reversed(list(zip([(c["start"], c["pan"][0][1])] + c["pan"], c["pan"] + [(1e6, c["pan"][-1][1])])) if c.get("pan") else []):
+        v = f"{x0}+({x1 - x0})*(t-{t0 - c['start']:.3f})/{max(t1 - t0, 0.001):.3f}"       # Ausschnitt wandert mit dem Tier
+        x = v if t1 == 1e6 else f"if(lt(t,{t1 - c['start']:.3f}),{v},{x})"
     p = subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-ss", str(c["start"]), "-i", str(src), "-an", "-vf",
-                          f"fps={FPS},crop={w}:{h}:{x}:{y},eq=gamma={float(c.get('bright', 1))}", "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
+                          f"fps={FPS},crop={w}:{h}:'{x}':{y},eq=gamma={float(c.get('bright', 1))}", "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
                          stdout=subprocess.PIPE, stdin=subprocess.DEVNULL)
     title = text_image(c["title"], W, BAR, 76, 2)
     rng = np.random.default_rng(7)
