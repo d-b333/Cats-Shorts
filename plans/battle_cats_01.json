@@ -1,0 +1,211 @@
+{
+ "card": "Battle Cats",
+ "buzz": 2,
+ "clips": [
+  {
+   "src": "../clips/VFX/battle_1.mp4",
+   "title": "Bro entered the wrong living room 💀",
+   "start": 0,
+   "end": 4.66,
+   "crop": [
+    0,
+    0,
+    1080,
+    1660
+   ],
+   "audio": null,
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "eigen-fuellen",
+     "gain": -4
+    },
+    {
+     "t": 2.02,
+     "s": "eigen-whoosh",
+     "gain": 0
+    },
+    {
+     "t": 2.3,
+     "s": "eigen-impact",
+     "gain": 1
+    },
+    {
+     "t": 2.17,
+     "s": "round-one-fight",
+     "gain": 3
+    },
+    {
+     "t": 3.77,
+     "s": "boxing-bell",
+     "gain": -6,
+     "len": 0.85
+    }
+   ],
+   "music": [
+    {
+     "t": 0.1,
+     "s": "eigen-aura",
+     "gain": -5,
+     "len": 2.0
+    }
+   ]
+  },
+  {
+   "src": "../clips/VFX/battle_2.mp4",
+   "title": "Nobody taught them this 🥊",
+   "start": 0,
+   "end": 5.96,
+   "crop": [
+    0,
+    0,
+    1080,
+    1660
+   ],
+   "audio": null,
+   "sfx": [
+    {
+     "t": 0.13,
+     "s": "eigen-whoosh",
+     "gain": -3
+    },
+    {
+     "t": 0.3,
+     "s": "eigen-punch1",
+     "gain": 0
+    },
+    {
+     "t": 0.96,
+     "s": "eigen-whoosh",
+     "gain": -3
+    },
+    {
+     "t": 1.13,
+     "s": "eigen-punch2",
+     "gain": 0
+    },
+    {
+     "t": 1.83,
+     "s": "eigen-impact",
+     "gain": 3
+    },
+    {
+     "t": 2.63,
+     "s": "eigen-whoosh",
+     "gain": -3
+    },
+    {
+     "t": 2.8,
+     "s": "eigen-punch3",
+     "gain": 0
+    },
+    {
+     "t": 4.33,
+     "s": "eigen-punch1",
+     "gain": 0
+    },
+    {
+     "t": 5.1,
+     "s": "eigen-impact",
+     "gain": 3,
+     "len": 0.85
+    }
+   ],
+   "music": [
+    {
+     "t": 0,
+     "s": "eigen-kampf",
+     "gain": -5,
+     "len": 5.96
+    }
+   ]
+  },
+  {
+   "src": "../clips/VFX/battle_3.mp4",
+   "title": "He waited for ONE second 💀",
+   "start": 0,
+   "end": 8.96,
+   "crop": [
+    0,
+    0,
+    1080,
+    1660
+   ],
+   "audio": null,
+   "sfx": [
+    {
+     "t": 1.67,
+     "s": "eigen-impact",
+     "gain": 1
+    },
+    {
+     "t": 3.0,
+     "s": "eigen-punch2",
+     "gain": 3
+    },
+    {
+     "t": 3.32,
+     "s": "eigen-sog",
+     "gain": 1
+    },
+    {
+     "t": 4.1,
+     "s": "eigen-crash",
+     "gain": 5
+    },
+    {
+     "t": 4.43,
+     "s": "street-fighter-ko",
+     "gain": 5
+    },
+    {
+     "t": 7.33,
+     "s": "eigen-punch3",
+     "gain": -3
+    },
+    {
+     "t": 7.7,
+     "s": "fatality",
+     "gain": 0
+    }
+   ],
+   "music": [
+    {
+     "t": 0.05,
+     "s": "eigen-aura",
+     "gain": -3,
+     "len": 1.6
+    }
+   ]
+  }
+ ],
+ "post": {
+  "title": "He had 4% HP left 💀",
+  "text": "One sofa. Two cats. One punch.\n\nTeam gray or team black? 👇",
+  "tags": [
+   "cats",
+   "funnycats",
+   "catfight",
+   "battlecats",
+   "catmemes",
+   "anime",
+   "fightinggame",
+   "vfx",
+   "memes",
+   "shorts"
+  ]
+ },
+ "thumb": {
+  "clip": 3,
+  "src": "../clips/VFX/battle_thumb.png",
+  "t": 0,
+  "view": [
+   540,
+   960,
+   1920
+  ],
+  "text": "4% HP|LEFT",
+  "pos": "top",
+  "bright": 1.0
+ }
+}

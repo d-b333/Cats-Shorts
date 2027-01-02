@@ -866,5 +866,50 @@
   "file": "eigen-lift.wav",
   "gain": 0,
   "use": "Fahrstuhlmusik, als Musikspur"
+ },
+ "eigen-whoosh": {
+  "file": "eigen-whoosh.wav",
+  "gain": 0,
+  "use": "Pfote schlaegt in die Luft"
+ },
+ "eigen-punch1": {
+  "file": "eigen-punch1.wav",
+  "gain": 0,
+  "use": "leichter Treffer"
+ },
+ "eigen-punch2": {
+  "file": "eigen-punch2.wav",
+  "gain": 0,
+  "use": "leichter Treffer, tiefer"
+ },
+ "eigen-punch3": {
+  "file": "eigen-punch3.wav",
+  "gain": 0,
+  "use": "leichter Treffer, heller"
+ },
+ "eigen-impact": {
+  "file": "eigen-impact.wav",
+  "gain": 0,
+  "use": "schwerer Treffer, Impact Frame"
+ },
+ "eigen-sog": {
+  "file": "eigen-sog.wav",
+  "gain": 0,
+  "use": "Luft wird eingesogen, direkt vor dem grossen Schlag"
+ },
+ "eigen-aura": {
+  "file": "eigen-aura.wav",
+  "gain": 0,
+  "use": "Energie laedt sich auf"
+ },
+ "eigen-fuellen": {
+  "file": "eigen-fuellen.wav",
+  "gain": -6,
+  "use": "Lebensbalken laeuft voll"
+ },
+ "eigen-kampf": {
+  "file": "eigen-kampf.wav",
+  "gain": -6,
+  "use": "Kampfmusik wie im Automaten, 150 bpm"
  }
 }
